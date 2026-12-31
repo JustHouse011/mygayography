@@ -1,0 +1,3 @@
+import {chromium} from '@playwright/test';
+import process from 'node:process';
+const browser=await chromium.launch();try{const session=await browser.newBrowserCDPSession();const system=await session.send('SystemInfo.getInfo');const page=await browser.newPage({viewport:{width:1280,height:800}});await page.goto('http://127.0.0.1:5174/',{timeout:120000});await page.locator('canvas[data-renderer]').waitFor({timeout:120000});process.stdout.write(JSON.stringify({gpu:system.gpu,renderer:JSON.parse(await page.locator('canvas').getAttribute('data-renderer'))},null,2)+'\n');}finally{await browser.close();}

@@ -1,0 +1,16 @@
+{
+  "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-2a-technically-approved-20261229-162848.zip",
+  "fileCount": 61,
+  "bytes": 19046432,
+  "sha256": "8369c89d41fc0f6e65412d0be139c67ca7dcbbbdcb68b0c6613cbabb41507278",
+  "verified": true,
+  "baseline": "Phase 2A technical approval; existing 9 unit/component + 20 browser tests",
+  "excluded": [
+    ".checkpoints",
+    ".git",
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
+}

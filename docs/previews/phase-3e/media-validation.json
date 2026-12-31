@@ -1,0 +1,26 @@
+[
+  {
+    "device": "desktop",
+    "durationSeconds": 241.4,
+    "width": 640,
+    "height": 400,
+    "sourceFPS": 25,
+    "hasAudio": false,
+    "reviewed": true,
+    "sourceRef": "sediment://file_000000007ddc92119a2336f666b66a3b",
+    "reviewWindowsSeconds": [[2,38],[153,168],[231,241.3]],
+    "observations": "Native wall-clock recording. Arrival, book displacement/restoration, HUMAN masks, local dissolution, dense exit particles and inspection/trail decay reviewed alongside full-size scene and state stills. Software frame stalls remain visible; encoded FPS does not establish live motion smoothness."
+  },
+  {
+    "device": "mobile",
+    "durationSeconds": 170,
+    "width": 260,
+    "height": 562,
+    "sourceFPS": 25,
+    "hasAudio": false,
+    "reviewed": true,
+    "sourceRef": "sediment://file_00000000e58091fa8a600ad29d9c90ec",
+    "reviewWindowsSeconds": [[5,170],[9,23]],
+    "observations": "Sparse full-duration overview and focused arrival/touch reveal reviewed. Textured book, reverse scroll, paragraph masks, portrait and particles visible. Initial software preparation delay and frame stalls retained. Mobile viewport emulation is not a physical-phone performance test."
+  }
+]

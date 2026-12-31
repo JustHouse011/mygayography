@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:5185/",
+  "home": {
+    "title": "My Gayography",
+    "sections": 7,
+    "font": "Inter, sans-serif",
+    "weight": "900",
+    "laboratoryLinks": 0,
+    "purchasePlaceholders": 0
+  },
+  "refresh": true,
+  "laboratories": [
+    {
+      "path": "/lab",
+      "unavailable": true
+    },
+    {
+      "path": "/lab/editorial",
+      "unavailable": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-3d-creative-review-20261230-204553.zip",
+  "fileCount": 219,
+  "bytes": 94940702,
+  "sha256": "c2f572b2d9adaa8bae35eb1e23005018af2ffba44ea87b2295f756910b1cd5a8",
+  "verified": true,
+  "excluded": [
+    ".checkpoints",
+    ".git",
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
+}

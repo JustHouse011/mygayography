@@ -1,0 +1,54 @@
+{
+  "renderer": "Chromium SwiftShader (software)",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "observations": [
+    {
+      "fps": 1.6,
+      "drawCalls": 12,
+      "triangles": 20924,
+      "textures": 8,
+      "dpr": 1.5,
+      "composition": "hero",
+      "mode": "animated"
+    },
+    {
+      "fps": 3.2,
+      "drawCalls": 17,
+      "triangles": 7290,
+      "textures": 14,
+      "dpr": 0.8,
+      "composition": "exhibition",
+      "mode": "animated"
+    },
+    {
+      "fps": 5,
+      "drawCalls": 12,
+      "triangles": 20924,
+      "textures": 10,
+      "dpr": 0.8,
+      "composition": "geography",
+      "mode": "animated"
+    },
+    {
+      "fps": 18.4,
+      "drawCalls": 2,
+      "triangles": 5760,
+      "textures": 10,
+      "dpr": 0.8,
+      "composition": "portrait",
+      "mode": "animated"
+    },
+    {
+      "fps": 4.5,
+      "drawCalls": 8,
+      "triangles": 3644,
+      "textures": 10,
+      "dpr": 0.8,
+      "composition": "inspection",
+      "mode": "animated"
+    }
+  ]
+}

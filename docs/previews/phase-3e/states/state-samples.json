@@ -1,0 +1,1106 @@
+{
+  "method": "Actual main-route browser captures. Only hero stills use the development-only arrival freeze; all other states use real scroll positions.",
+  "samples": [
+    {
+      "device": "desktop",
+      "label": "hero-concealed",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "hero-forming",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "0.858",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "0.344",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "hero-settled",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "human-concealed",
+      "scroll": 3055,
+      "headings": [],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "human-forming",
+      "scroll": 3455,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "0.467",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "human-settled",
+      "scroll": 3735,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "human-exiting",
+      "scroll": 4135,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "1.000",
+          "exit": "0.528",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "story-h2-concealed",
+      "scroll": 682.1875,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "story-h2-forming",
+      "scroll": 890.1875,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.499",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "story-h2-settled",
+      "scroll": 1066.1875,
+      "headings": [
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "story-h2-exiting",
+      "scroll": 1402.1875,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.509",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "preface-h2-concealed",
+      "scroll": 6106.578125,
+      "headings": [
+        {
+          "text": "Vulnerability",
+          "entrance": "1.000",
+          "exit": "0.994",
+          "phase": "dispersion"
+        },
+        {
+          "text": "COURAGE",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "Freedom.",
+          "entrance": "0.984",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "preface-h2-forming",
+      "scroll": 6314.578125,
+      "headings": [
+        {
+          "text": "COURAGE",
+          "entrance": "1.000",
+          "exit": "0.967",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Freedom.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "0.502",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "preface-h2-settled",
+      "scroll": 6490.578125,
+      "headings": [
+        {
+          "text": "Freedom.",
+          "entrance": "1.000",
+          "exit": "0.649",
+          "phase": "dispersion"
+        },
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "preface-h2-exiting",
+      "scroll": 6826.578125,
+      "headings": [
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "1.000",
+          "exit": "0.493",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "closing-h2-concealed",
+      "scroll": 9435.578125,
+      "headings": [
+        {
+          "text": "DISH",
+          "entrance": "1.000",
+          "exit": "0.074",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Own yourcopy.",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "closing-h2-forming",
+      "scroll": 9643.578125,
+      "headings": [
+        {
+          "text": "DISH",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Own yourcopy.",
+          "entrance": "0.502",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "closing-h2-settled",
+      "scroll": 9819.578125,
+      "headings": [
+        {
+          "text": "DISH",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Own yourcopy.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "closing-h2-exiting",
+      "scroll": 10155.578125,
+      "headings": [
+        {
+          "text": "Own yourcopy.",
+          "entrance": "1.000",
+          "exit": "0.493",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Beyond the labels. Beyond the boundaries.We are all becoming.",
+          "entrance": "0.112",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "keyword-concealed",
+      "scroll": 4710.796875,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "0.424",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "keyword-forming",
+      "scroll": 4918.796875,
+      "headings": [
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "0.501",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "Love",
+          "entrance": "0.088",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "keyword-settled",
+      "scroll": 5094.796875,
+      "headings": [
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "Love",
+          "entrance": "0.761",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "keyword-exiting",
+      "scroll": 5430.796875,
+      "headings": [
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "1.000",
+          "exit": "0.503",
+          "phase": "dispersion"
+        },
+        {
+          "text": "Love",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "BELONGING",
+          "entrance": "0.844",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "Vulnerability",
+          "entrance": "0.183",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "body-lines-concealed",
+      "scroll": 835.25,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.273",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "body-lines-forming",
+      "scroll": 1043.25,
+      "headings": [
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.988",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "body-lines-settled",
+      "scroll": 1219.25,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "body-lines-exiting",
+      "scroll": 1555.25,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "author-concealed",
+      "scroll": 8136,
+      "headings": [
+        {
+          "text": "A spacefor honesty.",
+          "entrance": "1.000",
+          "exit": "0.886",
+          "phase": "dispersion"
+        },
+        {
+          "text": "This is mine.",
+          "entrance": "0.931",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "THAMI",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "author-forming",
+      "scroll": 8456,
+      "headings": [
+        {
+          "text": "This is mine.",
+          "entrance": "1.000",
+          "exit": "0.040",
+          "phase": "dispersion"
+        },
+        {
+          "text": "THAMI",
+          "entrance": "0.499",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "author-settled",
+      "scroll": 8856,
+      "headings": [
+        {
+          "text": "THAMI",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "DISH",
+          "entrance": "0.046",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "author-exiting",
+      "scroll": 9336,
+      "headings": [
+        {
+          "text": "DISH",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "story-scene",
+      "scroll": 1320,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.015",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "human-scene",
+      "scroll": 3735,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "becoming-scene",
+      "scroll": 5215,
+      "headings": [
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "1.000",
+          "exit": "0.295",
+          "phase": "dispersion"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "Love",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "BELONGING",
+          "entrance": "0.051",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "preface-scene",
+      "scroll": 6776,
+      "headings": [
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "1.000",
+          "exit": "0.138",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "author-scene",
+      "scroll": 8856,
+      "headings": [
+        {
+          "text": "THAMI",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "DISH",
+          "entrance": "0.046",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "copy-scene",
+      "scroll": 10056,
+      "headings": [
+        {
+          "text": "Own yourcopy.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "Beyond the labels. Beyond the boundaries.We are all becoming.",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "label": "footer-settled",
+      "scroll": 10540,
+      "headings": [
+        {
+          "text": "Beyond the labels. Beyond the boundaries.We are all becoming.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "hero-concealed",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "hero-forming",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "0.858",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "0.344",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "hero-settled",
+      "scroll": 0,
+      "headings": [
+        {
+          "text": "MY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "story-h2-concealed",
+      "scroll": 927.6925,
+      "headings": [
+        {
+          "text": "GAYOGRAPHY",
+          "entrance": "1.000",
+          "exit": "1.000",
+          "phase": "dispersion"
+        },
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "story-h2-forming",
+      "scroll": 1147.1325000000002,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "0.499",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "story-h2-settled",
+      "scroll": 1332.8125,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "story-h2-exiting",
+      "scroll": 1687.2925,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.530",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "story-scene",
+      "scroll": 1393,
+      "headings": [
+        {
+          "text": "A Love Letter to My Queers",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "human-scene",
+      "scroll": 4619,
+      "headings": [
+        {
+          "text": "HUMAN",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "becoming-scene",
+      "scroll": 6012,
+      "headings": [
+        {
+          "text": "The geographyof becoming.",
+          "entrance": "1.000",
+          "exit": "0.299",
+          "phase": "dispersion"
+        },
+        {
+          "text": "IDENTITY",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "Love",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        },
+        {
+          "text": "BELONGING",
+          "entrance": "0.365",
+          "exit": "0.000",
+          "phase": "convergence"
+        },
+        {
+          "text": "Vulnerability",
+          "entrance": "0.000",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "preface-scene",
+      "scroll": 7320,
+      "headings": [
+        {
+          "text": "There is a geographyto every life.",
+          "entrance": "1.000",
+          "exit": "0.230",
+          "phase": "dispersion"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "author-scene",
+      "scroll": 9472,
+      "headings": [
+        {
+          "text": "THAMI",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "copy-scene",
+      "scroll": 10671,
+      "headings": [
+        {
+          "text": "Own yourcopy.",
+          "entrance": "0.740",
+          "exit": "0.000",
+          "phase": "convergence"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "label": "footer-settled",
+      "scroll": 11368,
+      "headings": [
+        {
+          "text": "Beyond the labels. Beyond the boundaries.We are all becoming.",
+          "entrance": "1.000",
+          "exit": "0.000",
+          "phase": "settled"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "layouts": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "maxScroll": 10540,
+      "chapters": [
+        {
+          "id": "arrival",
+          "top": 0,
+          "height": 1320
+        },
+        {
+          "id": "story",
+          "top": 1320,
+          "height": 2415
+        },
+        {
+          "id": "human",
+          "top": 3735,
+          "height": 1480
+        },
+        {
+          "id": "becoming",
+          "top": 5215,
+          "height": 1562
+        },
+        {
+          "id": "preface",
+          "top": 6776,
+          "height": 2080
+        },
+        {
+          "id": "author",
+          "top": 8856,
+          "height": 1200
+        },
+        {
+          "id": "copy",
+          "top": 10056,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "maxScroll": 11368,
+      "chapters": [
+        {
+          "id": "arrival",
+          "top": 0,
+          "height": 1393
+        },
+        {
+          "id": "story",
+          "top": 1393,
+          "height": 3227
+        },
+        {
+          "id": "human",
+          "top": 4619,
+          "height": 1393
+        },
+        {
+          "id": "becoming",
+          "top": 6012,
+          "height": 1308
+        },
+        {
+          "id": "preface",
+          "top": 7320,
+          "height": 2152
+        },
+        {
+          "id": "author",
+          "top": 9472,
+          "height": 1198
+        },
+        {
+          "id": "copy",
+          "top": 10671,
+          "height": 1477
+        }
+      ]
+    }
+  ]
+}

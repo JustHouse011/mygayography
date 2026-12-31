@@ -1,0 +1,99 @@
+{
+  "stage": "after",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderer": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmaskedVendor": "Google Inc. (Google)",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "classification": "software",
+    "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+  },
+  "events": [
+    {
+      "label": "arrival / typography assembly",
+      "seconds": 4.179
+    },
+    {
+      "label": "book hover reveal",
+      "seconds": 10.724
+    },
+    {
+      "label": "hover exit restoration",
+      "seconds": 13.141
+    },
+    {
+      "label": "complete forward / moderate scroll",
+      "seconds": 15.355
+    },
+    {
+      "label": "complete reverse",
+      "seconds": 82.872
+    },
+    {
+      "label": "HUMAN / H2 glitter and character assembly",
+      "seconds": 128.082
+    },
+    {
+      "label": "local heading hover dispersion / reconstruction",
+      "seconds": 133.671
+    },
+    {
+      "label": "HUMAN visible disintegration",
+      "seconds": 136.652
+    },
+    {
+      "label": "HUMAN reverse reconstruction",
+      "seconds": 141.179
+    },
+    {
+      "label": "body lines emerge through individual masks",
+      "seconds": 144.775
+    },
+    {
+      "label": "body lines visibly exit their masks",
+      "seconds": 150.124
+    },
+    {
+      "label": "six geography words / individual entrances and exits",
+      "seconds": 154.218
+    },
+    {
+      "label": "portrait / THAMI and DISH spatial assembly and exit",
+      "seconds": 165.821
+    },
+    {
+      "label": "slow departure trails",
+      "seconds": 174.512
+    },
+    {
+      "label": "fast scroll / particle dispersion",
+      "seconds": 190.135
+    },
+    {
+      "label": "rotational trails / spine",
+      "seconds": 196.855
+    },
+    {
+      "label": "trail decay / settled book",
+      "seconds": 204.716
+    },
+    {
+      "label": "capture finished; closing video",
+      "seconds": 204.722
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Video context shutdown exceeded 30 seconds; playable native stream preserved."
+  ],
+  "rawPath": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\docs\\previews\\phase-3e\\after\\page@13efb165f02f11dbe8b5ae2452fc6a7f.webm",
+  "shutdownTimedOut": true,
+  "elapsedMs": 234892,
+  "timing": "Native browser recording; no speed-up or frame rescheduling; software dropped/stalled frames retained.",
+  "audio": "Silent"
+}

@@ -1,0 +1,490 @@
+{
+  "encodedFPS": 8,
+  "frames": 48,
+  "actualCaptureTimesMs": [
+    2054,
+    4154,
+    6206,
+    8176,
+    10111,
+    12142,
+    13880,
+    15640,
+    17436,
+    19277,
+    21018,
+    22718,
+    24374,
+    26245,
+    28160,
+    29941,
+    32172,
+    34297,
+    36459,
+    38283,
+    40388,
+    42523,
+    44387,
+    46247,
+    48228,
+    50359,
+    52591,
+    54588,
+    56359,
+    58289,
+    60223,
+    62494,
+    64722,
+    66546,
+    68240,
+    69940,
+    71724,
+    73677,
+    75917,
+    77935,
+    79855,
+    81674,
+    83662,
+    85689,
+    87666,
+    89906,
+    92722,
+    95542
+  ],
+  "diagnostics": [
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.001,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 845,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 890,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.013,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 935,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.006,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 980,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.004,
+      "glyphs": 3585,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1025,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.008,
+      "glyphs": 5319,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1070,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 5319,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1115,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.007,
+      "glyphs": 5319,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1160,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.003,
+      "glyphs": 5319,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1205,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.008,
+      "glyphs": 5319,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1250,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.012,
+      "glyphs": 3585,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1295,
+      "echoes": 2,
+      "angular": 0,
+      "linear": 0.007,
+      "glyphs": 0,
+      "wake": 176,
+      "hero": 0
+    },
+    {
+      "scroll": 1295,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.001,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1706,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.008,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 2117,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 3585,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 2528,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.009,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 2939,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.001,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 3350,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.009,
+      "glyphs": 6200,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 3761,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.012,
+      "glyphs": 14158,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 4172,
+      "echoes": 2,
+      "angular": 0,
+      "linear": 0.005,
+      "glyphs": 7555,
+      "wake": 176,
+      "hero": 0
+    },
+    {
+      "scroll": 4583,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 11472,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 4994,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 7555,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 5405,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.454,
+      "glyphs": 11032,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 5816,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 4873,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 5816,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 4873,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 5431,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.012,
+      "glyphs": 9751,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 5045,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.009,
+      "glyphs": 12428,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 4659,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 14400,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 4273,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.009,
+      "glyphs": 9670,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 3887,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.012,
+      "glyphs": 14400,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 3501,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.008,
+      "glyphs": 3650,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 3115,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.004,
+      "glyphs": 6200,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 2729,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.001,
+      "glyphs": 6200,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 2344,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1958,
+      "echoes": 1,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 0,
+      "wake": 88,
+      "hero": 0
+    },
+    {
+      "scroll": 1572,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.002,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 1186,
+      "echoes": 2,
+      "angular": 0,
+      "linear": 0,
+      "glyphs": 5319,
+      "wake": 176,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.003,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.006,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.004,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.008,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.011,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.009,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.004,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    },
+    {
+      "scroll": 800,
+      "echoes": 0,
+      "angular": 0,
+      "linear": 0.012,
+      "glyphs": 0,
+      "wake": 0,
+      "hero": 0
+    }
+  ],
+  "silent": true,
+  "method": "Sampled actual browser frames encoded as a time-lapse; playback rate is not rendering FPS."
+}

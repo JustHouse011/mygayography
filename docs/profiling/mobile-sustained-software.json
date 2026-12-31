@@ -1,0 +1,168 @@
+[
+  {
+    "frames": 71,
+    "elapsedMs": 10007.5,
+    "averageFPS": 7.0946789907569325,
+    "medianFPS": 7.524454477556613,
+    "frameTimeMs": {
+      "p50": 132.8999999910593,
+      "p95": 302.75,
+      "p99": 445.47000000327773,
+      "min": 24.299999997019768,
+      "max": 572.7999999970198
+    },
+    "histogram": [
+      {
+        "fromMs": 0,
+        "toMs": 8.333,
+        "frames": 0
+      },
+      {
+        "fromMs": 8.333,
+        "toMs": 16.667,
+        "frames": 0
+      },
+      {
+        "fromMs": 16.667,
+        "toMs": 33.333,
+        "frames": 2
+      },
+      {
+        "fromMs": 33.333,
+        "toMs": 50,
+        "frames": 3
+      },
+      {
+        "fromMs": 50,
+        "toMs": 100,
+        "frames": 9
+      },
+      {
+        "fromMs": 100,
+        "toMs": null,
+        "frames": 57
+      }
+    ],
+    "drawCalls": {
+      "mean": 12,
+      "min": 12,
+      "max": 12
+    },
+    "triangles": {
+      "mean": 20924,
+      "min": 20924,
+      "max": 20924
+    },
+    "textureCount": {
+      "mean": 8,
+      "min": 8,
+      "max": 8
+    },
+    "dpr": {
+      "mean": 0.8197183098591538,
+      "min": 0.8,
+      "max": 1
+    },
+    "request": {
+      "id": "d2bae9af-2587-406b-9288-17a9250c57c4",
+      "composition": "hero",
+      "seconds": 10,
+      "warmupSeconds": 3,
+      "quality": "adaptive",
+      "motion": "animated scene"
+    },
+    "renderer": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google Inc. (Google)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "classification": "software",
+      "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+    },
+    "startedAt": "2026-12-31T15:12:53.766Z",
+    "viewport": {
+      "width": 413.375,
+      "height": 560
+    },
+    "frameTimesMs": [
+      166,
+      144.1000000089407,
+      356.29999999701977,
+      166.5,
+      139.90000000596046,
+      66.69999998807907,
+      117.80000001192093,
+      572.7999999970198,
+      47.3999999910593,
+      125.90000000596046,
+      108.40000000596046,
+      126.79999999701977,
+      98.8999999910593,
+      66.6000000089407,
+      251.5,
+      44.099999994039536,
+      119.6000000089407,
+      118.19999998807907,
+      135.5,
+      130.30000001192093,
+      134,
+      133.09999999403954,
+      133.90000000596046,
+      135.19999998807907,
+      131,
+      184.20000000298023,
+      80.70000000298023,
+      139.5,
+      131.5,
+      390.90000000596046,
+      79.5,
+      144.19999998807907,
+      77.30000001192093,
+      24.899999991059303,
+      116,
+      131.20000000298023,
+      133.20000000298023,
+      134,
+      132.8999999910593,
+      118.5,
+      136.20000000298023,
+      323.90000000596046,
+      109.29999999701977,
+      169.40000000596046,
+      76.8999999910593,
+      129.20000000298023,
+      24.299999997019768,
+      249.1000000089407,
+      112.59999999403954,
+      34,
+      120.20000000298023,
+      148.29999999701977,
+      132.59999999403954,
+      134.6000000089407,
+      131.09999999403954,
+      137.1000000089407,
+      148.29999999701977,
+      144.5,
+      125.5,
+      281.59999999403954,
+      116,
+      53.20000000298023,
+      79,
+      138,
+      144.79999999701977,
+      124.20000000298023,
+      143.5,
+      143.5,
+      137.40000000596046,
+      135.3999999910593,
+      134.79999999701977
+    ],
+    "limitations": [
+      "Rendered-frame wall times include browser scheduling and CPU work; not isolated GPU timings.",
+      "Frame telemetry itself has a small overhead. Texture count is not GPU memory in bytes.",
+      "Hardware-reported device strings do not independently prove acceleration.",
+      "Adaptive DPR changes are retained in the result; compare like-for-like quality and viewport."
+    ]
+  }
+]

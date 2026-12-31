@@ -1,0 +1,13 @@
+{
+  "frontCover": "/assets/book/my-gayography-cover.webp",
+  "backCover": null,
+  "spine": null,
+  "portrait": "/assets/portraits/thami-dish-chainmail-portrait.webp",
+  "model": null,
+  "canonicalUrl": null,
+  "book": {
+    "height": 2.95,
+    "depth": 0.32
+  },
+  "transparentPortrait": "/assets/portraits/thami-dish-transparent.webp"
+}

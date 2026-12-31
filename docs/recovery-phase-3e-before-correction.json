@@ -1,0 +1,15 @@
+{
+  "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-3e-before-correction-20261230-211010.zip",
+  "fileCount": 232,
+  "bytes": 155091661,
+  "sha256": "c7e6d437781b4223a776f464fed31c3381e282c11d61ebb989146741d492d2d9",
+  "verified": true,
+  "excluded": [
+    ".checkpoints",
+    ".git",
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
+}

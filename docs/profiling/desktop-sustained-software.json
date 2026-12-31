@@ -1,0 +1,124 @@
+[
+  {
+    "frames": 27,
+    "elapsedMs": 10089,
+    "averageFPS": 2.6761819803746656,
+    "medianFPS": 3.585514521448752,
+    "frameTimeMs": {
+      "p50": 278.8999999910593,
+      "p95": 594.0099999949335,
+      "p99": 1401.3300000050647,
+      "min": 42.900000005960464,
+      "max": 1678.1000000089407
+    },
+    "histogram": [
+      {
+        "fromMs": 0,
+        "toMs": 8.333,
+        "frames": 0
+      },
+      {
+        "fromMs": 8.333,
+        "toMs": 16.667,
+        "frames": 0
+      },
+      {
+        "fromMs": 16.667,
+        "toMs": 33.333,
+        "frames": 0
+      },
+      {
+        "fromMs": 33.333,
+        "toMs": 50,
+        "frames": 1
+      },
+      {
+        "fromMs": 50,
+        "toMs": 100,
+        "frames": 0
+      },
+      {
+        "fromMs": 100,
+        "toMs": null,
+        "frames": 26
+      }
+    ],
+    "drawCalls": {
+      "mean": 12,
+      "min": 12,
+      "max": 12
+    },
+    "triangles": {
+      "mean": 20924,
+      "min": 20924,
+      "max": 20924
+    },
+    "textureCount": {
+      "mean": 8,
+      "min": 8,
+      "max": 8
+    },
+    "dpr": {
+      "mean": 1.0333333333333339,
+      "min": 0.8,
+      "max": 1.5
+    },
+    "request": {
+      "id": "64ef8be6-477f-42b5-a717-b484eb40fc7c",
+      "composition": "hero",
+      "seconds": 10,
+      "warmupSeconds": 3,
+      "quality": "adaptive",
+      "motion": "animated scene"
+    },
+    "renderer": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google Inc. (Google)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "classification": "software",
+      "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+    },
+    "startedAt": "2026-12-31T15:03:06.641Z",
+    "viewport": {
+      "width": 1008,
+      "height": 805
+    },
+    "frameTimesMs": [
+      520.5999999940395,
+      478.1000000089407,
+      613.5999999940395,
+      546.5999999940395,
+      518.7000000029802,
+      491.90000000596046,
+      543,
+      544.2999999970198,
+      548.2999999970198,
+      1678.1000000089407,
+      127.29999999701977,
+      118.3999999910593,
+      42.900000005960464,
+      208.40000000596046,
+      324.09999999403954,
+      187.5,
+      247.40000000596046,
+      278.8999999910593,
+      170.70000000298023,
+      230.5,
+      329.20000000298023,
+      349.3999999910593,
+      118.6000000089407,
+      214.3999999910593,
+      179.40000000596046,
+      242.59999999403954,
+      236.1000000089407
+    ],
+    "limitations": [
+      "Rendered-frame wall times include browser scheduling and CPU work; not isolated GPU timings.",
+      "Frame telemetry itself has a small overhead. Texture count is not GPU memory in bytes.",
+      "Hardware-reported device strings do not independently prove acceleration.",
+      "Adaptive DPR changes are retained in the result; compare like-for-like quality and viewport."
+    ]
+  }
+]

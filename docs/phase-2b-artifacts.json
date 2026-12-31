@@ -1,0 +1,28 @@
+{
+  "files": [
+    "docs\\previews\\phase-2b\\desktop-arrival.png",
+    "docs\\previews\\phase-2b\\desktop-story.png",
+    "docs\\previews\\phase-2b\\desktop-human.png",
+    "docs\\previews\\phase-2b\\desktop-becoming.png",
+    "docs\\previews\\phase-2b\\desktop-preface.png",
+    "docs\\previews\\phase-2b\\desktop-author.png",
+    "docs\\previews\\phase-2b\\desktop-copy.png",
+    "docs\\previews\\phase-2b\\desktop-forward-reverse-software.webm",
+    "docs\\previews\\phase-2b\\mobile-arrival.png",
+    "docs\\previews\\phase-2b\\mobile-story.png",
+    "docs\\previews\\phase-2b\\mobile-human.png",
+    "docs\\previews\\phase-2b\\mobile-becoming.png",
+    "docs\\previews\\phase-2b\\mobile-preface.png",
+    "docs\\previews\\phase-2b\\mobile-author.png",
+    "docs\\previews\\phase-2b\\mobile-copy.png",
+    "docs\\previews\\phase-2b\\mobile-forward-reverse-software.webm"
+  ],
+  "screenshotCount": 14,
+  "walkthroughCount": 2,
+  "walkthroughDurationSeconds": 18.25,
+  "encodedFPS": 8,
+  "hasAudio": false,
+  "captureMethod": "Time-lapse of actual browser frames; not a real-time hardware benchmark.",
+  "bothReturnToHero": true,
+  "verification": "Both video metadata outputs inspected with Video Understanding; desktop full overview and mobile final-return frames inspected."
+}

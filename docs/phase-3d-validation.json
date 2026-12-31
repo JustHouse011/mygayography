@@ -1,0 +1,884 @@
+{
+  "unit": {
+    "passed": 37,
+    "files": 8,
+    "baseline": 30
+  },
+  "browser": {
+    "total": 48,
+    "baseline": 38,
+    "initialPassed": 44,
+    "initialFailed": 4,
+    "correctedRerunPassed": 4,
+    "skipped": 0,
+    "corrections": [
+      "Native scroll updates guard against clamped ScrollTrigger progress.",
+      "Keyboard test uses an actual focus transition after touch restore.",
+      "Profiler attachment capture given an extended test budget.",
+      "Fresh-page production/reload rerun passed."
+    ]
+  },
+  "typescript": true,
+  "eslint": true,
+  "productionBuild": true,
+  "deployed": false,
+  "physicalGpuMeasured": false,
+  "physicalMobileMeasured": false,
+  "warnings": [
+    "Existing large Three.js production chunk.",
+    "Test-only Three.js CommonJS deprecation warning."
+  ],
+  "heroReadabilityRefinement": {
+    "desktopPassed": true,
+    "mobilePassed": true,
+    "initialCaptionLinesFullyOpaque": true
+  },
+  "responsiveAudit": "six viewports: no horizontal overflow, clipped words or keyword collisions",
+  "performanceSummary": {
+    "unitPassed": 37,
+    "browserChecks": 48,
+    "physicalGPU": false,
+    "physicalMobile": false,
+    "profiles": [
+      {
+        "viewport": "desktop",
+        "before": {
+          "frames": 9,
+          "elapsedMs": 10920.5,
+          "averageFPS": 0.8241380889153427,
+          "medianFPS": 0.9869719699949635,
+          "frameTimeMs": {
+            "p50": 1013.2000000011176,
+            "p95": 2190.7200000006696,
+            "p99": 2780.7040000010284,
+            "min": 903.0999999996275,
+            "max": 2928.2000000011176
+          },
+          "histogram": [
+            {
+              "fromMs": 0,
+              "toMs": 8.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 8.333,
+              "toMs": 16.667,
+              "frames": 0
+            },
+            {
+              "fromMs": 16.667,
+              "toMs": 33.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 33.333,
+              "toMs": 50,
+              "frames": 0
+            },
+            {
+              "fromMs": 50,
+              "toMs": 100,
+              "frames": 0
+            },
+            {
+              "fromMs": 100,
+              "toMs": null,
+              "frames": 9
+            }
+          ],
+          "drawCalls": {
+            "mean": 18,
+            "min": 18,
+            "max": 18
+          },
+          "triangles": {
+            "mean": 21096,
+            "min": 21096,
+            "max": 21096
+          },
+          "textureCount": {
+            "mean": 10,
+            "min": 10,
+            "max": 10
+          },
+          "dpr": {
+            "mean": 1.4222222222222223,
+            "min": 0.8,
+            "max": 1.5
+          },
+          "chapter": "human",
+          "renderer": {
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "unmaskedVendor": "Google Inc. (Google)",
+            "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "classification": "software",
+            "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+          },
+          "quality": "adaptive",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "frameTimesMs": [
+            1000.1999999992549,
+            1026.4000000003725,
+            1084.5,
+            935.7999999988824,
+            1013.2000000011176,
+            903.0999999996275,
+            1030.5999999996275,
+            998.5,
+            2928.2000000011176
+          ],
+          "limitations": [
+            "Browser-rendered frame intervals, not GPU timer queries.",
+            "Draw counts describe the final render pass; environment/shadow passes may add work.",
+            "Software rendering does not establish physical-device performance."
+          ]
+        },
+        "after": {
+          "frames": 10,
+          "elapsedMs": 12566.20000000298,
+          "averageFPS": 0.7957855198864914,
+          "medianFPS": 0.963143108629195,
+          "frameTimeMs": {
+            "p50": 1038.699999999255,
+            "p95": 2250.8399999994763,
+            "p99": 3015.048000001088,
+            "min": 1005.8999999985099,
+            "max": 3206.10000000149
+          },
+          "histogram": [
+            {
+              "fromMs": 0,
+              "toMs": 8.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 8.333,
+              "toMs": 16.667,
+              "frames": 0
+            },
+            {
+              "fromMs": 16.667,
+              "toMs": 33.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 33.333,
+              "toMs": 50,
+              "frames": 0
+            },
+            {
+              "fromMs": 50,
+              "toMs": 100,
+              "frames": 0
+            },
+            {
+              "fromMs": 100,
+              "toMs": null,
+              "frames": 10
+            }
+          ],
+          "drawCalls": {
+            "mean": 20,
+            "min": 20,
+            "max": 20
+          },
+          "triangles": {
+            "mean": 21096,
+            "min": 21096,
+            "max": 21096
+          },
+          "textureCount": {
+            "mean": 10,
+            "min": 10,
+            "max": 10
+          },
+          "dpr": {
+            "mean": 1.4300000000000002,
+            "min": 0.8,
+            "max": 1.5
+          },
+          "chapter": "human",
+          "geometryCount": 31,
+          "activeParticles": 0,
+          "glyphParticles": 0,
+          "wakeParticles": 0,
+          "trailEchoes": 0,
+          "trailVertices": 0,
+          "renderer": {
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "unmaskedVendor": "Google Inc. (Google)",
+            "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "classification": "software",
+            "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+          },
+          "quality": "adaptive",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "frameTimesMs": [
+            1016.1000000014901,
+            1017.5,
+            1081.7000000029802,
+            1059.8999999985099,
+            1011.7000000029802,
+            1015,
+            1005.8999999985099,
+            1069,
+            1083.2999999970198,
+            3206.10000000149
+          ],
+          "limitations": [
+            "Browser-rendered frame intervals, not GPU timer queries.",
+            "Draw counts describe the final render pass; environment/shadow passes may add work.",
+            "Software rendering does not establish physical-device performance."
+          ]
+        },
+        "afterCDP": {
+          "Timestamp": 52181.690982,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": 1,
+          "Frames": 1,
+          "JSEventListeners": 260,
+          "LayoutObjects": 456,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": 568,
+          "Resources": 43,
+          "ContextLifecycleStateObservers": 5,
+          "V8PerContextDatas": 2,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": 1,
+          "AdSubframes": 0,
+          "DetachedScriptStates": 0,
+          "ArrayBufferContents": 197,
+          "LayoutCount": 72,
+          "RecalcStyleCount": 240,
+          "LayoutDuration": 0.940358,
+          "RecalcStyleDuration": 0.091388,
+          "DevToolsCommandDuration": 0.290748,
+          "ScriptDuration": 10.551453,
+          "V8CompileDuration": 0,
+          "TaskDuration": 14.086153,
+          "TaskOtherDuration": 2.212206,
+          "ThreadTime": 4.271152,
+          "ProcessTime": 7.38981,
+          "JSHeapUsedSize": 15494892,
+          "JSHeapTotalSize": 19341312,
+          "FirstMeaningfulPaint": 52147.278418,
+          "DomContentLoaded": 52145.306534,
+          "NavigationStart": 52144.583447
+        },
+        "longTasks": [
+          92,
+          538,
+          197,
+          135,
+          93,
+          1047,
+          200,
+          169,
+          1001,
+          3032,
+          555,
+          338,
+          53,
+          478,
+          186,
+          60,
+          367,
+          111,
+          288,
+          130,
+          61,
+          3188
+        ],
+        "motionSamples": [
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.155
+          },
+          {
+            "echoes": 1,
+            "glyphs": 6200,
+            "wake": 88,
+            "angular": 0.254
+          }
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "before": {
+          "frames": 39,
+          "elapsedMs": 10465.60000000149,
+          "averageFPS": 3.7264944198129535,
+          "medianFPS": 3.742514970070316,
+          "frameTimeMs": {
+            "p50": 267.19999999925494,
+            "p95": 305.1,
+            "p99": 314.0960000004619,
+            "min": 219.10000000149012,
+            "max": 316.30000000074506
+          },
+          "histogram": [
+            {
+              "fromMs": 0,
+              "toMs": 8.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 8.333,
+              "toMs": 16.667,
+              "frames": 0
+            },
+            {
+              "fromMs": 16.667,
+              "toMs": 33.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 33.333,
+              "toMs": 50,
+              "frames": 0
+            },
+            {
+              "fromMs": 50,
+              "toMs": 100,
+              "frames": 0
+            },
+            {
+              "fromMs": 100,
+              "toMs": null,
+              "frames": 39
+            }
+          ],
+          "drawCalls": {
+            "mean": 18,
+            "min": 18,
+            "max": 18
+          },
+          "triangles": {
+            "mean": 21096,
+            "min": 21096,
+            "max": 21096
+          },
+          "textureCount": {
+            "mean": 10,
+            "min": 10,
+            "max": 10
+          },
+          "dpr": {
+            "mean": 0.8000000000000005,
+            "min": 0.8,
+            "max": 0.8
+          },
+          "chapter": "human",
+          "renderer": {
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "unmaskedVendor": "Google Inc. (Google)",
+            "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "classification": "software",
+            "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+          },
+          "quality": "adaptive",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "frameTimesMs": [
+            219.10000000149012,
+            304.5,
+            267.09999999962747,
+            273.90000000037253,
+            262.09999999962747,
+            268.19999999925494,
+            316.30000000074506,
+            223.40000000037253,
+            295.3999999985099,
+            241.2000000011176,
+            255.69999999925494,
+            257.30000000074506,
+            275.90000000037253,
+            270.3999999985099,
+            249.7000000011176,
+            310.5,
+            255.2999999988824,
+            276.7000000011176,
+            273.90000000037253,
+            234.7999999988824,
+            294.80000000074506,
+            265.40000000037253,
+            272.5,
+            273.09999999962747,
+            289.19999999925494,
+            267.90000000037253,
+            266.40000000037253,
+            251.7999999988824,
+            263.6000000014901,
+            266.69999999925494,
+            255.5,
+            267.19999999925494,
+            253.40000000037253,
+            274.30000000074506,
+            291.7999999988824,
+            265.80000000074506,
+            278.5,
+            253.59999999962747,
+            282.7000000011176
+          ],
+          "limitations": [
+            "Browser-rendered frame intervals, not GPU timer queries.",
+            "Draw counts describe the final render pass; environment/shadow passes may add work.",
+            "Software rendering does not establish physical-device performance."
+          ]
+        },
+        "after": {
+          "frames": 36,
+          "elapsedMs": 10112.60000000149,
+          "averageFPS": 3.559915353123301,
+          "medianFPS": 3.533575963892045,
+          "frameTimeMs": {
+            "p50": 283,
+            "p95": 309.72499999962747,
+            "p99": 322.2600000023842,
+            "min": 211.39999999850988,
+            "max": 323.80000000447035
+          },
+          "histogram": [
+            {
+              "fromMs": 0,
+              "toMs": 8.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 8.333,
+              "toMs": 16.667,
+              "frames": 0
+            },
+            {
+              "fromMs": 16.667,
+              "toMs": 33.333,
+              "frames": 0
+            },
+            {
+              "fromMs": 33.333,
+              "toMs": 50,
+              "frames": 0
+            },
+            {
+              "fromMs": 50,
+              "toMs": 100,
+              "frames": 0
+            },
+            {
+              "fromMs": 100,
+              "toMs": null,
+              "frames": 36
+            }
+          ],
+          "drawCalls": {
+            "mean": 20,
+            "min": 20,
+            "max": 20
+          },
+          "triangles": {
+            "mean": 21096,
+            "min": 21096,
+            "max": 21096
+          },
+          "textureCount": {
+            "mean": 10,
+            "min": 10,
+            "max": 10
+          },
+          "dpr": {
+            "mean": 0.8000000000000004,
+            "min": 0.8,
+            "max": 0.8
+          },
+          "chapter": "human",
+          "geometryCount": 31,
+          "activeParticles": 0,
+          "glyphParticles": 0,
+          "wakeParticles": 0,
+          "trailEchoes": 0,
+          "trailVertices": 0,
+          "renderer": {
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "unmaskedVendor": "Google Inc. (Google)",
+            "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "classification": "software",
+            "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+          },
+          "quality": "adaptive",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "frameTimesMs": [
+            323.80000000447035,
+            211.39999999850988,
+            265.8999999985099,
+            306.5,
+            225.39999999850988,
+            275.3999999985099,
+            276.1000000014901,
+            319.3999999985099,
+            283.40000000596046,
+            277.5,
+            269.59999999403954,
+            278.80000000447035,
+            290.1000000014901,
+            286.79999999701977,
+            282.6000000014901,
+            278.3999999985099,
+            290.5,
+            280.6000000014901,
+            269,
+            250.19999999552965,
+            297.80000000447035,
+            295.19999999552965,
+            274.5,
+            289.30000000447035,
+            266.8999999985099,
+            278.20000000298023,
+            300.29999999701977,
+            259,
+            289.79999999701977,
+            283.6000000014901,
+            283.3999999985099,
+            297.20000000298023,
+            299.29999999701977,
+            286.70000000298023,
+            295,
+            275
+          ],
+          "limitations": [
+            "Browser-rendered frame intervals, not GPU timer queries.",
+            "Draw counts describe the final render pass; environment/shadow passes may add work.",
+            "Software rendering does not establish physical-device performance."
+          ]
+        },
+        "afterCDP": {
+          "Timestamp": 52217.441917,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": 1,
+          "Frames": 1,
+          "JSEventListeners": 260,
+          "LayoutObjects": 455,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": 584,
+          "Resources": 43,
+          "ContextLifecycleStateObservers": 5,
+          "V8PerContextDatas": 2,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": 1,
+          "AdSubframes": 0,
+          "DetachedScriptStates": 0,
+          "ArrayBufferContents": 197,
+          "LayoutCount": 79,
+          "RecalcStyleCount": 761,
+          "LayoutDuration": 0.734602,
+          "RecalcStyleDuration": 0.219915,
+          "DevToolsCommandDuration": 0.412993,
+          "ScriptDuration": 9.01404,
+          "V8CompileDuration": 0,
+          "TaskDuration": 12.305184,
+          "TaskOtherDuration": 1.923634,
+          "ThreadTime": 4.527004,
+          "ProcessTime": 7.688318,
+          "JSHeapUsedSize": 15812124,
+          "JSHeapTotalSize": 18030592,
+          "FirstMeaningfulPaint": 52184.561019,
+          "DomContentLoaded": 52183.528749,
+          "NavigationStart": 52182.919059
+        },
+        "longTasks": [
+          100,
+          432,
+          177,
+          405,
+          106,
+          153,
+          895,
+          1929,
+          782,
+          90,
+          156,
+          337,
+          57,
+          182,
+          91,
+          67,
+          50,
+          80,
+          168,
+          209,
+          198,
+          1592,
+          125,
+          126,
+          57,
+          833
+        ],
+        "motionSamples": [
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 0,
+            "glyphs": 0,
+            "wake": 0,
+            "angular": 0.245
+          },
+          {
+            "echoes": 2,
+            "glyphs": 2739,
+            "wake": 176,
+            "angular": 0.023
+          },
+          {
+            "echoes": 2,
+            "glyphs": 2739,
+            "wake": 176,
+            "angular": 0.023
+          },
+          {
+            "echoes": 1,
+            "glyphs": 2200,
+            "wake": 88,
+            "angular": 0.709
+          },
+          {
+            "echoes": 1,
+            "glyphs": 2200,
+            "wake": 88,
+            "angular": 0.366
+          },
+          {
+            "echoes": 0,
+            "glyphs": 4544,
+            "wake": 0,
+            "angular": 0.092
+          }
+        ]
+      }
+    ],
+    "bundle": {
+      "beforeBytes": 1425209,
+      "afterBytes": 1439576,
+      "deltaBytes": 14367
+    }
+  },
+  "creativeReviewAssetsComplete": true,
+  "finalTrailRefinement": {
+    "desktopPassed": true,
+    "mobilePassed": true,
+    "precedingRenderedPoseCached": true
+  },
+  "unitRerunWorkerStartup": {
+    "firstAttempt": "worker startup timeout during concurrent capture; no tests executed",
+    "isolatedRerun": "37 tests passed across 8 files; 14.53 seconds"
+  },
+  "recoveryCheckpoint": {
+    "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-3d-creative-review-20261230-204553.zip",
+    "fileCount": 219,
+    "bytes": 94940702,
+    "sha256": "c2f572b2d9adaa8bae35eb1e23005018af2ffba44ea87b2295f756910b1cd5a8",
+    "verified": true,
+    "excluded": [
+      ".checkpoints",
+      ".git",
+      "dist",
+      "node_modules",
+      "playwright-report",
+      "test-results"
+    ]
+  },
+  "localRouteHTTPStatus": 200
+}

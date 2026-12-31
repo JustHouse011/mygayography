@@ -1,0 +1,15 @@
+{
+  "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-3d-before-amplification-20261230-102620.zip",
+  "fileCount": 161,
+  "bytes": 73402200,
+  "sha256": "2fa6189afa311120b26e2f00da8efae2c73d8cd18f318c38e4a2c40e07801672",
+  "verified": true,
+  "excluded": [
+    ".checkpoints",
+    ".git",
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
+}

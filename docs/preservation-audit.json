@@ -1,0 +1,14 @@
+{
+  "unchangedFiles": [
+    "My Gayography.png",
+    "Playful Chainmail Portrait with Chrome Hoops.png",
+    "public/assets/book/my-gayography-cover.webp",
+    "public/assets/portraits/thami-dish-chainmail-portrait.webp",
+    "public/assets.json",
+    "src/config/experience.ts",
+    "src/experience/materials/textures.ts"
+  ],
+  "studioLightingUnchanged": true,
+  "checkpointSha256": "8369c89d41fc0f6e65412d0be139c67ca7dcbbbdcb68b0c6613cbabb41507278",
+  "verified": true
+}

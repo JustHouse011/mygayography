@@ -1,0 +1,69 @@
+{
+  "stage": "after",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "recordingSize": {
+    "width": 390,
+    "height": 844
+  },
+  "renderer": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmaskedVendor": "Google Inc. (Google)",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "classification": "software",
+    "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+  },
+  "events": [
+    {
+      "label": "arrival / typography assembly",
+      "seconds": 3.022
+    },
+    {
+      "label": "book hover reveal",
+      "seconds": 12.992
+    },
+    {
+      "label": "hover exit restoration",
+      "seconds": 16.052
+    },
+    {
+      "label": "complete forward / moderate scroll",
+      "seconds": 18.703
+    },
+    {
+      "label": "complete reverse",
+      "seconds": 86.072
+    },
+    {
+      "label": "slow departure trails",
+      "seconds": 130.699
+    },
+    {
+      "label": "fast scroll / particle dispersion",
+      "seconds": 146.312
+    },
+    {
+      "label": "rotational trails / spine",
+      "seconds": 152.449
+    },
+    {
+      "label": "trail decay / settled book",
+      "seconds": 160.762
+    },
+    {
+      "label": "capture finished; closing video",
+      "seconds": 160.775
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "rawPath": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\docs\\previews\\phase-3e\\after\\page@814ae623d8daed2a5f8135af692e1129.webm",
+  "shutdownTimedOut": false,
+  "elapsedMs": 333041,
+  "timing": "Native browser recording; no speed-up or frame rescheduling; software dropped/stalled frames retained.",
+  "audio": "Silent"
+}

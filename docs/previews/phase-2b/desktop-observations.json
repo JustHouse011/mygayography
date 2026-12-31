@@ -1,0 +1,160 @@
+{
+  "renderer": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmaskedVendor": "Google Inc. (Google)",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "classification": "software",
+    "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+  },
+  "observations": [
+    {
+      "chapter": "arrival",
+      "pose": {
+        "x": 0.3118496967192822,
+        "y": -0.11205623426724137,
+        "z": -7.335149672772495e-32,
+        "scale": 1.16,
+        "rx": 0.05,
+        "ry": 0.38,
+        "rz": -0.27,
+        "open": 0,
+        "scroll": 0
+      },
+      "metrics": {
+        "fps": 0.585308750365818,
+        "drawCalls": 21,
+        "triangles": 21096,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "story",
+      "pose": {
+        "x": -2.272047790383322,
+        "y": 0.047497118895265145,
+        "z": -5.585472991951493e-46,
+        "scale": 1.040000000000001,
+        "rx": 0.02000000000000023,
+        "ry": 0.1700000000000016,
+        "rz": -0.0200000000000019,
+        "open": 0,
+        "scroll": 1650
+      },
+      "metrics": {
+        "fps": 3.206155819177188,
+        "drawCalls": 21,
+        "triangles": 21096,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "human",
+      "pose": {
+        "x": 2.0492978724823248,
+        "y": -0.09422555062085607,
+        "z": -1.048527182265241e-8,
+        "scale": 1.1199999890953174,
+        "rx": -0.04999999035354993,
+        "ry": -0.4499999593171453,
+        "rz": 0.2199999849012086,
+        "open": 0,
+        "scroll": 4330
+      },
+      "metrics": {
+        "fps": 3.0672158443566993,
+        "drawCalls": 21,
+        "triangles": 21096,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "becoming",
+      "pose": {
+        "x": -1.1582986052048134,
+        "y": 0.16198850760073857,
+        "z": -0.24999997647269484,
+        "scale": 0.8600000056465532,
+        "rx": 0.17999997929597145,
+        "ry": 0.519999922830439,
+        "rz": -0.13999997364941824,
+        "open": 0,
+        "scroll": 6180
+      },
+      "metrics": {
+        "fps": 2.758113450411262,
+        "drawCalls": 21,
+        "triangles": 21096,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "preface",
+      "pose": {
+        "x": -1.059511242769168,
+        "y": -0.24247951784236454,
+        "z": -5.46305088983928e-20,
+        "scale": 0.82,
+        "rx": 0.07981878550630851,
+        "ry": -0.08932044564865692,
+        "rz": 0.03472817825946277,
+        "open": 1,
+        "scroll": 8808
+      },
+      "metrics": {
+        "fps": 2.8495440729362285,
+        "drawCalls": 23,
+        "triangles": 21264,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "author",
+      "pose": {
+        "x": -7.573492692610838,
+        "y": -1.536422817585535,
+        "z": -3.0000002603804976,
+        "scale": 0.2199999908866826,
+        "rx": 0.24999999349048757,
+        "ry": -0.6499999804714627,
+        "rz": -0.14999999609429254,
+        "open": 6.053455007551527e-45,
+        "scroll": 10680
+      },
+      "metrics": {
+        "fps": 5.691789593479177,
+        "drawCalls": 11,
+        "triangles": 17448,
+        "textures": 10,
+        "dpr": 0.8
+      }
+    },
+    {
+      "chapter": "copy",
+      "pose": {
+        "x": -1.8710981803156927,
+        "y": 0.029841894488668825,
+        "z": -5.809008407316045e-27,
+        "scale": 1.2,
+        "rx": 0.02,
+        "ry": 0.35,
+        "rz": -0.04,
+        "open": 8.053420286434009e-74,
+        "scroll": 12180
+      },
+      "metrics": {
+        "fps": 2.3754097581933764,
+        "drawCalls": 21,
+        "triangles": 21098,
+        "textures": 12,
+        "dpr": 0.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "text": "MY",
+    "bg": "linear-gradient(110deg, rgb(215, 212, 210) 5%, rgb(255, 255, 255) 50%, rgb(176, 172, 180) 98%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(221, 216, 211)"
+  },
+  {
+    "text": "M",
+    "bg": "linear-gradient(112deg, rgb(218, 215, 222) 8%, rgb(255, 255, 255) 20%, rgb(166, 163, 174) 96%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(221, 216, 211)"
+  },
+  {
+    "text": "Y",
+    "bg": "linear-gradient(112deg, rgb(218, 215, 222) 8%, rgb(255, 255, 255) 20%, rgb(166, 163, 174) 96%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(221, 216, 211)"
+  },
+  {
+    "text": "GAYOGRAPHY",
+    "bg": "linear-gradient(110deg, rgb(215, 212, 210) 5%, rgb(255, 255, 255) 50%, rgb(176, 172, 180) 98%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(229, 229, 229)"
+  },
+  {
+    "text": "G",
+    "bg": "linear-gradient(112deg, rgb(218, 215, 222) 8%, rgb(255, 255, 255) 20%, rgb(166, 163, 174) 96%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(229, 229, 229)"
+  },
+  {
+    "text": "A",
+    "bg": "linear-gradient(112deg, rgb(218, 215, 222) 8%, rgb(255, 255, 255) 20%, rgb(166, 163, 174) 96%)",
+    "fill": "rgba(0, 0, 0, 0)",
+    "color": "rgb(229, 229, 229)"
+  }
+]

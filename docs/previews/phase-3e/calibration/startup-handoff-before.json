@@ -1,0 +1,45 @@
+[
+  {
+    "time": 899.0999999940395,
+    "state": "waiting",
+    "fallbacks": []
+  },
+  {
+    "time": 1540,
+    "state": "arriving",
+    "fallbacks": []
+  },
+  {
+    "time": 1881.7999999970198,
+    "state": "static",
+    "fallbacks": [
+      {
+        "insideCanvas": true,
+        "width": 0,
+        "height": 0
+      }
+    ]
+  },
+  {
+    "time": 2826,
+    "state": "arriving",
+    "fallbacks": [
+      {
+        "insideCanvas": true,
+        "width": 0,
+        "height": 0
+      }
+    ]
+  },
+  {
+    "time": 9457,
+    "state": "settled",
+    "fallbacks": [
+      {
+        "insideCanvas": true,
+        "width": 0,
+        "height": 0
+      }
+    ]
+  }
+]

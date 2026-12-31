@@ -1,0 +1,24 @@
+:root {
+  --obsidian: #050505;
+  --black: #000;
+  --chrome: #c0c0c0;
+  --silver: #e5e5e5;
+  --ivory: #f5f2ed;
+  --copper: #ae653e;
+  --violet: #a080cc;
+  --display-xxl: clamp(75px, 8.1vw, 140px);
+  --display-xl: clamp(60px, 7vw, 110px);
+  --h1: 64px;
+  --h2: 48px;
+  --h3: 36px;
+  --h4: 28px;
+  --h5: 22px;
+  --h6: 18px;
+  --lead: 32px;
+  --editorial-body: 23px;
+  --body-small: 13px;
+  --navigation: 12px;
+  --caption: 10px;
+  --eyebrow: 9px;
+  --chapter: 10px;
+}

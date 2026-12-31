@@ -1,0 +1,24 @@
+[
+  {
+    "source": "My Gayography.png",
+    "original": "src\\assets\\book\\my-gayography-cover.png",
+    "derivative": "public\\assets\\book\\my-gayography-cover.webp",
+    "width": 1024,
+    "height": 1536,
+    "sourceBytes": 2421530,
+    "derivativeBytes": 1638452,
+    "sourceSha256": "6ffd8e414db4d973e5782511906266eee9b6025e8f66165ecd55526b994faa29",
+    "losslessPixelMatch": true
+  },
+  {
+    "source": "Playful Chainmail Portrait with Chrome Hoops.png",
+    "original": "src\\assets\\portraits\\thami-dish-chainmail-portrait.png",
+    "derivative": "public\\assets\\portraits\\thami-dish-chainmail-portrait.webp",
+    "width": 1024,
+    "height": 1536,
+    "sourceBytes": 2747899,
+    "derivativeBytes": 1699104,
+    "sourceSha256": "2853a57dd3e7537b7370eccdec6eeb3e97ffe80f1b1fccd4b2e617caacb7c298",
+    "losslessPixelMatch": true
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "stage": "after",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "renderer": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmaskedVendor": "Google Inc. (Google)",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "classification": "software",
+    "note": "Classification uses browser-reported renderer strings. Hardware-reported is not independent proof of GPU acceleration; privacy restrictions may hide the device."
+  },
+  "events": [
+    {
+      "label": "arrival / typography assembly",
+      "seconds": 2.933
+    },
+    {
+      "label": "book hover reveal",
+      "seconds": 9.539
+    },
+    {
+      "label": "hover exit restoration",
+      "seconds": 12.924
+    },
+    {
+      "label": "complete forward / moderate scroll",
+      "seconds": 16.185
+    },
+    {
+      "label": "complete reverse",
+      "seconds": 83.521
+    },
+    {
+      "label": "slow departure trails",
+      "seconds": 128.262
+    },
+    {
+      "label": "fast scroll / particle dispersion",
+      "seconds": 143.853
+    },
+    {
+      "label": "rotational trails / spine",
+      "seconds": 150.11
+    },
+    {
+      "label": "trail decay / settled book",
+      "seconds": 157.757
+    },
+    {
+      "label": "capture finished; closing video",
+      "seconds": 157.77
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Video context shutdown exceeded 30 seconds; playable native stream preserved."
+  ],
+  "rawPath": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\docs\\previews\\phase-3e\\after\\page@b1e5c7cb83b43b2d216b6507e9995410.webm",
+  "shutdownTimedOut": true,
+  "elapsedMs": 187903,
+  "timing": "Native browser recording; no speed-up or frame rescheduling; software dropped/stalled frames retained.",
+  "audio": "Silent"
+}

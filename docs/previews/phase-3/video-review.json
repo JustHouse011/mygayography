@@ -1,0 +1,30 @@
+{
+  "clips": [
+    {
+      "file": "desktop-forward-reverse.webm",
+      "durationSeconds": 11.75,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "mobile-forward-reverse.webm",
+      "durationSeconds": 11.75,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "glitter-convergence-hover-dispersion-reconstruction.webm",
+      "durationSeconds": 9.75,
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "sourceFPS": 8,
+  "audio": false,
+  "inspection": [
+    "Desktop ending clears the cover and reverse returns to hero.",
+    "HUMAN supporting line passes behind the photographed cover.",
+    "Mobile exhibition book scrolls above details and closing statement."
+  ],
+  "limitation": "Actual browser frames encoded as sampled time-lapses, not real-time rendering benchmarks."
+}

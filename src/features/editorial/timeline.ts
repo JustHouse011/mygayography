@@ -1,0 +1,240 @@
+export const chapterIds = [
+  "arrival",
+  "story",
+  "human",
+  "becoming",
+  "preface",
+  "author",
+  "copy",
+] as const;
+export type Chapter = (typeof chapterIds)[number];
+export type Pose = {
+  x: number;
+  y: number;
+  z: number;
+  scale: number;
+  rx: number;
+  ry: number;
+  rz: number;
+  open: number;
+  rings: number;
+};
+export type Keyframe = { at: number; pose: Pose };
+const pose = (
+  x: number,
+  y: number,
+  scale: number,
+  rx: number,
+  ry: number,
+  rz: number,
+  open = 0,
+  rings = 1,
+  z = 0,
+): Pose => ({ x, y, z, scale, rx, ry, rz, open, rings });
+export function makeKeyframes(
+  tops: Record<Chapter, number>,
+  heights: Record<Chapter, number>,
+  mobile: boolean,
+): Keyframe[] {
+  return [
+    {
+      at: 0,
+      pose: pose(
+        mobile ? 0.03 : 0.035,
+        -0.015,
+        mobile ? 0.9 : 1.16,
+        0.05,
+        0.38,
+        -0.27,
+      ),
+    },
+    {
+      at: tops.story,
+      pose: pose(
+        mobile ? 0.1 : -0.255,
+        mobile ? 0.26 : 0.01,
+        mobile ? 0.48 : 1.04,
+        0.02,
+        0.17,
+        -0.02,
+        0,
+        0.7,
+      ),
+    },
+    {
+      at: tops.story + heights.story * 0.38,
+      pose: pose(
+        mobile ? -0.1 : 0.255,
+        mobile ? 0.26 : 0.02,
+        mobile ? 0.48 : 1,
+        0.03,
+        -0.35,
+        0.09,
+        0,
+        0.4,
+      ),
+    },
+    {
+      at: tops.story + heights.story * 0.78,
+      pose: pose(
+        mobile ? 0.1 : -0.23,
+        mobile ? 0.26 : 0.01,
+        mobile ? 0.48 : 0.98,
+        0.01,
+        0.22,
+        -0.03,
+        0,
+        0.8,
+      ),
+    },
+    {
+      at: tops.human,
+      pose: pose(
+        mobile ? 0.05 : 0.23,
+        mobile ? -0.05 : -0.02,
+        mobile ? 0.8 : 1.12,
+        -0.05,
+        -0.45,
+        0.22,
+        0,
+        0.6,
+      ),
+    },
+    {
+      at: tops.becoming,
+      pose: pose(
+        mobile ? 0.0 : -0.13,
+        mobile ? 0 : 0.025,
+        mobile ? 0.75 : 0.86,
+        0.18,
+        0.52,
+        -0.14,
+        0,
+        1.4,
+        -0.25,
+      ),
+    },
+    {
+      at: tops.becoming + heights.becoming * 0.65,
+      pose: pose(
+        mobile ? 0.07 : 0.19,
+        mobile ? 0.02 : -0.035,
+        mobile ? 0.7 : 0.92,
+        -0.04,
+        -0.3,
+        0.14,
+        0,
+        1.2,
+      ),
+    },
+    {
+      at: tops.preface,
+      pose: pose(
+        mobile ? 0.12 : 0,
+        mobile ? -0.03 : -0.04,
+        mobile ? 0.64 : 0.94,
+        0.08,
+        0.05,
+        -0.025,
+        0.05,
+        0.45,
+      ),
+    },
+    {
+      at: tops.preface + heights.preface * 0.26,
+      pose: pose(
+        mobile ? 0.19 : -0.12,
+        mobile ? -0.05 : -0.04,
+        mobile ? 0.56 : 0.82,
+        0.08,
+        -0.09,
+        0.035,
+        1,
+        0.22,
+      ),
+    },
+    {
+      at: tops.preface + heights.preface * 0.77,
+      pose: pose(
+        mobile ? 0.19 : 0.12,
+        mobile ? -0.05 : -0.04,
+        mobile ? 0.56 : 0.82,
+        0.04,
+        0.06,
+        -0.025,
+        1,
+        0.12,
+      ),
+    },
+    {
+      at: tops.author,
+      pose: pose(
+        mobile ? -0.85 : -0.85,
+        mobile ? -0.35 : -0.25,
+        0.22,
+        0.25,
+        -0.65,
+        -0.15,
+        0,
+        0.6,
+        -3,
+      ),
+    },
+    {
+      at: tops.author + heights.author * 0.7,
+      pose: pose(
+        mobile ? -0.9 : -0.9,
+        -0.35,
+        0.15,
+        0.2,
+        -0.5,
+        -0.12,
+        0,
+        0.3,
+        -5,
+      ),
+    },
+    {
+      at: tops.copy,
+      pose: pose(
+        mobile ? 0.0 : -0.21,
+        mobile ? 0.14 : 0,
+        mobile ? 0.83 : 1.2,
+        0.02,
+        0.35,
+        -0.04,
+        0,
+        0.2,
+      ),
+    },
+    {
+      at: tops.copy + heights.copy * 0.7,
+      pose: pose(
+        mobile ? 0.0 : -0.21,
+        mobile ? 0.14 : 0,
+        mobile ? 0.83 : 1.2,
+        0.02,
+        0.35,
+        -0.04,
+        0,
+        0.15,
+      ),
+    },
+  ];
+}
+export function samplePose(y: number, keys: Keyframe[]): Pose {
+  if (!keys.length) throw Error("No editorial keyframes");
+  if (y <= keys[0].at) return { ...keys[0].pose };
+  const next = keys.findIndex((k) => k.at > y);
+  if (next < 0) return { ...keys.at(-1)!.pose };
+  const from = keys[next - 1],
+    to = keys[next];
+  const fraction = (y - from.at) / (to.at - from.at);
+  const t = fraction * fraction * (3 - 2 * fraction);
+  return Object.fromEntries(
+    Object.keys(from.pose).map((key) => {
+      const k = key as keyof Pose;
+      return [k, from.pose[k] + (to.pose[k] - from.pose[k]) * t];
+    }),
+  ) as Pose;
+}

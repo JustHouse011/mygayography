@@ -1,0 +1,21 @@
+{
+  "reviewedFinalCaptures": [
+    "desktop-hero-reveal-and-h1.webm",
+    "mobile-hero-reveal-and-h1.webm",
+    "trails-slow-fast-reverse-decay.webm",
+    "trails-rotation.webm"
+  ],
+  "method": "Video frame inspection of final local files",
+  "observations": [
+    "Original photographed cover retained and sharp.",
+    "Opening desktop/mobile captions fully visible.",
+    "Hero displacement and restoration visible.",
+    "Historical secondary outlines visible during movement and reversal.",
+    "Spine/front inspection preserves cover and spine lettering."
+  ],
+  "limitations": [
+    "Sampled silent time-lapses are not live-frame-rate evidence.",
+    "Rotational echoes are subtle in software-rendered capture.",
+    "Physical GPU and physical phone review remain outstanding."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "size": {
+    "width": 390,
+    "height": 844
+  },
+  "settledAt": 12.726,
+  "end": 20.915,
+  "states": [
+    {
+      "time": 1034.0999999940395,
+      "state": "waiting"
+    },
+    {
+      "time": 2762.2999999970198,
+      "state": "arriving"
+    },
+    {
+      "time": 11148,
+      "state": "settled"
+    }
+  ],
+  "errors": [],
+  "timing": "Native wall-clock browser video; no retiming.",
+  "audio": "Silent"
+}

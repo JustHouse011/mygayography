@@ -1,0 +1,131 @@
+{
+  "unit": {
+    "command": "npm test -- --maxWorkers=1 --pool=threads --no-isolate",
+    "passed": 30,
+    "files": 7,
+    "baseline": 25
+  },
+  "browser": {
+    "command": "npx playwright test --workers=1 --reporter=line; npx playwright test --last-failed --workers=1 --reporter=line",
+    "total": 38,
+    "baseline": 34,
+    "initialPassed": 35,
+    "initialFailed": 3,
+    "correctedRerunPassed": 3,
+    "notes": [
+      "Two cached case-sensitive heading selectors corrected.",
+      "Mobile presentation toolbar no longer auto-hides for coarse pointers."
+    ],
+    "finalRefinementChecks": {
+      "productionResponsive": 4,
+      "readerInspection": 2,
+      "passed": true,
+      "note": "Strengthened convergence/dispersion/reverse/idle assertions passed. Desktop production check rerun after click-through correction."
+    }
+  },
+  "typescript": {
+    "command": "npm run typecheck; npm run build",
+    "passed": true
+  },
+  "eslint": {
+    "command": "npm run lint",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "warning": "Existing Three.js chunk exceeds 500 kB uncompressed."
+  },
+  "responsive": {
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1440,
+        1000
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "horizontalOverflow": false,
+    "clippedWords": false,
+    "keywordCollisions": false,
+    "clippedEditorialText": false
+  },
+  "productionSmoke": {
+    "passed": true,
+    "url": "http://127.0.0.1:5185/",
+    "laboratoryRoutesUnavailable": true,
+    "purchasePlaceholders": false
+  },
+  "physicalGpuPerformanceMeasured": false,
+  "deployed": false,
+  "performance": {
+    "frames": 100,
+    "elapsedMs": 30298.399999976158,
+    "averageFPS": 3.3005043170622437,
+    "medianFPS": 3.3422474828352913,
+    "frameTimeMs": {
+      "p50": 299.19999998807907,
+      "p95": 341.5300000011921,
+      "p99": 352.3650000000002,
+      "min": 262.60000002384186,
+      "max": 388.5
+    },
+    "drawCalls": {
+      "mean": 18,
+      "min": 18,
+      "max": 18
+    },
+    "triangles": {
+      "mean": 21096,
+      "min": 21096,
+      "max": 21096
+    },
+    "textureCount": {
+      "mean": 14,
+      "min": 14,
+      "max": 14
+    },
+    "dpr": {
+      "mean": 0.7999999999999985,
+      "min": 0.8,
+      "max": 0.8
+    },
+    "quality": "adaptive",
+    "rendererClassification": "software"
+  },
+  "reviewCapturesComplete": true,
+  "finalRecovery": {
+    "archive": "C:\\Users\\Bongani Nombamba\\Pictures\\My Gayography\\.checkpoints\\phase-3-creative-review-20261230-102046.zip",
+    "fileCount": 160,
+    "bytes": 73401281,
+    "sha256": "4ebaa2c64c88cb5ad614c1a8b19097ef635ff2fdd6da36bab01e819a2ba3749d",
+    "verified": true,
+    "excluded": [
+      ".checkpoints",
+      ".git",
+      "dist",
+      "node_modules",
+      "playwright-report",
+      "test-results"
+    ]
+  },
+  "phase3CreativeReviewReady": true
+}

@@ -1,0 +1,11 @@
+{
+  "source": "My Gayography No BG.png",
+  "derivative": "public\\assets\\portraits\\thami-dish-transparent.webp",
+  "size": [
+    1024,
+    1536
+  ],
+  "rgbaPixelEquality": true,
+  "alphaPreserved": true,
+  "sourceSha256": "c61a80f78d09e73abbbbd6094de9574cda2625bb2112b7f1567c569864852da7"
+}
