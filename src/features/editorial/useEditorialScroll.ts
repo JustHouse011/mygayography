@@ -50,12 +50,24 @@ export function useEditorialScroll(reduced: boolean) {
       const current =
         chapterIds.filter((id) => y >= tops[id] - innerHeight * 0.35).at(-1) ??
         "arrival";
+      const chapterPage = (chapter: Chapter, start: number, span: number) =>
+        Math.min(1, Math.max(0, (y - tops[chapter] - start) / span));
       motion.current = {
         pose: samplePose(y, keys),
-        page: Math.min(
-          1,
-          Math.max(0, (y - tops.preface) / (heights.preface * 0.85)),
-        ),
+        page:
+          current === "becoming"
+            ? chapterPage(
+                "becoming",
+                heights.becoming * 0.08,
+                heights.becoming * 0.72,
+              )
+            : current === "preface"
+              ? chapterPage(
+                  "preface",
+                  heights.preface * 0.2,
+                  heights.preface * 0.6,
+                )
+              : 0,
         chapter: current,
         scroll: y,
         copyTop: tops.copy,

@@ -1,4 +1,5 @@
 import { CanvasTexture, SRGBColorSpace, Texture } from "three";
+import placeholders from "../../content/book-placeholders.json";
 export function imageTexture(image: HTMLImageElement) {
   const t = new Texture(image);
   t.colorSpace = SRGBColorSpace;
@@ -50,4 +51,39 @@ export function publishingTexture(kind: "spine" | "pages" | "grain") {
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   return t;
+}
+export function placeholderBackTexture() {
+  const c = document.createElement("canvas");
+  c.width = 768;
+  c.height = 1152;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#080808";
+  x.fillRect(0, 0, c.width, c.height);
+  x.strokeStyle = "#b8b8b8";
+  x.lineWidth = 2;
+  x.strokeRect(48, 48, c.width - 96, c.height - 96);
+  x.fillStyle = "#e5e4e2";
+  x.textAlign = "center";
+  x.font = "30px Georgia";
+  x.fillText("MY GAYOGRAPHY", c.width / 2, 150);
+  x.fillStyle = "#d5d2cd";
+  x.font = "25px Georgia";
+  const words = placeholders.backCover.split(/\s+/);
+  let line = "";
+  let y = 270;
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (x.measureText(candidate).width > 570) {
+      x.fillText(line, c.width / 2, y);
+      line = word;
+      y += 42;
+    } else line = candidate;
+  }
+  if (line) x.fillText(line, c.width / 2, y);
+  x.fillStyle = "#b9b6b2";
+  x.font = "21px Georgia";
+  x.fillText("THAMI DISH", c.width / 2, 1000);
+  const texture = new CanvasTexture(c);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
 }

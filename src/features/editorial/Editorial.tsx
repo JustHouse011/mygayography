@@ -345,9 +345,13 @@ export default function Editorial() {
           className="ed-section ed-author"
           aria-labelledby="author-title"
         >
-          <h2 id="author-title" className="ed-author-name">
-            <span data-ed-parallax>THAMI</span>
-            <span>DISH</span>
+          <h2
+            id="author-title"
+            className="ed-author-name"
+            aria-label="Thami Dish"
+          >
+            <span data-ed-parallax>Thami</span>
+            <span>Dish</span>
           </h2>
           {portrait.image && (
             <img
@@ -499,6 +503,12 @@ export default function Editorial() {
         <span>THAMI DISH</span>
         <span>MY GAYOGRAPHY</span>
         <a href="#arrival">Return to the beginning ↑</a>
+        <span>
+          Developed by{" "}
+          <a href="https://www.locate.africa" target="_blank" rel="noopener">
+            Bongani Nombamba
+          </a>
+        </span>
       </footer>
     </div>
   );

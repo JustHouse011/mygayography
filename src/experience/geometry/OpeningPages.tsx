@@ -8,7 +8,7 @@ import {
   SRGBColorSpace,
   Mesh,
 } from "three";
-import content from "../../content/editorial.json";
+import placeholders from "../../content/book-placeholders.json";
 export function interiorTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 768;
@@ -21,7 +21,7 @@ export function interiorTexture() {
   ctx.fillText("Preface", 80, 130);
   ctx.font = "21px Georgia";
   let y = 215;
-  for (const paragraph of content.preface.slice(0, 5)) {
+  for (const paragraph of placeholders.insidePages) {
     let line = "";
     for (const word of paragraph.split(" ")) {
       const test = line + word + " ";
@@ -55,8 +55,8 @@ export default function OpeningPages({
   const geometry = useMemo(
     () =>
       Array.from(
-        { length: 3 },
-        () => new PlaneGeometry(width - 0.11, height - 0.12, 28, 1),
+        { length: 4 },
+        () => new PlaneGeometry(width - 0.11, height - 0.12, 32, 8),
       ),
     [width, height],
   );
@@ -85,22 +85,35 @@ export default function OpeningPages({
     geometry.forEach((g, index) => {
       const progress = Math.min(
         1,
-        Math.max(0, (page.current - 0.18 - index * 0.16) / 0.23),
+        Math.max(0, (page.current - 0.12 - index * 0.19) / 0.24),
       );
       const angle = progress * Math.PI * 0.985 * opening.current;
       const pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
-        const column = i % 29;
-        const u = column / 28;
+        const column = i % 33;
+        const row = Math.floor(i / 33);
+        const u = column / 32;
+        const v = row / 8;
         const theta = angle * (0.88 + 0.12 * u);
         pos.setX(i, -width / 2 + 0.055 + u * (width - 0.11) * Math.cos(theta));
+        pos.setY(
+          i,
+          (v - 0.5) * (height - 0.12) +
+            Math.sin(u * Math.PI) *
+              Math.sin(angle) *
+              0.014 *
+              Math.cos(v * Math.PI),
+        );
         pos.setZ(
           i,
           depth / 2 -
             0.035 +
             index * 0.003 +
             u * (width - 0.11) * Math.sin(theta) +
-            Math.sin(u * Math.PI) * 0.08 * Math.sin(angle),
+            Math.sin(u * Math.PI) *
+              0.15 *
+              Math.sin(angle) *
+              (0.75 + 0.25 * Math.cos(v * Math.PI)),
         );
       }
       pos.needsUpdate = true;

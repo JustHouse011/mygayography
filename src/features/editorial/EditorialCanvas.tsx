@@ -59,6 +59,8 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
   }, []);
   const { camera, viewport, gl, invalidate } = useThree();
   const sample = useRef({ elapsed: 0, frames: 0 });
+  const cameraTarget = useMemo(() => new Vector3(), []);
+  const boundsPoint = useMemo(() => new Vector3(), []);
   useEffect(() => {
     const draw = () => invalidate();
     window.addEventListener("editorial-invalidate", draw);
@@ -191,7 +193,8 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     for (const x of [-p.dimensions.width / 2, p.dimensions.width / 2])
       for (const y of [-p.dimensions.height / 2, p.dimensions.height / 2])
         for (const z of [-p.dimensions.depth / 2, p.dimensions.depth / 2]) {
-          const point = new Vector3(x, y, z)
+          const point = boundsPoint
+            .set(x, y, z)
             .applyMatrix4(g.matrixWorld)
             .project(camera);
           const sx = ((point.x + 1) * innerWidth) / 2,
@@ -247,21 +250,30 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
         story: 7.9,
         human: 7.15,
         becoming: 7.75,
-        preface: 7.45,
+        preface: 6.7,
         author: 8.2,
         copy: 7.2,
       };
+      const dolly =
+        p.chapter === "preface"
+          ? 1.2
+          : p.chapter === "human"
+            ? 0.65
+            : p.chapter === "becoming"
+              ? 0.5
+              : 0.35;
       const distance =
         chapterDistance[p.chapter] -
-        Math.sin(progress * Math.PI) * (p.chapter === "human" ? 0.65 : 0.35) +
+        Math.sin(progress * Math.PI) * dolly +
         (1 - entering) * 1.4;
-      const orbit =
-        p.reduced ? 0 : Math.sin(progress * Math.PI * 2) * 0.12;
+      const orbit = p.reduced ? 0 : Math.sin(progress * Math.PI * 2) * 0.12;
       camera.position.lerp(
-        new Vector3(
+        cameraTarget.set(
           orbit * (p.chapter === "author" ? 0.45 : 1),
-          p.reduced ? 0 : Math.sin(progress * Math.PI) * 0.07 +
-            (p.chapter === "becoming" ? 0.08 : 0),
+          p.reduced
+            ? 0
+            : Math.sin(progress * Math.PI) * 0.07 +
+                (p.chapter === "becoming" ? 0.08 : 0),
           distance,
         ),
         instant ? 1 : 1 - Math.exp(-4 * dt),

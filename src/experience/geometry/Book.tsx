@@ -8,7 +8,11 @@ import {
   type Composition,
   type book,
 } from "../../config/experience";
-import { imageTexture, publishingTexture } from "../materials/textures";
+import {
+  imageTexture,
+  placeholderBackTexture,
+  publishingTexture,
+} from "../materials/textures";
 import OpeningPages, { interiorTexture } from "./OpeningPages";
 import { type ReviewMotion } from "../../features/lab/review/useReviewPlayback";
 type Props = {
@@ -48,6 +52,10 @@ export default function Book(p: Props) {
     [p.cover],
   );
   const back = useMemo(() => (p.back ? imageTexture(p.back) : null), [p.back]);
+  const placeholderBack = useMemo(
+    () => (p.back ? null : placeholderBackTexture()),
+    [p.back],
+  );
   const spine = useMemo(
     () => (p.spine ? imageTexture(p.spine) : null),
     [p.spine],
@@ -58,6 +66,7 @@ export default function Book(p: Props) {
   );
   useEffect(() => () => cover?.dispose(), [cover]);
   useEffect(() => () => back?.dispose(), [back]);
+  useEffect(() => () => placeholderBack?.dispose(), [placeholderBack]);
   useEffect(() => () => spine?.dispose(), [spine]);
   useEffect(() => {
     gl.domElement.setAttribute("data-cover", cover ? "ready" : "unavailable");
@@ -268,11 +277,11 @@ export default function Book(p: Props) {
           )}
         </>
       )}
-      {back && (
+      {(back || placeholderBack) && (
         <mesh position={[0, 0, -d / 2 - 0.029]} rotation={[0, Math.PI, 0]}>
           <planeGeometry args={[w, h]} />
           <meshBasicMaterial
-            map={back}
+            map={back ?? placeholderBack}
             toneMapped={false}
             transparent={p.reflection}
             opacity={p.reflection ? 0.15 : 1}

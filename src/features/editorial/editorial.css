@@ -1452,3 +1452,88 @@
 .ed-motion-display {
   background-image: none !important;
 }
+.editorial-preview .ed-author-name {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(88px, 16vw, 230px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.ed-author-name span:first-child {
+  left: 3%;
+  top: 7svh;
+}
+.ed-author-name span:last-child {
+  right: 4%;
+  bottom: 7svh;
+  font-size: inherit;
+}
+.ed-author-caption {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(25px, 3vw, 42px);
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.ed-author-caption span {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.1;
+}
+@media (max-width: 699px) {
+  .editorial-preview .ed-author-name {
+    font-size: clamp(74px, 22vw, 150px);
+  }
+  .ed-author-name span:first-child {
+    top: 8svh;
+  }
+  .ed-author-name span:last-child {
+    right: 5%;
+    bottom: 8svh;
+  }
+  .ed-author-caption {
+    font-size: 24px;
+  }
+  .ed-author-caption span {
+    font-size: 32px;
+  }
+}
+.ed-author-name .ed-char-ink {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (min-width: 700px) {
+  .editorial-preview .ed-author-name {
+    z-index: 7;
+    font-size: clamp(88px, 9vw, 130px);
+    pointer-events: none;
+  }
+  .ed-author-name > span:first-child {
+    left: 4%;
+    top: 30svh;
+  }
+  .ed-author-name > span:last-child {
+    left: 4%;
+    right: auto;
+    top: 45svh;
+    bottom: auto;
+    font-size: inherit;
+  }
+}
+@media (max-width: 699px) {
+  .editorial-preview .ed-author-name {
+    z-index: 7;
+    font-size: clamp(72px, 19vw, 108px);
+    pointer-events: none;
+  }
+  .ed-author-name > span:first-child {
+    left: 4%;
+    top: 30svh;
+  }
+  .ed-author-name > span:last-child {
+    left: 54%;
+    right: auto;
+    top: 30svh;
+    bottom: auto;
+    font-size: inherit;
+  }
+}

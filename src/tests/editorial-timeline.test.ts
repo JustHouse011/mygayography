@@ -6,6 +6,7 @@ import {
   type Chapter,
 } from "../features/editorial/timeline";
 import content from "../content/editorial.json";
+import placeholders from "../content/book-placeholders.json";
 const tops = Object.fromEntries(
   chapterIds.map((id, i) => [id, i * 1000]),
 ) as Record<Chapter, number>;
@@ -37,6 +38,22 @@ describe("reversible editorial choreography", () => {
     for (const key of mobile)
       expect(Object.values(key.pose).every(Number.isFinite)).toBe(true);
   });
+  it("stages the reversible chapter turns, page opening, author close, and final spin", () => {
+    const keys = makeKeyframes(tops, heights, false);
+    const at = (chapter: Chapter, fraction: number) =>
+      samplePose(tops[chapter] + heights[chapter] * fraction, keys);
+    expect(at("story", 0.38).ry).toBeCloseTo(Math.PI);
+    expect(at("story", 0.48).ry).toBeCloseTo(Math.PI);
+    expect(at("human", 0.48).rx).toBeCloseTo(Math.PI);
+    expect(at("human", 0.82).rx).toBeCloseTo(Math.PI * 2);
+    expect(at("human", 0.82).ry).toBeCloseTo(Math.PI * 2);
+    expect(at("becoming", 0.1).open).toBeCloseTo(0.85);
+    expect(at("becoming", 0.9).open).toBe(0);
+    expect(at("preface", 0.26).open).toBe(1);
+    expect(at("author", 0.7).open).toBe(0);
+    expect(at("copy", 0.45).ry).toBeCloseTo(Math.PI * 4 - 0.5);
+    expect(at("copy", 0.7).ry).toBeCloseTo(Math.PI * 4);
+  });
   it("clamps outside the sequence and never mutates its keyframe atlas", () => {
     const keys = makeKeyframes(tops, heights, false);
     const before = JSON.stringify(keys);
@@ -50,5 +67,12 @@ describe("reversible editorial choreography", () => {
     expect(content.preface[0]).toBe("There is a geography to every life.");
     expect(content.preface.at(-2)).toBe("This is mine.");
     expect(content.preface.at(-1)).toBe("Thami Dish");
+  });
+  it("keeps all replaceable lorem copy in the shared placeholder source", () => {
+    expect(placeholders.backCover).toMatch(/^Lorem ipsum/i);
+    expect(placeholders.insidePages.length).toBeGreaterThan(0);
+    expect(
+      placeholders.insidePages.every((page) => /^Lorem ipsum/i.test(page)),
+    ).toBe(true);
   });
 });
