@@ -57,13 +57,6 @@ export default function CinematicLoader() {
     document.body.style.overflow = "hidden";
     window.scrollTo(scrollX, scrollY);
 
-    const rings = [...loader.querySelectorAll<SVGEllipseElement>("ellipse")];
-    rings.forEach((ring) => {
-      ring.style.animation = "none";
-      ring.style.strokeDasharray = "520";
-      ring.style.strokeDashoffset = "520";
-    });
-
     let progress = 0;
     let finished = false;
     let forced = false;
@@ -72,12 +65,6 @@ export default function CinematicLoader() {
 
     const setProgress = (value: number) => {
       progress = Math.max(progress, Math.min(1, value));
-      rings.forEach((ring, index) => {
-        const ringProgress = Math.max(0, Math.min(1, progress * 3 - index));
-        ring.style.strokeDashoffset = String(520 * (1 - ringProgress));
-        ring.style.opacity =
-          progress >= index / 3 ? "1" : String(0.35 + ringProgress * 0.65);
-      });
     };
     setProgress(0);
 

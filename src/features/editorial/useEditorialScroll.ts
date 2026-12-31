@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import {
   chapterIds,
   makeKeyframes,
@@ -27,7 +28,6 @@ const initial: Pose = {
   ry: 0.38,
   rz: -0.27,
   open: 0,
-  rings: 1,
 };
 export function useEditorialScroll(reduced: boolean) {
   const motion = useRef<EditorialMotion>({
@@ -78,24 +78,42 @@ export function useEditorialScroll(reduced: boolean) {
       update();
     };
     measure();
-    const trigger = ScrollTrigger.create({
+    ScrollTrigger.create({
       trigger: ".editorial-document",
       start: "top top",
       end: "bottom bottom",
       onUpdate: update,
       onRefresh: measure,
     });
+    const lenis = new Lenis({
+      smoothWheel: !reduced,
+      syncTouch: false,
+      lerp: reduced ? 1 : 0.08,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
+    });
+    const onLenisScroll = () => {
+      update();
+      window.dispatchEvent(new Event("editorial-invalidate"));
+    };
+    lenis.on("scroll", onLenisScroll);
+    const ticker = (time: number) => {
+      lenis.raf(time * 1000);
+      ScrollTrigger.update();
+    };
+    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.add(ticker);
     void document.fonts.ready.then(() => {
       if (active) ScrollTrigger.refresh();
     });
     window.addEventListener("resize", measure);
-    // Native scrolling must update poses even when ScrollTrigger progress is clamped.
-    window.addEventListener("scroll", update, { passive: true });
     return () => {
       active = false;
+      gsap.ticker.remove(ticker);
+      lenis.off("scroll", onLenisScroll);
+      lenis.destroy();
       window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", update);
-      trigger.kill();
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, [reduced]);
   return { motion, chapter };

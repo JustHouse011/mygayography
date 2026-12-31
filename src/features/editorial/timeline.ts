@@ -17,7 +17,6 @@ export type Pose = {
   ry: number;
   rz: number;
   open: number;
-  rings: number;
 };
 export type Keyframe = { at: number; pose: Pose };
 const pose = (
@@ -28,9 +27,12 @@ const pose = (
   ry: number,
   rz: number,
   open = 0,
-  rings = 1,
+  legacyScale = 1,
   z = 0,
-): Pose => ({ x, y, z, scale, rx, ry, rz, open, rings });
+): Pose => {
+  void legacyScale;
+  return { x, y, z, scale, rx, ry, rz, open };
+};
 export function makeKeyframes(
   tops: Record<Chapter, number>,
   heights: Record<Chapter, number>,

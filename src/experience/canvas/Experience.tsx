@@ -22,7 +22,7 @@ import FrameProfiler from "../review/FrameProfiler";
 import { type ProfileRequest } from "../../features/lab/review/profile";
 import { type ReviewMotion } from "../../features/lab/review/useReviewPlayback";
 import Book from "../geometry/Book";
-import { Studio, Rings, Glitter } from "../scenes/MetalEnvironment";
+import { Studio, Glitter } from "../scenes/MetalEnvironment";
 export type Props = {
   review?: ReviewMotion;
   profileRequest?: ProfileRequest | null;
@@ -203,12 +203,6 @@ function Scene(p: Props) {
       />
       <Studio light={p.light} inspection={p.composition === "inspection"} />
       <Book {...p} />
-      <Rings
-        composition={p.composition}
-        playing={p.playing}
-        reduced={p.reduced}
-        review={p.review}
-      />
       <Glitter
         playing={p.playing}
         visible={

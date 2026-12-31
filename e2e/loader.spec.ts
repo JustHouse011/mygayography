@@ -22,14 +22,6 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
   await expect(page.locator("#mg-cinematic-loader")).toContainText("Loading");
   await expect(page.locator(".mg-loader-title")).toHaveText("MY GAYOGRAPHY");
   await expect(page.locator(".mg-loader-author")).toHaveText("Thami Dish");
-  await expect(page.locator(".mg-loader-rings ellipse")).toHaveCount(3);
-
-  const ringStroke = await page
-    .locator(".mg-loader-rings ellipse")
-    .first()
-    .evaluate((element) => getComputedStyle(element).stroke);
-  expect(ringStroke).not.toContain("rgb");
-
   await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
     timeout: 30000,
   });
@@ -56,7 +48,6 @@ test("repeat visit uses the short fade and reduced motion stays static", async (
   await expect(page.locator("#mg-cinematic-loader")).toBeVisible({
     timeout: 5000,
   });
-  await expect(page.locator(".mg-loader-rings ellipse")).toHaveCount(3);
   await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
     timeout: 10000,
   });

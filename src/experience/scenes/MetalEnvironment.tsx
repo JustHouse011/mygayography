@@ -1,8 +1,7 @@
 import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef, useState, memo } from "react";
-import { Group, MathUtils } from "three";
-import { chrome, type Composition } from "../../config/experience";
+import { Group } from "three";
 import { spectrumGLSL } from "../materials/spectrum";
 function StudioContent(props: { light: number; inspection: boolean }) {
   void props;
@@ -35,61 +34,6 @@ function StudioContent(props: { light: number; inspection: boolean }) {
   );
 }
 export const Studio = memo(StudioContent);
-import { type ReviewMotion } from "../../features/lab/review/useReviewPlayback";
-export function Rings({
-  composition,
-  playing,
-  reduced,
-  review,
-}: {
-  review?: ReviewMotion;
-  composition: Composition;
-  playing: boolean;
-  reduced: boolean;
-}) {
-  const ref = useRef<Group>(null);
-  const targetScale =
-    composition === "geography" ? 1.22 : composition === "portrait" ? 1 : 1;
-  useFrame((s, delta) => {
-    if (!ref.current) return;
-    const dt = Math.min(delta, 1);
-    ref.current.scale.setScalar(
-      reduced
-        ? targetScale
-        : MathUtils.damp(ref.current.scale.x, targetScale, 5, dt),
-    );
-    if (playing) {
-      const time = review?.enabled ? review.time.current : s.clock.elapsedTime;
-      ref.current.rotation.y = Math.sin(time * 0.11) * 0.12;
-      ref.current.rotation.z = Math.sin(time * 0.09) * 0.045;
-    }
-  });
-  return (
-    <group
-      ref={ref}
-      position={[0, 0, -1.7]}
-      visible={composition !== "inspection" && composition !== "exhibition"}
-    >
-      {(composition === "portrait"
-        ? [[-3.7, -1.35, -0.8, 0.38, 0.5, 0.3]]
-        : [
-            [0, 0, -1.75, 2.1, 0.45, 0.75],
-            [-0.12, 0.15, -1.9, 2.75, 1.02, -0.52],
-            [0.3, 0.1, -2.2, 3.2, 0.7, 0.22],
-          ]
-      ).map((a, i) => (
-        <mesh
-          key={i}
-          position={[a[0], a[1], a[2]]}
-          rotation={[a[4], a[5], i * 0.55]}
-        >
-          <torusGeometry args={[a[3], 0.047 + i * 0.008, 20, 144]} />
-          <meshPhysicalMaterial {...chrome} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
 export function Glitter({
   playing,
   visible = true,

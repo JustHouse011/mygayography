@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   OrbitControls,
@@ -15,11 +15,7 @@ import {
 } from "three";
 import { Boundary } from "../../experience/canvas/Experience";
 import Book from "../../experience/geometry/Book";
-import {
-  Studio,
-  Rings,
-  Glitter,
-} from "../../experience/scenes/MetalEnvironment";
+import { Studio, Glitter } from "../../experience/scenes/MetalEnvironment";
 import { angles, type View, type book } from "../../config/experience";
 import { readRenderer } from "../lab/review/profile";
 import { type EditorialMotion } from "./useEditorialScroll";
@@ -28,6 +24,7 @@ import { EditorialProfiler } from "./EditorialProfiler";
 import { BookMotionTrails } from "./BookMotionTrails";
 import { GlyphGlitter } from "./GlyphGlitter";
 import { smooth, type TextMotionStore } from "./useEditorialTextMotion";
+import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 type Props = {
   textMotion: { current: TextMotionStore };
   motion: { current: EditorialMotion };
@@ -44,12 +41,22 @@ type Props = {
 };
 function Rig({ textMotion: textMotionRef, ...p }: Props) {
   const group = useRef<Group>(null);
-  const chromeGroup = useRef<Group>(null);
   const opening = useRef(0);
   const rim = useRef<DirectionalLight>(null);
   const page = useRef(0);
   const first = useRef(true);
   const firstFrame = useRef(true);
+  const particleRef = useRef<Group>(null);
+  const particles = useMemo(() => {
+    let seed = 73;
+    const count = innerWidth < 700 ? 260 : 520;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < positions.length; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      positions[i] = (seed / 4294967296 - 0.5) * (i % 3 === 2 ? 18 : 24);
+    }
+    return positions;
+  }, []);
   const { camera, viewport, gl, invalidate } = useThree();
   const sample = useRef({ elapsed: 0, frames: 0 });
   useEffect(() => {
@@ -89,6 +96,12 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     gl.domElement.setAttribute("data-primary-textured", String(textured));
   }, [p.cover, gl]);
   useFrame((state, delta) => {
+    if (particleRef.current) {
+      particleRef.current.rotation.y +=
+        Math.min(delta, 0.05) * (p.reduced ? 0 : 0.006);
+      particleRef.current.rotation.x =
+        Math.sin(state.clock.elapsedTime * 0.08) * 0.015;
+    }
     if (firstFrame.current) {
       firstFrame.current = false;
       window.dispatchEvent(new Event("mg-first-3d-frame"));
@@ -116,8 +129,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     const arrival = p.reduced ? 1 : cinematic.arrival;
     const entering =
       p.chapter === "arrival" ? smooth((arrival - 0.37) / 0.38) : 1;
-    const assembling =
-      p.chapter === "arrival" ? smooth((arrival - 0.06) / 0.28) : 1;
     const progress = p.motion.current.progress;
     cinematic.sceneProgress = progress;
     g.visible = entering > 0.002;
@@ -225,78 +236,32 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
 
     opening.current = damp(opening.current, pose.open);
     page.current = p.motion.current.page;
-    if (chromeGroup.current) {
-      const r = chromeGroup.current;
-      const choreography: Record<
-        Chapter,
-        [number, number, number, number, number, number]
-      > = {
-        arrival: [0, 0, 0, 0, 0, 0],
-        story: [pose.x > 0 ? -0.16 : 0.16, 0.06, -0.3, 0.3, -0.5, 0.5],
-        human: [-0.06, 0.06, 0.7, 1.0, -0.7, -0.3],
-        becoming: [0, 0, -0.6, -0.3, 0.8, 0.4],
-        preface: [0.16, -0.05, -0.8, 0.8, 0.4, -0.7],
-        author: [-0.26, -0.12, 0.3, -0.6, 0.5, 0.35],
-        copy: [0, 0, -0.5, 0.2, 0, 0.2],
-      };
-      const [x, y, z, rx, ry, rz] = choreography[p.chapter];
-      const presence = Math.sin(progress * Math.PI);
-      r.scale.setScalar(
-        damp(
-          r.scale.x,
-          (p.chapter === "author" ? 0.42 : pose.rings) *
-            (0.2 + assembling * 0.8),
-        ),
-      );
-      r.position.set(
-        damp(r.position.x, x * viewport.width + hover * viewport.width * 0.05),
-        damp(r.position.y, y * viewport.height + hover * 0.18),
-        damp(r.position.z, z - (1 - assembling) * 3),
-      );
-      r.rotation.set(
-        damp(r.rotation.x, rx + (1 - assembling) * 1.1),
-        damp(r.rotation.y, ry + presence * 0.3),
-        damp(r.rotation.z, rz + hover * 0.2 + presence * 0.12),
-      );
-      r.children[0]?.children.forEach((mesh, i) => {
-        const bases = [
-          [0, 0, -1.75],
-          [-0.12, 0.15, -1.9],
-          [0.3, 0.1, -2.2],
-        ];
-        const base = bases[i];
-        if (!base) return;
-        const separation = p.reduced
-          ? 0
-          : (p.chapter === "becoming"
-              ? 0.65
-              : p.chapter === "human"
-                ? 0.35
-                : 0.16) *
-              presence +
-            (1 - assembling) * 1.4;
-        mesh.position.set(
-          base[0] + (i - 1) * separation,
-          base[1] + Math.sin(i * 2) * separation * 0.65,
-          base[2] - i * separation * 0.35,
-        );
-      });
-      gl.domElement.setAttribute("data-scene-progress", progress.toFixed(3));
-      gl.domElement.setAttribute(
-        "data-lighting-intensity",
-        String(rim.current?.intensity ?? 0),
-      );
-    }
+    gl.domElement.setAttribute("data-scene-progress", progress.toFixed(3));
+    gl.domElement.setAttribute(
+      "data-lighting-intensity",
+      String(rim.current?.intensity ?? 0),
+    );
     if (p.chapter !== "copy") {
+      const chapterDistance: Record<Chapter, number> = {
+        arrival: 8.5,
+        story: 7.9,
+        human: 7.15,
+        becoming: 7.75,
+        preface: 7.45,
+        author: 8.2,
+        copy: 7.2,
+      };
       const distance =
-        (p.chapter === "human"
-          ? 8.5 - Math.sin(progress * Math.PI) * 0.75
-          : 8.5) +
+        chapterDistance[p.chapter] -
+        Math.sin(progress * Math.PI) * (p.chapter === "human" ? 0.65 : 0.35) +
         (1 - entering) * 1.4;
+      const orbit =
+        p.reduced ? 0 : Math.sin(progress * Math.PI * 2) * 0.12;
       camera.position.lerp(
         new Vector3(
-          p.reduced ? 0 : Math.sin(progress * Math.PI * 2) * 0.12,
-          p.reduced ? 0 : Math.sin(progress * Math.PI) * 0.07,
+          orbit * (p.chapter === "author" ? 0.45 : 1),
+          p.reduced ? 0 : Math.sin(progress * Math.PI) * 0.07 +
+            (p.chapter === "becoming" ? 0.08 : 0),
           distance,
         ),
         instant ? 1 : 1 - Math.exp(-4 * dt),
@@ -340,6 +305,20 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
   });
   return (
     <>
+      <fog attach="fog" args={["#050505", 9, 24]} />
+      <points ref={particleRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[particles, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.018}
+          sizeAttenuation
+          transparent
+          opacity={0.42}
+          depthWrite={false}
+          color="#e5e4e2"
+        />
+      </points>
       {import.meta.env.DEV && <EditorialProfiler />}
       {!p.reduced && <GlyphGlitter store={textMotionRef} reduced={false} />}
       <Studio light={0.6} inspection={p.chapter === "copy"} />
@@ -372,13 +351,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
         intensity={0.25}
         color="#e5e7ee"
       />
-      <group ref={chromeGroup}>
-        <Rings
-          composition="hero"
-          playing={!p.reduced && !p.paused}
-          reduced={p.reduced}
-        />
-      </group>
       <Glitter
         playing={!p.reduced && !p.paused}
         visible={p.chapter !== "preface" && p.chapter !== "copy"}
@@ -464,6 +436,15 @@ function EditorialCanvas(p: Props) {
         <ContextLifecycle onLost={() => setLost(true)} />
         <PerformanceMonitor onDecline={() => setDpr(0.8)} />
         <Rig {...p} />
+        <EffectComposer enableNormalPass={false}>
+          <Bloom
+            intensity={innerWidth < 700 ? 0.28 : 0.38}
+            luminanceThreshold={0.78}
+            luminanceSmoothing={0.18}
+            mipmapBlur
+          />
+          <Vignette eskil={false} offset={0.18} darkness={0.38} />
+        </EffectComposer>
       </Canvas>
     </Boundary>
   );

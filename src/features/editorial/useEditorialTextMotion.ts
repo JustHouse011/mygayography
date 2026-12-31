@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
 import { createCinematicState, type CinematicState } from "./cinematic";
 
 export type GlyphTarget = {
@@ -190,6 +191,9 @@ export function useEditorialTextMotion(reduced: boolean) {
       introTick = 0,
       burstStart = -Infinity,
       wasHover = 0;
+    let cachedAuthorTop = 0,
+      cachedAuthorBottom = 0,
+      cachedHumanTop = 0;
     const mounted = performance.now();
     const params = new URLSearchParams(location.search);
     const frozenArrival =
@@ -210,8 +214,7 @@ export function useEditorialTextMotion(reduced: boolean) {
     const visibleFallback = () =>
       [...document.querySelectorAll<HTMLElement>(".ed-static-artwork")].some(
         (e) => {
-          const r = e.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && !e.closest("canvas");
+          return !e.closest("canvas") && getComputedStyle(e).display !== "none";
         },
       );
     const tokens = new Map<
@@ -318,6 +321,7 @@ export function useEditorialTextMotion(reduced: boolean) {
       semantic.innerHTML = original.get(element)!;
       element.replaceChildren(semantic, visual);
     };
+    const rectCache = new Map<HTMLElement, DOMRect>();
     const update = () => {
       frame = 0;
       if (!active || !measured) return;
@@ -381,38 +385,34 @@ export function useEditorialTextMotion(reduced: boolean) {
       if (current.cinematic.heroTarget > wasHover) burstStart = now;
       wasHover = current.cinematic.heroTarget;
       const burst = smooth((now - burstStart) / 1100);
-      // Read all element boxes before writing animation properties.
-      const rects = new Map(
-        [...headings, ...bodies].map((e) => [e, e.getBoundingClientRect()]),
-      );
       current.readingShields =
         innerWidth < 700
           ? [...root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act")]
-              .map((e) => e.getBoundingClientRect())
-              .filter((r) => r.bottom > 0 && r.top < h)
-              .map(
-                (r) =>
-                  [r.left, r.top, r.right, r.bottom] as [
-                    number,
-                    number,
-                    number,
-                    number,
-                  ],
-              )
+              .map((e) => {
+                const r = rectCache.get(e);
+                return r
+                  ? [r.left, r.top - scroll, r.right, r.bottom - scroll]
+                  : null;
+              })
+              .filter((r): r is number[] => !!r && r[3] > 0 && r[1] < h)
+              .map((r) => r as [number, number, number, number])
           : [];
       const heroDeparture = smooth((scroll / h - 0.3) / 0.54);
       preview.style.setProperty("--hero-departure", String(heroDeparture));
       preview.dataset.heroDeparted = String(heroDeparture > 0.995);
-      const authorRect = document
-        .getElementById("author")!
-        .getBoundingClientRect();
-      const humanRect = document
-        .getElementById("human")!
-        .getBoundingClientRect();
+      const authorRect = {
+        top: cachedAuthorTop - scroll,
+        bottom: cachedAuthorBottom - scroll,
+      };
+      const humanRect = { top: cachedHumanTop - scroll };
       for (const target of current.targets) {
         const element = target.element,
-          r = rects.get(element)!;
-        const p = textPhase(r.top, r.bottom, h);
+          cached = rectCache.get(element);
+        if (!cached) continue;
+        const rTop = cached.top - scroll,
+          rBottom = rTop + cached.height,
+          rWidth = cached.width;
+        const p = textPhase(rTop, rBottom, h);
         let enter = p.entrance,
           exit = p.exit;
         if (element.closest("#arrival")) {
@@ -430,12 +430,12 @@ export function useEditorialTextMotion(reduced: boolean) {
           exit = 0;
         }
         const phase = Math.min(1, 1 - enter + exit);
-        target.left = r.left;
-        target.top = r.top;
-        target.width = r.width;
-        target.height = r.height;
+        target.left = cached.left;
+        target.top = rTop;
+        target.width = rWidth;
+        target.height = cached.height;
         target.phase = staticText ? 0 : phase;
-        target.alpha = r.bottom > -h * 0.3 && r.top < h * 1.25 ? 1 : 0;
+        target.alpha = rBottom > -h * 0.3 && rTop < h * 1.25 ? 1 : 0;
         // Conceal actual letterforms, not just a translucent whole heading.
         element.style.opacity = target.alpha ? "1" : "0";
         element.style.setProperty("--ed-sweep", String(enter));
@@ -471,24 +471,27 @@ export function useEditorialTextMotion(reduced: boolean) {
           );
         }
         const pointer = current.pointer,
-          localX = pointer.x - r.left,
-          localY = pointer.y - r.top;
+          localX = pointer.x - cached.left,
+          localY = pointer.y - rTop;
         const near =
           !staticText &&
           pointer.active &&
           localX > -40 &&
-          localX < r.width + 40 &&
+          localX < rWidth + 40 &&
           localY > -30 &&
-          localY < r.height + 30;
+          localY < cached.height + 30;
         element.style.maskImage = near
           ? `radial-gradient(circle at ${localX}px ${localY}px, transparent 0px, transparent 30px, #000 105px)`
           : "none";
       }
       bodies.forEach((element, index) => {
         element.style.removeProperty("opacity");
-        const r = rects.get(element)!,
+        const cached = rectCache.get(element);
+        if (!cached) return;
+        const rTop = cached.top - scroll,
+          rBottom = rTop + cached.height,
           control = element.tagName === "BUTTON" || element.tagName === "A";
-        const p = textPhase(r.top, r.bottom, h);
+        const p = textPhase(rTop, rBottom, h);
         const hero = !!element.closest("#arrival");
         let enter = staticText
           ? 1
@@ -527,7 +530,7 @@ export function useEditorialTextMotion(reduced: boolean) {
           ...element.querySelectorAll<HTMLElement>(".ed-line-ink"),
         ];
         lines.forEach((line, i) => {
-          const top = r.top + (i * r.height) / lines.length;
+          const top = rTop + (i * cached.height) / lines.length;
           const e = staticText
             ? 1
             : hero
@@ -578,11 +581,9 @@ export function useEditorialTextMotion(reduced: boolean) {
           x > 0 ? "dispersion" : e < 1 ? "convergence" : "settled";
       }
       window.dispatchEvent(new Event("editorial-invalidate"));
-      if (!staticText && ((frozenArrival === null && arrival < 1) || burst < 1))
-        frame = requestAnimationFrame(update);
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (active) update();
     };
     const measure = () => {
       if (!active) return;
@@ -646,6 +647,20 @@ export function useEditorialTextMotion(reduced: boolean) {
       });
       current.revision++;
       measured = true;
+      rectCache.clear();
+      const cacheRect = (element: HTMLElement) => {
+        const r = element.getBoundingClientRect();
+        rectCache.set(element, new DOMRect(r.left, r.top + window.scrollY, r.width, r.height));
+      };
+      [...headings, ...bodies].forEach(cacheRect);
+      root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act").forEach(cacheRect);
+      const author = document.getElementById("author")?.getBoundingClientRect();
+      const human = document.getElementById("human")?.getBoundingClientRect();
+      if (author) {
+        cachedAuthorTop = author.top + window.scrollY;
+        cachedAuthorBottom = author.bottom + window.scrollY;
+      }
+      if (human) cachedHumanTop = human.top + window.scrollY;
       update();
     };
     const pointer = (e: PointerEvent) => {
@@ -674,16 +689,16 @@ export function useEditorialTextMotion(reduced: boolean) {
         schedule();
       }
     }, 200);
-    window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("pointermove", pointer, { passive: true });
     document.addEventListener("pointerleave", leave);
     window.addEventListener("editorial-hero-change", schedule);
+    gsap.ticker.add(update);
     return () => {
       active = false;
       cancelAnimationFrame(frame);
       clearInterval(readiness);
-      window.removeEventListener("scroll", update);
+      gsap.ticker.remove(update);
       window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", pointer);
       document.removeEventListener("pointerleave", leave);
