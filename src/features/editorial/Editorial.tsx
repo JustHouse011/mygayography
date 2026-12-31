@@ -12,6 +12,7 @@ import { useEditorialScroll } from "./useEditorialScroll";
 import { useHeroReveal } from "./useHeroReveal";
 import { useEditorialTextMotion } from "./useEditorialTextMotion";
 import content from "../../content/editorial.json";
+import CinematicLoader from "../loading/CinematicLoader";
 import "./editorial.css";
 const World = lazy(() => import("./EditorialCanvas"));
 function ControlWords({ text }: { text: string }) {
@@ -99,6 +100,7 @@ export default function Editorial() {
       data-hero-pinned={hero.pinned}
       data-inspecting={inspect && chapter === "copy"}
     >
+      <CinematicLoader />
       <header className="ed-header">
         <a className="ed-wordmark" href="#arrival">
           THAMI DISH<span>MY GAYOGRAPHY</span>

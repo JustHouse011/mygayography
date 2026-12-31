@@ -327,13 +327,18 @@ export function useEditorialTextMotion(reduced: boolean) {
       current.scrollY = scroll;
       const fallback =
         !current.ready && (visibleFallback() || now - mounted > 8000);
+      const loaderWaiting =
+        !!document.getElementById("mg-cinematic-loader") &&
+        document.documentElement.dataset.cinematicLoaderLifted !== "true";
       const staticText =
-        reduced || fallback || !!document.querySelector(".ed-asset-error");
+        !loaderWaiting &&
+        (reduced || fallback || !!document.querySelector(".ed-asset-error"));
       if (
         current.ready &&
         current.cinematic.preparedFrames >= 2 &&
         document.querySelector('canvas[data-cover="ready"]') &&
-        introStart < 0
+        introStart < 0 &&
+        document.documentElement.dataset.cinematicLoaderLifted === "true"
       ) {
         introStart = now;
         introTick = now;

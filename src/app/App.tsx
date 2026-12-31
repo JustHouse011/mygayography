@@ -1,10 +1,18 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 const Editorial = lazy(() => import("../features/editorial/Editorial"));
 const Lab = import.meta.env.DEV
   ? lazy(() => import("../features/lab/Lab"))
   : () => null;
 export default function App() {
+  useEffect(() => {
+    const path = location.pathname;
+    if (path === "/lab" || (path !== "/" && path !== "/lab/editorial")) {
+      document.getElementById("mg-cinematic-loader")?.remove();
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+  }, []);
   return (
     <>
       <a className="skip" href="#main">

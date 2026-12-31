@@ -49,6 +49,7 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
   const rim = useRef<DirectionalLight>(null);
   const page = useRef(0);
   const first = useRef(true);
+  const firstFrame = useRef(true);
   const { camera, viewport, gl, invalidate } = useThree();
   const sample = useRef({ elapsed: 0, frames: 0 });
   useEffect(() => {
@@ -88,6 +89,10 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     gl.domElement.setAttribute("data-primary-textured", String(textured));
   }, [p.cover, gl]);
   useFrame((state, delta) => {
+    if (firstFrame.current) {
+      firstFrame.current = false;
+      window.dispatchEvent(new Event("mg-first-3d-frame"));
+    }
     const g = group.current;
     if (!g) return;
     const pose = p.motion.current.pose;
@@ -404,6 +409,7 @@ function ContextLifecycle({ onLost }: { onLost: () => void }) {
   useEffect(() => {
     const lost = (e: Event) => {
       e.preventDefault();
+      window.dispatchEvent(new Event("mg-webgl-failed"));
       onLost();
     };
     gl.domElement.addEventListener("webglcontextlost", lost);
