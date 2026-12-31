@@ -3,21 +3,9 @@ import { useFrame } from "@react-three/fiber";
 import { useRef, useState, memo } from "react";
 import { Group, MathUtils } from "three";
 import { chrome, type Composition } from "../../config/experience";
-const spectrum = [
-  "#d44a43",
-  "#e89b5b",
-  "#d4c382",
-  "#7cb6a0",
-  "#728cce",
-  "#ab81bc",
-];
-function StudioContent({
-  light,
-  inspection,
-}: {
-  light: number;
-  inspection: boolean;
-}) {
+import { spectrumGLSL } from "../materials/spectrum";
+function StudioContent(props: { light: number; inspection: boolean }) {
+  void props;
   return (
     <>
       <ambientLight intensity={0.55} />
@@ -42,17 +30,6 @@ function StudioContent({
           rotation={[Math.PI / 2, 0, 0]}
         />
         <Lightformer intensity={0.6} position={[0, 0, 6]} scale={[4, 3, 1]} />
-        {!inspection &&
-          spectrum.map((color, i) => (
-            <Lightformer
-              key={color}
-              color={color}
-              intensity={light * 0.85}
-              position={[(i - 2.5) * 1.6, -2.7, -2]}
-              scale={[0.6, 2.4, 1]}
-              rotation={[0, Math.PI, 0]}
-            />
-          ))}
       </Environment>
     </>
   );
@@ -63,14 +40,12 @@ export function Rings({
   composition,
   playing,
   reduced,
-  light,
   review,
 }: {
   review?: ReviewMotion;
   composition: Composition;
   playing: boolean;
   reduced: boolean;
-  light: number;
 }) {
   const ref = useRef<Group>(null);
   const targetScale =
@@ -109,11 +84,7 @@ export function Rings({
           rotation={[a[4], a[5], i * 0.55]}
         >
           <torusGeometry args={[a[3], 0.047 + i * 0.008, 20, 144]} />
-          <meshPhysicalMaterial
-            {...chrome}
-            iridescence={light * 0.22}
-            iridescenceIOR={1.32}
-          />
+          <meshPhysicalMaterial {...chrome} />
         </mesh>
       ))}
     </group>
@@ -150,8 +121,8 @@ export function Glitter({
         <shaderMaterial
           transparent
           depthWrite={false}
-          vertexShader="varying float a;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8);a=.26;}"
-          fragmentShader="varying float a;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.9,.91,1.,a*(1.-d*2.));}"
+          vertexShader="varying float a;varying float h;void main(){h=fract(position.x*7.31+position.y*3.17);vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8);a=.26;}"
+          fragmentShader={`${spectrumGLSL}varying float a;varying float h;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;bool c=fract(h*11.3)>.75;gl_FragColor=vec4(c?pride(h):vec3(.9,.91,1.),(c?.6:a)*(1.-d*2.));}`}
         />
       </points>
     </group>

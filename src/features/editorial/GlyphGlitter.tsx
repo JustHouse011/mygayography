@@ -10,11 +10,12 @@ import {
   DynamicDrawUsage,
 } from "three";
 import type { TextMotionStore } from "./useEditorialTextMotion";
+import { spectrumGLSL } from "../../experience/materials/spectrum";
 import { ReadingShield } from "./ReadingShield";
 const vertex = `
 attribute vec2 home;attribute float phase;attribute float visibility;attribute float seed;attribute float wordGroup;
 uniform vec2 resolution;uniform vec2 pointer;uniform float pointerStrength;uniform float time;uniform float pixelRatio;uniform float velocity;uniform float direction;uniform float hero;
-varying float opacity;varying float sparkle;varying vec2 screenPosition;
+varying float opacity;varying float sparkle;varying vec2 screenPosition;varying float accent;varying float hue;
 void main(){
  vec2 delta=home-pointer;float local=(1.-smoothstep(0.,155.,length(delta)))*pointerStrength;
  float stagger=wordGroup*.2;
@@ -26,15 +27,18 @@ void main(){
  p+=vec2(velocity*direction*spread*115.,-spread*(30.+velocity*55.));
  screenPosition=p;gl_Position=vec4(p.x/resolution.x*2.-1.,1.-p.y/resolution.y*2.,0.,1.);
  gl_PointSize=(1.7+seed*1.8+local*.7)*pixelRatio;
+ float pick=step(.75,fract(seed*13.7));gl_PointSize*=1.+pick*.7;
  float emergence=sin(clamp(phase,0.,1.)*3.14159);
  float quiet=hero*.24*pow(max(0.,sin(time*.7+seed*191.)),12.);
  opacity=visibility*max(max(emergence*1.0,local*1.0),quiet)*(1.-smoothstep(.90,1.,phase));
+ accent=step(.75,fract(seed*13.7))*smoothstep(.02,.35,max(emergence,local));
+ hue=fract(seed*7.31);
  sparkle=.68+.32*sin(seed*137.+time*1.5+velocity);
 }`;
-const fragment = `precision highp float;uniform vec4 bookBounds;varying vec2 screenPosition;varying float opacity;varying float sparkle;
+const fragment = `precision highp float;${spectrumGLSL}varying float accent;varying float hue;uniform vec4 bookBounds;varying vec2 screenPosition;varying float opacity;varying float sparkle;
 void main(){if(screenPosition.x>bookBounds.x&&screenPosition.x<bookBounds.z&&screenPosition.y>bookBounds.y&&screenPosition.y<bookBounds.w)discard;
 vec2 p=abs(gl_PointCoord-.5);float facet=1.-smoothstep(.26,.48,p.x+p.y);float bloom=exp(-dot(p,p)*19.)*.09;
-if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);gl_FragColor=vec4(silver,(facet+bloom)*opacity);}`;
+if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);gl_FragColor=vec4(mix(silver,pride(hue),accent),(facet+bloom)*opacity);}`;
 export function GlyphGlitter({
   store,
   reduced,

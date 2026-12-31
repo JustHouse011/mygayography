@@ -372,7 +372,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
           composition="hero"
           playing={!p.reduced && !p.paused}
           reduced={p.reduced}
-          light={0.6}
         />
       </group>
       <Glitter

@@ -207,7 +207,6 @@ function Scene(p: Props) {
         composition={p.composition}
         playing={p.playing}
         reduced={p.reduced}
-        light={p.light}
         review={p.review}
       />
       <Glitter

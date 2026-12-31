@@ -14,6 +14,7 @@ import {
   Vector4,
 } from "three";
 import { TransformHistory, echoOpacity, motionEnergy } from "./cinematic";
+import { spectrumGLSL } from "../../experience/materials/spectrum";
 import type { TextMotionStore } from "./useEditorialTextMotion";
 type Part = { mesh: Mesh; edges: Float32Array };
 /** Rounded outlines are extracted from actual board vertices, not a replacement book. */
@@ -64,10 +65,10 @@ export function structuralEdges(geometry: BufferGeometry): Float32Array {
   }
   return new Float32Array(lines);
 }
-const vertex = `attribute float opacity; varying float alpha;varying float tint;void main(){alpha=opacity;tint=position.y*.02;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const fragment = `precision highp float;uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;uniform float ribbon;varying float alpha;varying float tint;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;if(alpha<.003)discard;vec3 silver=mix(vec3(.82,.85,.89),vec3(.98,.95,.94),clamp(tint,0.,1.));vec3 spectral=.5+.5*cos(vec3(0.,2.094,4.188)+tint*8.);silver=mix(silver,spectral,.055*ribbon);gl_FragColor=vec4(silver,alpha);}`;
-const pointVertex = `attribute float opacity;varying float alpha;void main(){alpha=opacity;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(17./max(2.,-p.z),1.2,3.8);}`;
-const pointFragment = `precision highp float;uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;gl_FragColor=vec4(.91,.93,.97,(core+halo)*alpha);}`;
+const vertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float edge=float(gl_VertexID/2);accent=step(.75,fract(edge*.618));hue=fract(edge*.137);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;uniform float ribbon;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;if(alpha<.003)discard;vec3 silver=vec3(.86,.88,.91);float c=accent*(.8+.2*ribbon);gl_FragColor=vec4(mix(silver,pride(hue),c),min(1.,alpha*(1.+c*1.6)));}`;
+const pointVertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float id=float(gl_VertexID);accent=step(.75,fract(id*.618));hue=fract(id*.137);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(17./max(2.,-p.z),1.2,3.8);}`;
+const pointFragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;gl_FragColor=vec4(mix(vec3(.91,.93,.97),pride(hue),accent),(core+halo)*alpha);}`;
 export function BookMotionTrails({
   bookRef,
   store: storeRef,
