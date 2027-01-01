@@ -1617,3 +1617,141 @@
     right: 6%;
   }
 }
+
+/* ---------------------------------------------------------------
+   Spacing and type system. Change values here, not per section.
+   --------------------------------------------------------------- */
+.editorial-preview {
+  --gutter: 7%;
+  --column-start: 58%;
+  --column-width: min(35vw, 560px);
+  --space-xs: 16px;
+  --space-s: 24px; /* label to title */
+  --space-m: 32px; /* title to text, text to action */
+  --space-p: 20px; /* paragraph to paragraph */
+  --title-size: clamp(40px, 5vw, 76px);
+  --statement-size: clamp(52px, 7vw, 104px);
+  --lead-size: clamp(22px, 2vw, 28px);
+  --body-size: clamp(19px, 1.5vw, 22px);
+  --label-size: 12px;
+}
+.editorial-preview .ed-kicker {
+  font-size: var(--label-size);
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  margin: 0 0 var(--space-s);
+}
+.editorial-preview :is(#story-title, #becoming-title, #preface-title, #copy-title) {
+  font-size: var(--title-size);
+  line-height: 1.1;
+  margin: 0 0 var(--space-m);
+}
+.editorial-preview :is(.ed-large-quote, .ed-act-heading) {
+  font-size: var(--statement-size);
+  line-height: 1.05;
+}
+.editorial-preview .ed-copy > p:not(.ed-kicker),
+.editorial-preview .ed-preface-act > p:not(.ed-act-heading),
+.editorial-preview .ed-copy-product > p:not(.ed-kicker, .ed-inspection-note, .ed-purchase-note) {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  margin: 0 0 var(--space-p);
+}
+.editorial-preview .ed-copy > p.ed-lead,
+.editorial-preview .ed-human-intro {
+  font-size: var(--lead-size);
+  line-height: 1.4;
+}
+.editorial-preview .ed-copy > p.ed-large-quote {
+  font-size: var(--statement-size);
+  line-height: 1.05;
+  margin: 0 0 var(--space-m);
+}
+.editorial-preview .ed-preface-act > p.ed-act-heading {
+  margin: 0;
+}
+.editorial-preview .ed-preface-act > p:not(.ed-act-heading) + p.ed-act-heading,
+.editorial-preview .ed-preface-act > p.ed-act-heading + p {
+  margin-top: var(--space-m);
+}
+.editorial-preview .ed-copy > p:last-child {
+  margin-bottom: 0;
+}
+.editorial-preview :is(.ed-text-button, .ed-inspection-controls) {
+  margin-top: var(--space-m);
+}
+.editorial-preview .ed-copy-product > p:not(.ed-kicker):last-of-type {
+  margin-bottom: 0;
+}
+.editorial-preview .ed-hero-caption > p:last-child {
+  margin: 0;
+}
+.editorial-preview .ed-hero-caption > .ed-kicker {
+  margin-bottom: var(--space-xs);
+}
+.editorial-preview .ed-author-caption br {
+  display: none;
+}
+.editorial-preview .ed-author-caption > span {
+  display: block;
+  margin: 0;
+}
+.editorial-preview .ed-author-caption > .ed-author-signature {
+  margin-top: var(--space-s);
+}
+.editorial-preview .ed-author-caption > .ed-author-bio {
+  margin-top: var(--space-xs);
+  font-size: var(--body-size);
+  line-height: 1.5;
+}
+/* One left edge and one right-column edge across the site. */
+.editorial-preview :is(.ed-hero-caption, .ed-human-intro, .ed-becoming-intro, .ed-preface-intro, .ed-act-two, .ed-author-caption) {
+  left: var(--gutter);
+}
+@media (min-width: 700px) {
+  .editorial-preview .ed-story-frame {
+    padding-inline: var(--gutter);
+  }
+  .editorial-preview .ed-story-frame .ed-copy {
+    width: var(--column-width);
+    padding: 0;
+  }
+  .editorial-preview .ed-story-right .ed-copy {
+    /* 58% of the page, measured inside the 7% gutters. */
+    margin-left: 59.3%;
+    margin-right: 0;
+  }
+  .editorial-preview .ed-act-one {
+    left: var(--column-start);
+    right: auto;
+    width: var(--column-width);
+  }
+  .editorial-preview .ed-act-two {
+    width: var(--column-width);
+  }
+  .editorial-preview .ed-copy-product,
+  .editorial-preview .ed-closing {
+    margin-left: var(--column-start);
+    width: var(--column-width);
+  }
+}
+@media (max-width: 699px) {
+  .editorial-preview {
+    --gutter: 6%;
+    --space-s: 16px;
+    --space-m: 24px;
+    --space-p: 16px;
+    --title-size: clamp(38px, 11vw, 56px);
+    --statement-size: clamp(48px, 14vw, 72px);
+    --lead-size: 23px;
+    --body-size: 20px;
+    --label-size: 11px;
+  }
+}
+@media (max-width: 699px) {
+  .editorial-preview :is(.ed-act-one, .ed-act-two) {
+    left: var(--gutter);
+    right: auto;
+    width: 88%;
+  }
+}
