@@ -11,7 +11,10 @@ import {
   type Pose,
   type Keyframe,
 } from "./timeline";
+import placeholders from "../../content/book-placeholders.json";
 gsap.registerPlugin(ScrollTrigger);
+const pageTurnCount = Math.ceil((placeholders.insidePages.length - 1) / 2);
+const becomingTurns = Math.floor(pageTurnCount / 2);
 export type EditorialMotion = {
   pose: Pose;
   page: number;
@@ -56,23 +59,27 @@ export function useEditorialScroll(reduced: boolean, enabled: boolean) {
       const chapterChanged = state.chapter !== current;
       samplePoseInto(y, keys, state.pose);
       if (current === "becoming")
-        state.page = Math.min(
-          1,
-          Math.max(
-            0,
-            (y - tops.becoming - heights.becoming * 0.08) /
-              (heights.becoming * 0.72),
-          ),
-        );
+        state.page =
+          Math.min(
+            1,
+            Math.max(
+              0,
+              (y - tops.becoming - heights.becoming * 0.1) /
+                (heights.becoming * 0.55),
+            ),
+          ) * becomingTurns;
       else if (current === "preface")
-        state.page = Math.min(
-          1,
-          Math.max(
-            0,
-            (y - tops.preface - heights.preface * 0.2) /
-              (heights.preface * 0.6),
-          ),
-        );
+        state.page =
+          becomingTurns +
+          Math.min(
+            1,
+            Math.max(
+              0,
+              (y - tops.preface - heights.preface * 0.26) /
+                (heights.preface * 0.51),
+            ),
+          ) *
+            (pageTurnCount - becomingTurns);
       else state.page = 0;
       state.chapter = current;
       state.scroll = y;

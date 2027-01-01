@@ -9,6 +9,14 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
   await page.addInitScript(() =>
     sessionStorage.removeItem("mygayography-loader-seen"),
   );
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/src/main.tsx") ||
+      request.url().endsWith("/thami-line-drawing.svg")
+    )
+      requests.push(request.url());
+  });
 
   const client = await context.newCDPSession(page);
   await client.send("Network.enable");
@@ -20,10 +28,20 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
   });
 
   await page.goto("/");
+  const appRequest = requests.findIndex((url) => url.includes("/src/main.tsx"));
+  const drawingRequest = requests.findIndex((url) =>
+    url.endsWith("/thami-line-drawing.svg"),
+  );
+  expect(appRequest).toBeGreaterThanOrEqual(0);
+  expect(drawingRequest).toBeGreaterThanOrEqual(0);
   await expect(page.locator("#mg-cinematic-loader")).toBeVisible();
   const loaderShownAt = Date.now();
   await expect(page.locator("#mg-cinematic-loader")).toContainText("Loading");
-  await expect(page.locator(".mg-loader-title")).toHaveText("Thami Dish");
+  await expect(page.locator("#mg-cinematic-loader")).toHaveAttribute(
+    "aria-label",
+    "Loading My Gayography",
+  );
+  await expect(page.locator(".mg-loader-title")).toHaveText("My Gayography");
   const paths = page.locator(".mg-loader-drawing svg path");
   await expect(paths).toHaveCount(3325);
   const batches = page.locator(".mg-loader-drawing svg .mg-draw-batch");
@@ -47,8 +65,6 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
     expect(loaderState.drawn || loaderState.lifting || !loaderState.drawing).toBe(
       true,
     );
-  } else if (loaderState.drawing) {
-    await expect(page.locator(".editorial-world canvas")).toHaveCount(0);
   }
   if (loaderState.drawing || loaderState.drawn || loaderState.lifting) {
     expect(
@@ -78,10 +94,19 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
   expect(Date.now() - loaderShownAt).toBeGreaterThanOrEqual(3500);
   expect(
     await page.evaluate(
+      () =>
+        document.documentElement.dataset.cinematicLoaderDrawingComplete ===
+        "true",
+    ),
+  ).toBe(true);
+  expect(
+    await page.evaluate(
       () => getComputedStyle(document.documentElement).overflow,
     ),
   ).not.toBe("hidden");
-  const canvasReady = page.locator("canvas[data-cover='ready']");
+  const canvasReady = page.locator(
+    "canvas[data-cover='ready'][data-editorial-ready='true']",
+  );
   const staticFallback = page.locator(".ed-static-artwork");
   await expect
     .poll(
@@ -91,10 +116,6 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
     )
     .toBe(true);
 
-  await expect(page.locator(".editorial-preview")).toHaveAttribute(
-    "data-arrival-state",
-    "settled",
-  );
 });
 
 test("force entry lifts the loader even while the app bundle is delayed", async ({

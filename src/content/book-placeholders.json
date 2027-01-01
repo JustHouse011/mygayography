@@ -1,8 +1,175 @@
 {
   "backCover": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vitae libero quis erat posuere ullamcorper.",
   "insidePages": [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus interdum, justo at consequat placerat, erat lectus gravida neque, sed luctus sem arcu vitae neque.",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Integer euismod, erat vel luctus pulvinar, sapien nisl consequat erat, vitae.",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh."
-  ]
+    {
+      "type": "preface",
+      "heading": "Preface",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A life gathers its meaning across the places we leave and the people who help us find our way.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. These pages begin with an invitation to meet every part of ourselves with honesty and care."
+      ]
+    },
+    {
+      "type": "contents",
+      "heading": "Contents",
+      "entries": [
+        { "title": "Foreword", "page": "1" },
+        { "title": "1. Mgane Wanga, Nova?", "page": "4" },
+        { "title": "2. Love and Family and Love", "page": "20" },
+        { "title": "3. Hold onto the Bravery", "page": "34" },
+        { "title": "4. Africa’s Not for Sissies", "page": "48" },
+        { "title": "5. Falling in Love with Lebo Mathosa", "page": "63" },
+        { "title": "6. Eyes of Fear", "page": "76" },
+        { "title": "7. Change Begins with Me", "page": "88" },
+        { "title": "8. Alone in New York", "page": "103" },
+        { "title": "9. This Thing Called Friendship", "page": "116" },
+        { "title": "10. The Feathers", "page": "130" },
+        { "title": "11. The Rise and Rise of Us", "page": "145" },
+        { "title": "12. Twenty Six Months of Trauma", "page": "162" },
+        { "title": "13. Covidia", "page": "176" },
+        { "title": "14. Dear One", "page": "" }
+      ]
+    },
+    {
+      "type": "foreword",
+      "heading": "Foreword",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Every story begins somewhere, though the map is rarely clear when the first step is taken.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. May these words offer companionship, courage, and room for every reader to become."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 1,
+      "title": "Mgane Wanga, Nova?",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A first memory can open a whole landscape, bringing old voices and new questions together.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In this beginning, identity takes shape through family, language, and the places called home."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 2,
+      "title": "Love and Family and Love",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Love is learned in gestures both ordinary and brave, and family can hold many meanings.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Each bond leaves its mark, teaching the heart how to give, receive, and begin again."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 3,
+      "title": "Hold onto the Bravery",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Courage is not the absence of uncertainty; it is the small decision to keep moving.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. When the road narrows, a steady hope can make room for a different horizon."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 4,
+      "title": "Africa’s Not for Sissies",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A continent contains countless worlds, each carrying its own histories, tenderness, and change.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. To belong is to hold complexity close and still imagine a generous future."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 5,
+      "title": "Falling in Love with Lebo Mathosa",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A song can become a doorway, keeping a moment bright long after the music ends.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Admiration turns into memory, and memory finds its way into the rhythm of a life."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 6,
+      "title": "Eyes of Fear",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fear changes the view from every window, asking what might happen beyond the familiar.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Looking directly at that feeling can uncover the strength already waiting within."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 7,
+      "title": "Change Begins with Me",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Transformation gathers in the choices made when no one else is watching.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. One honest action can shift a whole map and invite others to follow."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 8,
+      "title": "Alone in New York",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A new city makes familiar habits feel distant and every street an open question.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Solitude can be difficult, yet it may reveal a voice that was always one's own."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 9,
+      "title": "This Thing Called Friendship",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Friendship is a shelter built from listening, laughter, patience, and showing up.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. The people who walk beside us help turn uncertain ground into a place to stand."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 10,
+      "title": "The Feathers",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A feather carries both lightness and history, moving wherever the air allows.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Small signs of change can become reminders that softness and strength belong together."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 11,
+      "title": "The Rise and Rise of Us",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. What begins as one person's hope can grow through community and shared purpose.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Together, people make a wider horizon and find new ways to rise."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 12,
+      "title": "Twenty Six Months of Trauma",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Time can stretch around hardship, making each day feel unlike the one before.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Naming what happened is one way to make space for care, healing, and truth."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 13,
+      "title": "Covidia",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A changed world asks people to hold distance and connection in the same moment.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. The days leave their lessons quietly, in small acts of patience and shared care."
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 14,
+      "title": "Dear One",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. This final letter is a gentle reminder that every person deserves a place to belong.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Carry your own becoming forward with tenderness, courage, and room to change."
+      ]
+    }
+  ],
+  "insideBackCover": {
+    "type": "endpaper",
+    "heading": "Thank you",
+    "paragraphs": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Thank you for walking this geography, one page and one becoming at a time."
+    ]
+  }
 }

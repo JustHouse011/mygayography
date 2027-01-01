@@ -19,7 +19,6 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useEditorialScroll } from "./useEditorialScroll";
 import { useHeroReveal } from "./useHeroReveal";
 import { useEditorialTextMotion } from "./useEditorialTextMotion";
-import StaticArtworkFallback from "./StaticArtworkFallback";
 import content from "../../content/editorial.json";
 import CinematicLoader from "../loading/CinematicLoader";
 import "./editorial.css";
@@ -41,21 +40,15 @@ function ControlWords({ text }: { text: string }) {
 }
 export default function Editorial() {
   const reduced = useReducedMotion();
-  const [loaderDrawingComplete, setLoaderDrawingComplete] = useState(
-    () =>
-      document.documentElement.dataset.cinematicLoaderDrawingComplete ===
-      "true",
-  );
-  const loaderCompletionHandled = useRef(false);
-  const textMotion = useEditorialTextMotion(reduced, loaderDrawingComplete);
+  const [loaderLiftStarted, setLoaderLiftStarted] = useState(false);
+  const textMotion = useEditorialTextMotion(reduced, loaderLiftStarted);
   const { motion, chapter } = useEditorialScroll(
     reduced,
-    loaderDrawingComplete,
+    loaderLiftStarted,
   );
   const hero = useHeroReveal(textMotion, reduced, chapter);
   const [assets, setAssets] = useState<Assets | null>(null);
   const [failure, setFailure] = useState("");
-  const [webglUnavailable, setWebglUnavailable] = useState(false);
   const [menu, setMenu] = useState(false);
   const [reading, setReading] = useState(false);
   const reader = useRef<HTMLDialogElement>(null);
@@ -68,29 +61,7 @@ export default function Editorial() {
   );
   const back = useImageAsset(assets?.backCover ?? null);
   const spine = useImageAsset(assets?.spine ?? null);
-  const onLoaderDrawingComplete = useCallback(
-    () => {
-      if (loaderCompletionHandled.current) return;
-      loaderCompletionHandled.current = true;
-      setLoaderDrawingComplete(true);
-      const canvas = document.createElement("canvas");
-      const context =
-        canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-      if (!context) {
-        setWebglUnavailable(true);
-        window.dispatchEvent(new Event("mg-webgl-failed"));
-        return;
-      }
-      context.getExtension("WEBGL_lose_context")?.loseContext();
-    },
-    [],
-  );
-  useEffect(() => {
-    if (document.documentElement.dataset.cinematicLoaderForceEntry !== "true")
-      return;
-    const frame = requestAnimationFrame(onLoaderDrawingComplete);
-    return () => cancelAnimationFrame(frame);
-  }, [onLoaderDrawingComplete]);
+  const onLoaderLiftStart = useCallback(() => setLoaderLiftStarted(true), []);
   const dimensions = useMemo(
     () =>
       cover.image
@@ -108,13 +79,26 @@ export default function Editorial() {
         if (!r.ok) throw Error("Unavailable");
         return r.json();
       })
-      .then((v) => setAssets(parseAssets(v)))
+      .then((v) => {
+        const parsed = parseAssets(v);
+        setAssets(parsed);
+        if (!parsed.frontCover) {
+          setFailure("Approved book cover is unavailable.");
+          window.dispatchEvent(new Event("mg-asset-failed"));
+        }
+      })
       .catch((e) => {
-        if (e.name !== "AbortError")
+        if (e.name !== "AbortError") {
           setFailure("Approved artwork configuration could not be loaded.");
+          window.dispatchEvent(new Event("mg-asset-failed"));
+        }
       });
     return () => abort.abort();
   }, []);
+  useEffect(() => {
+    if (cover.status === "error")
+      window.dispatchEvent(new Event("mg-asset-failed"));
+  }, [cover.status]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -142,7 +126,7 @@ export default function Editorial() {
       data-hero-pinned={hero.pinned}
       data-inspecting={inspect && chapter === "copy"}
     >
-      <CinematicLoader onDrawingComplete={onLoaderDrawingComplete} />
+      <CinematicLoader onLiftStart={onLoaderLiftStart} />
       <header className="ed-header">
         <a className="ed-wordmark" href="#arrival">
           THAMI DISH<span>MY GAYOGRAPHY</span>
@@ -179,33 +163,28 @@ export default function Editorial() {
         className={`editorial-world ${chapter === "copy" && inspect ? "is-interactive" : ""}`}
         aria-label="Continuous three-dimensional book journey"
       >
-        {loaderDrawingComplete &&
-          (webglUnavailable ? (
-            <StaticArtworkFallback cover={cover.image} />
-          ) : (
-            <Suspense
-              fallback={
-                <p className="ed-world-loading" role="status">
-                  Preparing the book…
-                </p>
-              }
-            >
-              <World
-                textMotion={textMotion}
-                motion={motion}
-                chapter={chapter}
-                reduced={reduced}
-                cover={cover.image}
-                back={back.image}
-                spine={spine.image}
-                dimensions={dimensions}
-                view={view}
-                reset={reset}
-                interactive={inspect}
-                paused={reading}
-              />
-            </Suspense>
-          ))}
+        <Suspense
+          fallback={
+            <p className="ed-world-loading" role="status">
+              Preparing the book…
+            </p>
+          }
+        >
+          <World
+            textMotion={textMotion}
+            motion={motion}
+            chapter={chapter}
+            reduced={reduced}
+            cover={cover.image}
+            back={back.image}
+            spine={spine.image}
+            dimensions={dimensions}
+            view={view}
+            reset={reset}
+            interactive={inspect}
+            paused={!loaderLiftStarted || reading}
+          />
+        </Suspense>
       </div>
       <main id="main" className="editorial-document">
         <section

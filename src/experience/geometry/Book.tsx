@@ -36,7 +36,17 @@ export default function Book(p: Props) {
     () => (p.opening ? interiorTexture() : null),
     [p.opening],
   );
-  useEffect(() => () => interior?.dispose(), [interior]);
+  const insideBackCover = useMemo(
+    () => (p.opening ? interiorTexture("back-cover") : null),
+    [p.opening],
+  );
+  useEffect(
+    () => () => {
+      interior?.dispose();
+      insideBackCover?.dispose();
+    },
+    [interior, insideBackCover],
+  );
   const [initial] = useState(angles[p.view]);
   const { invalidate, gl } = useThree();
   const resources = useMemo(
@@ -257,7 +267,10 @@ export default function Book(p: Props) {
           </group>
           <mesh position={[0, 0, d / 2 - 0.033]}>
             <planeGeometry args={[w - 0.1, h - 0.11]} />
-            <meshStandardMaterial map={interior} roughness={0.9} />
+            <meshStandardMaterial
+              map={insideBackCover ?? resources.pages}
+              roughness={0.9}
+            />
           </mesh>
           <mesh
             position={[0, h / 2 - 0.052, 0]}

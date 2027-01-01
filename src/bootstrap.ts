@@ -17,8 +17,6 @@ const controller = new AbortController();
 const startApp = () => {
   if (booted) return;
   booted = true;
-  window.clearTimeout(drawingTimer);
-  controller.abort();
   void import("./main").catch((error: unknown) => {
     console.error("Unable to start My Gayography.", error);
   });
@@ -26,6 +24,7 @@ const startApp = () => {
 
 const forceEntry = () => {
   root.dataset.cinematicLoaderForceEntry = "true";
+  controller.abort();
   if (!drawingComplete) finishDrawing(true);
   if (!loader.isConnected) return;
   window.dispatchEvent(new Event("mg-loader-force-entry"));
@@ -41,21 +40,23 @@ const forceEntry = () => {
       root.style.overflow = "";
       document.body.style.overflow = "";
       root.dataset.cinematicLoaderLifting = "false";
-    }, 800);
+    }, 300);
   });
 };
 
 const finishDrawing = (failed = false) => {
   if (drawingComplete) return;
   drawingComplete = true;
+  window.clearTimeout(drawingTimer);
   loader.classList.remove("is-drawing");
   loader.classList.add("is-drawn");
   root.dataset.cinematicLoaderDrawingComplete = "true";
   if (failed) root.dataset.cinematicLoaderError = "asset";
-  startApp();
+  window.dispatchEvent(new Event("mg-loader-drawing-complete"));
 };
 
 window.setTimeout(forceEntry, 10000);
+startApp();
 
 void fetch("/thami-line-drawing.svg", { signal: controller.signal })
   .then((response) => {

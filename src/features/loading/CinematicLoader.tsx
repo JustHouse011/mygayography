@@ -18,19 +18,10 @@ function markVisit() {
   }
 }
 
-function preloadImage(url: string) {
-  return new Promise<void>((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve();
-    image.onerror = () => reject(new Error(`Unable to load ${url}`));
-    image.src = url;
-  });
-}
-
 export default function CinematicLoader({
-  onDrawingComplete,
+  onLiftStart,
 }: {
-  onDrawingComplete: () => void;
+  onLiftStart: () => void;
 }) {
   useEffect(() => {
     const loader = document.getElementById("mg-cinematic-loader");
@@ -49,7 +40,6 @@ export default function CinematicLoader({
 
     let active = true;
     let finished = false;
-    let drawingNotified = false;
     let finishTimer = 0;
     let forceTimer = 0;
     const startedAt =
@@ -58,8 +48,6 @@ export default function CinematicLoader({
     const ready = {
       font: false,
       drawing: loader.classList.contains("is-drawn"),
-      cover: false,
-      portrait: false,
       frame: false,
     };
 
@@ -74,6 +62,7 @@ export default function CinematicLoader({
       if (!active || finished) return;
       finished = true;
       markVisit();
+      onLiftStart();
       document.documentElement.dataset.cinematicLoaderLifting = "true";
       document.documentElement.dataset.cinematicLoaderLifted = "true";
       loader.classList.add("is-lifting");
@@ -83,23 +72,17 @@ export default function CinematicLoader({
           document.documentElement.dataset.cinematicLoaderLifting = "false";
           restoreScroll();
         },
-        repeat || reduced ? 400 : 800,
+        repeat || reduced ? 400 : 300,
       );
     };
     const completeDrawing = () => {
       ready.drawing = true;
-      if (!drawingNotified) {
-        drawingNotified = true;
-        onDrawingComplete();
-      }
       maybeLift();
     };
     const maybeLift = () => {
       if (
         !ready.font ||
         !ready.drawing ||
-        !ready.cover ||
-        !ready.portrait ||
         !ready.frame ||
         finished
       )
@@ -128,9 +111,15 @@ export default function CinematicLoader({
       ready.frame = true;
       maybeLift();
     };
+    const onDrawingComplete = () => completeDrawing();
     const onFailure = () => forceEntry();
     const onForceEntry = () => forceEntry();
     window.addEventListener("mg-first-3d-frame", onFirstFrame, { once: true });
+    window.addEventListener(
+      "mg-loader-drawing-complete",
+      onDrawingComplete,
+      { once: true },
+    );
     window.addEventListener("mg-webgl-failed", onFailure, { once: true });
     window.addEventListener("mg-asset-failed", onFailure, { once: true });
     window.addEventListener("mg-loader-force-entry", onForceEntry, {
@@ -154,51 +143,21 @@ export default function CinematicLoader({
     )
       forceEntry();
 
-    void fetch("/assets.json")
-      .then((response) => {
-        if (!response.ok) throw new Error("Asset configuration unavailable");
-        return response.json();
-      })
-      .then(
-        (assets: {
-          frontCover?: string | null;
-          portrait?: string | null;
-          transparentPortrait?: string | null;
-        }) => {
-          const cover = assets.frontCover;
-          const portrait = assets.transparentPortrait ?? assets.portrait;
-          if (!cover || !portrait)
-            throw new Error("Approved loader assets unavailable");
-          return Promise.all([preloadImage(cover), preloadImage(portrait)]);
-        },
-      )
-      .then(() => {
-        ready.cover = true;
-        ready.portrait = true;
-        maybeLift();
-      })
-      .catch(onFailure);
-
-    if (
-      document.querySelector(
-        'canvas[data-editorial-ready="true"][data-cover="ready"]',
-      )
-    ) {
-      ready.frame = true;
-      maybeLift();
-    }
-
     return () => {
       active = false;
       window.clearTimeout(forceTimer);
       window.clearTimeout(finishTimer);
       window.removeEventListener("mg-first-3d-frame", onFirstFrame);
+      window.removeEventListener(
+        "mg-loader-drawing-complete",
+        onDrawingComplete,
+      );
       window.removeEventListener("mg-webgl-failed", onFailure);
       window.removeEventListener("mg-asset-failed", onFailure);
       window.removeEventListener("mg-loader-force-entry", onForceEntry);
       restoreScroll();
     };
-  }, [onDrawingComplete]);
+  }, [onLiftStart]);
 
   return null;
 }

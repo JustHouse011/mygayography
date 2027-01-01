@@ -6,6 +6,8 @@ import {
   samplePoseInto,
   type Chapter,
 } from "../features/editorial/timeline";
+import { PlaneGeometry } from "three";
+import { createBackPageGeometry } from "../experience/geometry/OpeningPages";
 import content from "../content/editorial.json";
 import placeholders from "../content/book-placeholders.json";
 const tops = Object.fromEntries(
@@ -78,9 +80,63 @@ describe("reversible editorial choreography", () => {
   });
   it("keeps all replaceable lorem copy in the shared placeholder source", () => {
     expect(placeholders.backCover).toMatch(/^Lorem ipsum/i);
-    expect(placeholders.insidePages.length).toBeGreaterThan(0);
+    expect(placeholders.insidePages).toHaveLength(17);
+    expect(placeholders.insidePages.map((page) => page.type)).toEqual([
+      "preface",
+      "contents",
+      "foreword",
+      ...Array.from({ length: 14 }, () => "chapter"),
+    ]);
+    const chapters = placeholders.insidePages.slice(3);
     expect(
-      placeholders.insidePages.every((page) => /^Lorem ipsum/i.test(page)),
+      chapters.map((page) =>
+        "number" in page && "title" in page
+          ? `${page.number}. ${page.title}`
+          : "",
+      ),
+    ).toEqual([
+      "1. Mgane Wanga, Nova?",
+      "2. Love and Family and Love",
+      "3. Hold onto the Bravery",
+      "4. Africa’s Not for Sissies",
+      "5. Falling in Love with Lebo Mathosa",
+      "6. Eyes of Fear",
+      "7. Change Begins with Me",
+      "8. Alone in New York",
+      "9. This Thing Called Friendship",
+      "10. The Feathers",
+      "11. The Rise and Rise of Us",
+      "12. Twenty Six Months of Trauma",
+      "13. Covidia",
+      "14. Dear One",
+    ]);
+    expect(
+      chapters.every(
+        (page) =>
+          "paragraphs" in page &&
+          Array.isArray(page.paragraphs) &&
+          page.paragraphs.length >= 2 &&
+          page.paragraphs.length <= 3 &&
+          page.paragraphs.every((paragraph) => /^Lorem ipsum/i.test(paragraph)),
+      ),
     ).toBe(true);
+    expect(placeholders.insidePages[1].entries).toHaveLength(15);
+    expect(placeholders.insideBackCover.heading).toBe("Thank you");
+    expect(Math.ceil((placeholders.insidePages.length - 1) / 2)).toBe(8);
+  });
+  it("rotates reverse-face UVs to keep page text upright and unmirrored", () => {
+    const front = new PlaneGeometry(2, 3, 8, 4);
+    const back = createBackPageGeometry(front);
+    expect(back.attributes.position).toBe(front.attributes.position);
+    for (let i = 0; i < front.attributes.uv.count; i++) {
+      expect(back.attributes.uv.getX(i)).toBeCloseTo(
+        1 - front.attributes.uv.getX(i),
+      );
+      expect(back.attributes.uv.getY(i)).toBeCloseTo(
+        1 - front.attributes.uv.getY(i),
+      );
+    }
+    back.dispose();
+    front.dispose();
   });
 });

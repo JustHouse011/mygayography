@@ -15,6 +15,18 @@
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/book/my-gayography-cover.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/portraits/thami-dish-transparent.webp"
+      fetchpriority="low"
+    />
     <style>
       html,
       body {
@@ -38,8 +50,8 @@
         opacity: 1;
         visibility: visible;
         transition:
-          opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-          visibility 0.8s;
+          opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          visibility 0.3s;
       }
       #mg-cinematic-loader[hidden] {
         display: none;
@@ -106,8 +118,8 @@
         transform: scale(1.06);
         filter: brightness(1.08);
         transition:
-          transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
-          filter 0.75s;
+          transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+          filter 0.3s;
       }
       html.mg-loader-repeat #mg-cinematic-loader {
         transition-duration: 0.4s !important;
@@ -145,7 +157,7 @@
       id="mg-cinematic-loader"
       role="status"
       aria-live="polite"
-      aria-label="Loading"
+      aria-label="Loading My Gayography"
     >
       <span
         style="
@@ -159,12 +171,12 @@
           white-space: nowrap;
           border: 0;
         "
-        >Loading</span
+        >Loading My Gayography</span
       >
       <div class="mg-loader-composition" aria-hidden="true">
         <div class="mg-loader-drawing"></div>
         <div class="mg-loader-copy">
-          <h1 class="mg-loader-title">Thami Dish</h1>
+          <h1 class="mg-loader-title">My Gayography</h1>
         </div>
       </div>
     </div>

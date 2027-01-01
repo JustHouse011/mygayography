@@ -53,7 +53,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
   const rim = useRef<DirectionalLight>(null);
   const page = useRef(0);
   const first = useRef(true);
-  const firstFrame = useRef(true);
   const particleRef = useRef<Group>(null);
   const particles = useMemo(() => {
     let seed = 73;
@@ -65,14 +64,13 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     }
     return positions;
   }, []);
-  const { camera, viewport, gl, invalidate } = useThree();
+  const { camera, viewport, gl, scene, invalidate } = useThree();
   const sample = useRef({ elapsed: 0, frames: 0 });
   const cameraTarget = useMemo(() => new Vector3(), []);
   const boundsPoint = useMemo(() => new Vector3(), []);
   const heading = useRef<HTMLElement | null>(null);
   useEffect(() => {
     heading.current = document.getElementById("arrival-title");
-    gl.domElement.setAttribute("data-editorial-ready", "true");
     gl.domElement.setAttribute(
       "data-renderer",
       JSON.stringify(readRenderer(gl.getContext())),
@@ -90,6 +88,38 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
     camera.lookAt(0, 0, 0);
     invalidate();
   }, [p.view, p.reset, camera, invalidate]);
+  useEffect(() => {
+    if (!p.cover) return;
+    let active = true;
+    let frame = 0;
+    try {
+      void gl.compileAsync(scene, camera).catch((error: unknown) => {
+        if (active)
+          console.error("Unable to compile the hero shaders.", error);
+      });
+      frame = window.requestAnimationFrame(() => {
+        if (!active) return;
+        try {
+          gl.render(scene, camera);
+          gl.domElement.setAttribute("data-editorial-ready", "true");
+          window.dispatchEvent(new Event("mg-first-3d-frame"));
+        } catch (error) {
+          console.error("Unable to render the hero warm-up frame.", error);
+          window.dispatchEvent(new Event("mg-webgl-failed"));
+        }
+      });
+    } catch (error) {
+      console.error("Unable to prepare the hero scene.", error);
+      window.dispatchEvent(new Event("mg-webgl-failed"));
+      return () => {
+        active = false;
+      };
+    }
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(frame);
+    };
+  }, [camera, gl, p.cover, scene]);
   useEffect(() => {
     let textured = false;
     group.current?.traverse((object) => {
@@ -117,13 +147,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
         Math.min(delta, 0.05) * (p.reduced ? 0 : 0.006);
       particleRef.current.rotation.x =
         Math.sin(state.clock.elapsedTime * 0.08) * 0.015;
-    }
-    if (
-      firstFrame.current &&
-      gl.domElement.getAttribute("data-cover") === "ready"
-    ) {
-      firstFrame.current = false;
-      window.dispatchEvent(new Event("mg-first-3d-frame"));
     }
     const g = group.current;
     if (!g) return;
