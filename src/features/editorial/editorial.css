@@ -1861,3 +1861,17 @@
   margin: 0;
   font: 400 21px/1.5 "Cormorant Garamond", serif;
 }
+/* Text-style buttons: no fill, bottom border only. */
+.editorial-preview :is(.ed-order, .ed-order-dialog button) {
+  padding: 0;
+  min-width: 140px;
+  color: #f5f2ed;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #c0c0c0;
+  border-radius: 0;
+}
+.editorial-preview :is(.ed-order, .ed-order-dialog button):hover {
+  background: transparent;
+  border-bottom-color: #fff;
+}
