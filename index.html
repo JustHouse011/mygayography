@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@900&display=swap"
       rel="stylesheet"
     />
     <link
@@ -138,6 +138,62 @@
           stroke-dashoffset: 0 !important;
           animation: none !important;
         }
+      }
+      /* Inter Black title and the cinematic build-up after the drawing. */
+      .mg-loader-composition { position: relative; isolation: isolate; }
+      .mg-loader-composition::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 90vh;
+        height: 90vh;
+        top: calc(50% - 45vh);
+        background: radial-gradient(closest-side, #b45cff55, #3d8bff33 40%, #ff9a1f18 65%, transparent);
+        opacity: 0;
+      }
+      #mg-cinematic-loader .mg-loader-title {
+        font-family: Inter, "Arial Black", sans-serif;
+        font-weight: 900;
+        font-size: clamp(28px, 6vw, 64px);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        opacity: 0.3;
+        background: linear-gradient(100deg, #e5e4e2 35%, #ff3b3b, #ff9a1f, #ffe53b, #2fd36b, #3d8bff, #b45cff, #e5e4e2 65%) 100% 0 / 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #mg-cinematic-loader.is-finale .mg-loader-title {
+        animation: mg-title 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      #mg-cinematic-loader.is-finale .mg-loader-drawing {
+        animation: mg-push 2.4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+      }
+      #mg-cinematic-loader.is-finale .mg-loader-composition::before {
+        animation: mg-glow 2.4s ease-in-out forwards;
+      }
+      @keyframes mg-title {
+        from { opacity: 0.3; transform: translateY(14px) scale(0.94); background-position: 100% 0; }
+        35% { opacity: 1; }
+        to { opacity: 1; transform: none; background-position: 0 0; }
+      }
+      @keyframes mg-push { to { transform: scale(1.09); } }
+      @keyframes mg-glow {
+        from { opacity: 0; transform: scale(0.6); }
+        70% { opacity: 1; }
+        to { opacity: 0.8; transform: scale(1.15); }
+      }
+      /* Camera flies through the portrait into the hero. */
+      html:not(.mg-loader-repeat) #mg-cinematic-loader.is-lifting {
+        transition: opacity 1.1s cubic-bezier(0.7, 0, 0.3, 1), visibility 1.1s;
+      }
+      html:not(.mg-loader-repeat) #mg-cinematic-loader.is-lifting .mg-loader-composition {
+        transform: scale(2.1);
+        transition: transform 1.1s cubic-bezier(0.7, 0, 0.84, 0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #mg-cinematic-loader .mg-loader-title { opacity: 1; animation: none; }
+        #mg-cinematic-loader .mg-loader-composition { transform: none !important; }
       }
       @keyframes mg-draw {
         to {

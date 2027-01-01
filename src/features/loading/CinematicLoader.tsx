@@ -42,6 +42,7 @@ export default function CinematicLoader({
     let finished = false;
     let finishTimer = 0;
     let forceTimer = 0;
+    let drawnAt = 0;
     const startedAt =
       Number(document.documentElement.dataset.cinematicLoaderStartedAt) ||
       performance.now();
@@ -72,11 +73,16 @@ export default function CinematicLoader({
           document.documentElement.dataset.cinematicLoaderLifting = "false";
           restoreScroll();
         },
-        repeat || reduced ? 400 : 300,
+        repeat || reduced ? 400 : 1100,
       );
     };
     const completeDrawing = () => {
       ready.drawing = true;
+      // Start the build-up once the portrait has finished drawing.
+      if (!repeat && !reduced && !finished) {
+        drawnAt ||= performance.now();
+        loader.classList.add("is-finale");
+      }
       maybeLift();
     };
     const maybeLift = () => {
@@ -89,7 +95,12 @@ export default function CinematicLoader({
         return;
       if (finishTimer) window.clearTimeout(finishTimer);
       const minimum = repeat || reduced ? 0 : 3500;
-      const remaining = Math.max(0, minimum - (performance.now() - startedAt));
+      const now = performance.now();
+      const remaining = Math.max(
+        0,
+        minimum - (now - startedAt),
+        drawnAt ? 2600 - (now - drawnAt) : 0,
+      );
       finishTimer = window.setTimeout(lift, remaining);
     };
 
@@ -104,7 +115,7 @@ export default function CinematicLoader({
     };
     forceTimer = window.setTimeout(
       forceEntry,
-      Math.max(0, 10000 - (performance.now() - startedAt)),
+      Math.max(0, 14000 - (performance.now() - startedAt)),
     );
 
     const onFirstFrame = () => {
@@ -129,6 +140,7 @@ export default function CinematicLoader({
     void Promise.all([
       document.fonts.ready,
       document.fonts.load('400 64px "Great Vibes"'),
+      document.fonts.load("900 64px Inter"),
     ])
       .then(() => {
         ready.font = true;

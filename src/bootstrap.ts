@@ -55,7 +55,7 @@ const finishDrawing = (failed = false) => {
   window.dispatchEvent(new Event("mg-loader-drawing-complete"));
 };
 
-window.setTimeout(forceEntry, 10000);
+window.setTimeout(forceEntry, 14000);
 startApp();
 
 void fetch("/thami-line-drawing.svg", { signal: controller.signal })

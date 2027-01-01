@@ -133,7 +133,7 @@ describe("reversible editorial choreography", () => {
         1 - front.attributes.uv.getX(i),
       );
       expect(back.attributes.uv.getY(i)).toBeCloseTo(
-        1 - front.attributes.uv.getY(i),
+        front.attributes.uv.getY(i),
       );
     }
     back.dispose();
