@@ -1755,3 +1755,68 @@
     width: 88%;
   }
 }
+
+/* Room for descenders and italic overhangs: gradient text only paints inside its box. */
+.editorial-preview :is(.ed-motion-display, .ed-large-quote, .ed-act-heading, .ed-human-outro, .ed-closing, .ed-this-is-mine, .ed-territories > span) :is(.ed-line-ink, .ed-char-ink) {
+  padding: 0.22em 0.12em;
+  margin: -0.22em -0.12em;
+}
+.editorial-preview :is(.ed-motion-display, .ed-large-quote, .ed-act-heading, .ed-human-outro, .ed-closing, .ed-this-is-mine, .ed-territories > span) :is(.ed-line-mask, .ed-char-mask) {
+  clip-path: inset(-0.24em -0.16em);
+}
+/* Size the hero by height as well as width, so it never runs into the caption. */
+@media (min-width: 700px) {
+  .editorial-preview .ed-title {
+    top: 13svh;
+  }
+  .editorial-preview .ed-title .ed-my {
+    font-size: min(26vw, 40svh);
+  }
+  .editorial-preview .ed-title .ed-gayography {
+    font-size: min(11.6vw, 18svh);
+  }
+}
+@media (min-width: 700px) and (max-height: 700px) {
+  .editorial-preview .ed-title {
+    top: 11svh;
+  }
+  .editorial-preview .ed-title .ed-my {
+    font-size: min(26vw, 35svh);
+  }
+  .editorial-preview .ed-title .ed-gayography {
+    font-size: min(11.6vw, 16svh);
+  }
+}
+
+/* Words always sit above the travelling book, with a dark halo so they stay readable on its pages. */
+.editorial-preview .ed-territories > span {
+  z-index: 6;
+}
+.editorial-preview :is(.ed-territories > span, .ed-act-heading, .ed-preface-act > p, .ed-this-is-mine, .ed-human-outro) {
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 14px rgb(0 0 0 / 0.95));
+}
+@media (min-width: 700px) {
+  .editorial-preview {
+    --statement-size: clamp(52px, 5.8vw, 104px);
+  }
+}
+/* The book sits on the right during HUMAN, so the closing line sits on the left. */
+.editorial-preview .ed-human-outro {
+  left: var(--gutter);
+  right: auto;
+  text-align: left;
+}
+/* A soft dark panel keeps small text readable when open pages pass behind it. */
+@media (min-width: 700px) {
+  .editorial-preview .ed-act-two > p:not(.ed-act-heading) {
+    background: rgb(5 5 5 / 0.86);
+    box-shadow: 0 0 24px 18px rgb(5 5 5 / 0.86);
+  }
+}
+/* These blocks were layered beneath the book, which hid their words. */
+.editorial-preview :is(.ed-becoming-intro, .ed-preface-intro, .ed-human-intro, .ed-human-outro) {
+  z-index: 6;
+}
+.editorial-preview :is(.ed-becoming-intro, .ed-preface-intro, .ed-human-intro) {
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 14px rgb(0 0 0 / 0.95));
+}
