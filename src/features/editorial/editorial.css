@@ -1559,3 +1559,61 @@
     font-size: 42px;
   }
 }
+
+/* Huge name: Thami at the top, Dish at the bottom. */
+.editorial-preview .ed-author-name {
+  font-size: min(30vw, 49svh);
+  z-index: 7;
+  pointer-events: none;
+}
+.editorial-preview .ed-author-name > span {
+  position: absolute;
+  line-height: 1;
+  white-space: nowrap;
+}
+.editorial-preview .ed-author-name > span:first-child {
+  left: 3%;
+  right: auto;
+  top: 13svh;
+  bottom: auto;
+}
+.editorial-preview .ed-author-name > span:last-child {
+  left: auto;
+  right: 4%;
+  top: auto;
+  bottom: 3svh;
+  font-size: inherit;
+}
+@media (max-width: 699px) {
+  .editorial-preview .ed-author-name {
+    font-size: 37vw;
+  }
+}
+/* Swashes need room to paint outside their boxes. */
+.editorial-preview .ed-author-name .ed-char-mask,
+.editorial-preview .ed-author-signature .ed-char-mask,
+.editorial-preview .ed-author-signature .ed-line-mask {
+  clip-path: none;
+  overflow: visible;
+}
+.editorial-preview .ed-author-name .ed-char-ink,
+.editorial-preview .ed-author-signature .ed-char-ink {
+  padding: 0.25em 0.4em;
+  margin: -0.25em -0.4em;
+}
+/* "Behind the words" matches the site's other section labels. */
+.editorial-preview .ed-author-caption .ed-author-subhead:not(.ed-author-signature),
+.editorial-preview .ed-author-caption .ed-author-subhead:not(.ed-author-signature) * {
+  font-family: Manrope, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+/* On phones, Dish sits across the chest, above the caption. */
+@media (max-width: 699px) {
+  .editorial-preview .ed-author-name > span:last-child {
+    bottom: 34svh;
+    right: 6%;
+  }
+}

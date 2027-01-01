@@ -258,7 +258,9 @@ export function useEditorialTextMotion(
           }
           const word = document.createElement("i");
           word.className = "ed-motion-word";
-          const units = characters ? [...part] : [part];
+          // Script lettering must stay whole: splitting it breaks joins and clips swashes.
+          const split = characters && !element.closest(".ed-author-name,.ed-author-signature");
+          const units = split ? [...part] : [part];
           for (const unit of units) {
             const range = document.createRange();
             range.setStart(text, offset);
@@ -268,7 +270,7 @@ export function useEditorialTextMotion(
               ink = document.createElement("i");
             mask.className = "ed-char-mask";
             ink.className = "ed-char-ink";
-            if (characters && width) mask.style.width = `${width}px`;
+            if (split && width) mask.style.width = `${width}px`;
             ink.textContent = unit;
             mask.append(ink);
             word.append(mask);
