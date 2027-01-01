@@ -42,18 +42,16 @@ export default function Editorial() {
   const reduced = useReducedMotion();
   const [loaderLiftStarted, setLoaderLiftStarted] = useState(false);
   const textMotion = useEditorialTextMotion(reduced, loaderLiftStarted);
-  const { motion, chapter } = useEditorialScroll(
-    reduced,
-    loaderLiftStarted,
-  );
+  const { motion, chapter } = useEditorialScroll(reduced, loaderLiftStarted);
   const hero = useHeroReveal(textMotion, reduced, chapter);
   const [assets, setAssets] = useState<Assets | null>(null);
   const [failure, setFailure] = useState("");
   const [menu, setMenu] = useState(false);
   const [reading, setReading] = useState(false);
   const reader = useRef<HTMLDialogElement>(null);
-  const [view, setView] = useState<View>("three-quarter");
-  const [reset, setReset] = useState(0);
+  const order = useRef<HTMLDialogElement>(null);
+  const [view] = useState<View>("three-quarter");
+  const [reset] = useState(0);
   const [inspect, setInspect] = useState(false);
   const cover = useImageAsset(assets?.frontCover ?? null);
   const portrait = useImageAsset(
@@ -419,68 +417,14 @@ export default function Editorial() {
               <br />
               By Thami Dish
             </p>
-            <div
-              className="ed-inspection-controls"
-              aria-label="Book inspection views"
-            >
-              {(["front", "spine", "pages", "back"] as View[]).map((v) => (
-                <button
-                  key={v}
-                  aria-pressed={view === v}
-                  onClick={() => {
-                    setView(v);
-                    if (innerWidth < 700)
-                      document.getElementById("copy")?.scrollIntoView({
-                        behavior: reduced ? "instant" : "smooth",
-                      });
-                    setReset((n) => n + 1);
-                  }}
-                >
-                  <ControlWords
-                    text={
-                      v === "pages"
-                        ? "Page edges"
-                        : v[0].toUpperCase() + v.slice(1)
-                    }
-                  />
-                </button>
-              ))}
-              <button
-                onClick={() => {
-                  setView("three-quarter");
-                  setReset((n) => n + 1);
-                  setInspect(false);
-                }}
-              >
-                <ControlWords text="Reset" />
-              </button>
-            </div>
             <button
-              className="ed-text-button"
-              aria-pressed={inspect}
-              onClick={() => setInspect(!inspect)}
+              type="button"
+              className="ed-order"
+              aria-haspopup="dialog"
+              onClick={() => order.current?.showModal()}
             >
-              <ControlWords
-                text={inspect ? "Exit book interaction" : "Inspect the book"}
-              />{" "}
-              <span aria-hidden="true">↗</span>
+              Order Now
             </button>
-            {inspect && (
-              <p className="ed-inspection-note">
-                Drag to rotate. Exit book interaction or press Escape to resume
-                touch scrolling.
-              </p>
-            )}
-            {import.meta.env.DEV && location.pathname.startsWith("/lab") && (
-              <>
-                <button className="ed-purchase" disabled>
-                  Get your copy
-                </button>
-                <p className="ed-purchase-note">
-                  Ordering information has not been supplied.
-                </p>
-              </>
-            )}
           </div>
           <p className="ed-closing">
             Beyond the labels. Beyond the boundaries.
@@ -498,6 +442,24 @@ export default function Editorial() {
           </button>
         </aside>
       )}
+      <dialog
+        ref={order}
+        className="ed-order-dialog"
+        aria-labelledby="order-title"
+        onClick={(event) => {
+          // A click on the backdrop lands on the dialog itself.
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div>
+          <p className="ed-kicker">MY GAYOGRAPHY</p>
+          <h2 id="order-title">Coming Soon</h2>
+          <p>Ordering opens soon. Please check back.</p>
+          <button type="button" onClick={() => order.current?.close()}>
+            Close
+          </button>
+        </div>
+      </dialog>
       <dialog
         ref={reader}
         className="ed-reading-dialog"

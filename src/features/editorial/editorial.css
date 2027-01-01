@@ -1820,3 +1820,44 @@
 .editorial-preview :is(.ed-becoming-intro, .ed-preface-intro, .ed-human-intro) {
   filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 14px rgb(0 0 0 / 0.95));
 }
+
+/* Order button and its pop-up. */
+.editorial-preview :is(.ed-order, .ed-order-dialog button) {
+  min-height: 52px;
+  padding: 0 40px;
+  margin-top: var(--space-m);
+  font: 600 12px Manrope, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #050505;
+  background: #e5e4e2;
+  border: 1px solid #e5e4e2;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.editorial-preview :is(.ed-order, .ed-order-dialog button):hover {
+  background: #fff;
+}
+.editorial-preview .ed-order-dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  color: #f5f2ed;
+  text-align: center;
+  background: #0b0b0b;
+  border: 1px solid #c0c0c055;
+  border-radius: 16px;
+}
+.editorial-preview .ed-order-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+.editorial-preview .ed-order-dialog > div {
+  padding: 40px 32px;
+}
+.editorial-preview .ed-order-dialog h2 {
+  margin: 0 0 var(--space-xs);
+  font: 400 48px/1.1 "Bodoni Moda", serif;
+}
+.editorial-preview .ed-order-dialog p:not(.ed-kicker) {
+  margin: 0;
+  font: 400 21px/1.5 "Cormorant Garamond", serif;
+}
