@@ -1497,9 +1497,22 @@
     font-size: 32px;
   }
 }
-.ed-author-name .ed-char-ink {
-  opacity: 1 !important;
-  transform: none !important;
+.ed-author-subhead {
+  display: inline-block;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.ed-author-caption .ed-author-signature {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.ed-author-caption .ed-author-bio {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 @media (min-width: 700px) {
   .editorial-preview .ed-author-name {
@@ -1518,6 +1531,9 @@
     bottom: auto;
     font-size: inherit;
   }
+  .ed-author-caption .ed-author-subhead {
+    font-size: 42px;
+  }
 }
 @media (max-width: 699px) {
   .editorial-preview .ed-author-name {
@@ -1535,5 +1551,11 @@
     top: 30svh;
     bottom: auto;
     font-size: inherit;
+  }
+  .ed-author-caption .ed-author-subhead {
+    font-size: 34px;
+  }
+  .ed-author-caption .ed-author-signature {
+    font-size: 42px;
   }
 }

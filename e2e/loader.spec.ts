@@ -6,7 +6,9 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
 }) => {
   test.setTimeout(120000);
   await context.clearCookies();
-  await page.addInitScript(() => sessionStorage.removeItem("mygayography-loader-seen"));
+  await page.addInitScript(() =>
+    sessionStorage.removeItem("mygayography-loader-seen"),
+  );
 
   const client = await context.newCDPSession(page);
   await client.send("Network.enable");
@@ -19,22 +21,56 @@ test("cinematic loader waits for assets, lifts once, and restores scrolling", as
 
   await page.goto("/");
   await expect(page.locator("#mg-cinematic-loader")).toBeVisible();
+  const loaderShownAt = Date.now();
   await expect(page.locator("#mg-cinematic-loader")).toContainText("Loading");
-  await expect(page.locator(".mg-loader-title")).toHaveText("MY GAYOGRAPHY");
-  await expect(page.locator(".mg-loader-author")).toHaveText("Thami Dish");
+  await expect(page.locator(".mg-loader-title")).toHaveText("Thami Dish");
+  await expect(page.locator(".mg-loader-drawing svg path")).toHaveCount(12);
+  expect(
+    await page
+      .locator("#mg-cinematic-loader")
+      .evaluate((loader) => loader.classList.contains("is-drawing")),
+  ).toBe(true);
   await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
     timeout: 30000,
   });
+  expect(Date.now() - loaderShownAt).toBeGreaterThanOrEqual(3500);
   expect(
-    await page.evaluate(() => getComputedStyle(document.documentElement).overflow),
+    await page.evaluate(
+      () => getComputedStyle(document.documentElement).overflow,
+    ),
   ).not.toBe("hidden");
   await expect(page.locator("canvas[data-cover='ready']")).toHaveCount(1, {
     timeout: 30000,
   });
+
   await expect(page.locator(".editorial-preview")).toHaveAttribute(
     "data-arrival-state",
     "settled",
   );
+});
+
+test("WebGL failure enters the readable fallback and releases scrolling", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (typeof type === "string" && type.startsWith("webgl")) return null;
+      return original.call(this, type, ...args);
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  await page.goto("/");
+  await expect(page.locator(".ed-static-artwork")).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
+    timeout: 3000,
+  });
+  expect(
+    await page.evaluate(
+      () => getComputedStyle(document.documentElement).overflow,
+    ),
+  ).not.toBe("hidden");
 });
 
 test("repeat visit uses the short fade and reduced motion stays static", async ({
@@ -48,6 +84,10 @@ test("repeat visit uses the short fade and reduced motion stays static", async (
   await expect(page.locator("#mg-cinematic-loader")).toBeVisible({
     timeout: 5000,
   });
+  await expect(page.locator(".mg-loader-drawing svg path").first()).toHaveCSS(
+    "stroke-dashoffset",
+    "0px",
+  );
   await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
     timeout: 10000,
   });

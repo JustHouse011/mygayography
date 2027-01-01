@@ -9,7 +9,6 @@ export function useHeroReveal(
   const [pinned, setPinned] = useState(false);
   const redraw = () => {
     window.dispatchEvent(new Event("editorial-invalidate"));
-    window.dispatchEvent(new Event("editorial-hero-change"));
   };
   useEffect(() => {
     const state = storeRef.current.cinematic;

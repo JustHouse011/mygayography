@@ -20,7 +20,6 @@
   "dependencies": {
     "@fontsource/bodoni-moda": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.1",
-    "@fontsource/great-vibes": "^6.0.3",
     "@fontsource/inter": "^6.0.1",
     "@fontsource/manrope": "^6.0.0",
     "@react-three/drei": "^10.7.9",

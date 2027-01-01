@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" fill="none" role="img" aria-label="Line drawing of a portrait">
+  <defs>
+    <linearGradient id="pride-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9D9DE"/>
+      <stop offset=".18" stop-color="#F0EFF2"/>
+      <stop offset=".205" stop-color="#E65D68"/>
+      <stop offset=".235" stop-color="#E9A45B"/>
+      <stop offset=".265" stop-color="#ECD383"/>
+      <stop offset=".295" stop-color="#74C8A5"/>
+      <stop offset=".325" stop-color="#78A8E4"/>
+      <stop offset=".355" stop-color="#B18AD9"/>
+      <stop offset=".38" stop-color="#E9E8EC"/>
+      <stop offset="1" stop-color="#D9D9DE"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#pride-line)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" data-animation-delay="0ms" d="M152 269c-8-94 36-177 121-192 79-14 145 33 166 106 9 31 8 66 2 96"/>
+    <path pathLength="1" data-animation-delay="110ms" d="M151 259c-17 19-25 46-18 71 5 18 17 30 33 34 8 65 34 119 74 148 24 18 50 27 77 25 58-5 102-63 116-137 15-6 25-18 29-36 6-24-3-50-19-67"/>
+    <path pathLength="1" data-animation-delay="220ms" d="M166 347c-3-42 5-80 22-109 24-41 64-58 110-57 46 1 88 23 111 64 15 27 21 62 16 101"/>
+    <path pathLength="1" data-animation-delay="330ms" d="M191 286c17-17 39-21 59-10m54 0c20-11 43-7 60 10"/>
+    <path pathLength="1" data-animation-delay="440ms" d="M207 306c11-8 26-8 37 0m77 0c11-8 26-8 37 0"/>
+    <path pathLength="1" data-animation-delay="550ms" d="M260 302c-2 26-9 47-21 63 10 10 23 14 39 12m41-75c2 26 9 47 21 63-10 10-23 14-39 12"/>
+    <path pathLength="1" data-animation-delay="660ms" d="M253 405c25 20 57 20 82 0m-71 21c18 11 42 11 60 0"/>
+    <path pathLength="1" data-animation-delay="770ms" d="M182 276c-11 46-6 91 10 128m220-128c11 46 6 91-10 128"/>
+    <path pathLength="1" data-animation-delay="880ms" d="M231 480c-7 36-28 60-67 77-45 19-72 49-79 91m252-168c7 36 28 60 67 77 45 19 72 49 79 91"/>
+    <path pathLength="1" data-animation-delay="990ms" d="M118 648c14-38 42-60 84-68 29-6 49-20 62-42m100 0c13 22 33 36 62 42 42 8 70 30 84 68"/>
+    <path pathLength="1" data-animation-delay="1100ms" d="M209 520c30 17 61 26 91 26s61-9 91-26m-159 34c22 24 45 36 68 36s46-12 68-36"/>
+    <path pathLength="1" data-animation-delay="1210ms" d="M244 569c9 25 28 39 56 39s47-14 56-39"/>
+  </g>
+</svg>

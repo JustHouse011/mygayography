@@ -39,6 +39,15 @@ type Props = {
   interactive: boolean;
   paused: boolean;
 };
+const chapterDistances: Record<Chapter, number> = {
+  arrival: 8.5,
+  story: 7.9,
+  human: 7.15,
+  becoming: 7.75,
+  preface: 6.7,
+  author: 8.2,
+  copy: 7.2,
+};
 function Rig({ textMotion: textMotionRef, ...p }: Props) {
   const group = useRef<Group>(null);
   const opening = useRef(0);
@@ -61,16 +70,15 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
   const sample = useRef({ elapsed: 0, frames: 0 });
   const cameraTarget = useMemo(() => new Vector3(), []);
   const boundsPoint = useMemo(() => new Vector3(), []);
+  const heading = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    const draw = () => invalidate();
-    window.addEventListener("editorial-invalidate", draw);
+    heading.current = document.getElementById("arrival-title");
     gl.domElement.setAttribute("data-editorial-ready", "true");
     gl.domElement.setAttribute(
       "data-renderer",
       JSON.stringify(readRenderer(gl.getContext())),
     );
-    return () => window.removeEventListener("editorial-invalidate", draw);
-  }, [gl, invalidate]);
+  }, [gl]);
   useEffect(() => {
     camera.position.set(0, 0, 8.5);
     camera.lookAt(0, 0, 0);
@@ -104,7 +112,10 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
       particleRef.current.rotation.x =
         Math.sin(state.clock.elapsedTime * 0.08) * 0.015;
     }
-    if (firstFrame.current) {
+    if (
+      firstFrame.current &&
+      gl.domElement.getAttribute("data-cover") === "ready"
+    ) {
       firstFrame.current = false;
       window.dispatchEvent(new Event("mg-first-3d-frame"));
     }
@@ -169,20 +180,25 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
       damp(g.position.z, pose.z + tilt * 0.48 - (1 - entering) * 2.2),
     );
     g.scale.setScalar(damp(g.scale.x, pose.scale * (0.72 + entering * 0.28)));
-    const selected =
-      p.chapter === "copy" && p.view !== "three-quarter"
-        ? angles[p.view]
-        : [pose.rx, pose.ry, pose.rz];
+    let targetRx = pose.rx;
+    let targetRy = pose.ry;
+    let targetRz = pose.rz;
+    if (p.chapter === "copy" && p.view !== "three-quarter") {
+      const selected = angles[p.view];
+      targetRx = selected[0];
+      targetRy = selected[1];
+      targetRz = selected[2];
+    }
     g.rotation.set(
       damp(
         g.rotation.x,
-        selected[0] + tilt * (0.1 + pointerY * 0.05) + (1 - entering) * 0.28,
+        targetRx + tilt * (0.1 + pointerY * 0.05) + (1 - entering) * 0.28,
       ),
       damp(
         g.rotation.y,
-        selected[1] + tilt * (-0.24 + pointerX * 0.09) + (1 - entering) * 1.1,
+        targetRy + tilt * (-0.24 + pointerX * 0.09) + (1 - entering) * 1.1,
       ),
-      damp(g.rotation.z, selected[2] + tilt * 0.12 - (1 - entering) * 0.22),
+      damp(g.rotation.z, targetRz + tilt * 0.12 - (1 - entering) * 0.22),
     );
     g.updateWorldMatrix(true, false);
     camera.updateMatrixWorld();
@@ -204,16 +220,25 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
           top = Math.min(top, sy);
           bottom = Math.max(bottom, sy);
         }
-    textMotionRef.current.bookBounds = g.visible
-      ? [left, top, right, bottom]
-      : [-1, -1, -1, -1];
-    if (p.chapter === "arrival" && hover < 0.02 && entering > 0.98)
-      cinematic.heroRegion = [left, top, right, bottom];
-    const heading = document.getElementById("arrival-title");
-    if (heading) {
-      heading.dataset.heroReveal = hover > 0.02 ? "active" : "rest";
-      heading.style.setProperty("--hero-light", String(hover));
-      heading.style.setProperty(
+    const bookBounds = (textMotionRef.current.bookBounds ??= [-1, -1, -1, -1]);
+    bookBounds[0] = g.visible ? left : -1;
+    bookBounds[1] = g.visible ? top : -1;
+    bookBounds[2] = g.visible ? right : -1;
+    bookBounds[3] = g.visible ? bottom : -1;
+    if (p.chapter === "arrival" && hover < 0.02 && entering > 0.98) {
+      if (cinematic.heroRegion) {
+        cinematic.heroRegion[0] = left;
+        cinematic.heroRegion[1] = top;
+        cinematic.heroRegion[2] = right;
+        cinematic.heroRegion[3] = bottom;
+      } else {
+        cinematic.heroRegion = [left, top, right, bottom];
+      }
+    }
+    if (heading.current) {
+      heading.current.dataset.heroReveal = hover > 0.02 ? "active" : "rest";
+      heading.current.style.setProperty("--hero-light", String(hover));
+      heading.current.style.setProperty(
         "--hero-sweep",
         String(0.5 + Math.sin(state.clock.elapsedTime * 0.9) * 0.35),
       );
@@ -245,15 +270,6 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
       String(rim.current?.intensity ?? 0),
     );
     if (p.chapter !== "copy") {
-      const chapterDistance: Record<Chapter, number> = {
-        arrival: 8.5,
-        story: 7.9,
-        human: 7.15,
-        becoming: 7.75,
-        preface: 6.7,
-        author: 8.2,
-        copy: 7.2,
-      };
       const dolly =
         p.chapter === "preface"
           ? 1.2
@@ -263,7 +279,7 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
               ? 0.5
               : 0.35;
       const distance =
-        chapterDistance[p.chapter] -
+        chapterDistances[p.chapter] -
         Math.sin(progress * Math.PI) * dolly +
         (1 - entering) * 1.4;
       const orbit = p.reduced ? 0 : Math.sin(progress * Math.PI * 2) * 0.12;
@@ -312,7 +328,8 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
           dpr: gl.getPixelRatio(),
         }),
       );
-      sample.current = { elapsed: 0, frames: 0 };
+      sample.current.elapsed = 0;
+      sample.current.frames = 0;
     }
   });
   return (
@@ -401,15 +418,15 @@ function ContextLifecycle({ onLost }: { onLost: () => void }) {
   }, [gl, onLost]);
   return null;
 }
-function EditorialCanvas(p: Props) {
-  const [lost, setLost] = useState(false);
-  const [visible, setVisible] = useState(!document.hidden);
-  const [dpr, setDpr] = useState(innerWidth < 700 ? 1 : 1.5);
-  const fallback = (
+function WebGLFallback({ cover }: { cover: HTMLImageElement | null }) {
+  useEffect(() => {
+    window.dispatchEvent(new Event("mg-webgl-failed"));
+  }, []);
+  return (
     <div className="ed-static-artwork">
-      {p.cover && (
+      {cover && (
         <img
-          src={p.cover.src}
+          src={cover.src}
           width={1024}
           height={1536}
           alt="My Gayography — complete approved book cover"
@@ -418,11 +435,11 @@ function EditorialCanvas(p: Props) {
       <p>3D is unavailable. The complete story remains readable below.</p>
     </div>
   );
-  useEffect(() => {
-    const handler = () => setVisible(!document.hidden);
-    document.addEventListener("visibilitychange", handler);
-    return () => document.removeEventListener("visibilitychange", handler);
-  }, []);
+}
+function EditorialCanvas(p: Props) {
+  const [lost, setLost] = useState(false);
+  const [dpr, setDpr] = useState(innerWidth < 700 ? 1 : 1.5);
+  const fallback = <WebGLFallback cover={p.cover} />;
   if (lost)
     return (
       <div className="ed-recovery">
@@ -434,9 +451,7 @@ function EditorialCanvas(p: Props) {
     <Boundary fallback={fallback}>
       <Canvas
         dpr={dpr}
-        frameloop={
-          !visible ? "never" : p.reduced || p.paused ? "demand" : "always"
-        }
+        frameloop="never"
         camera={{ position: [0, 0, 8.5], fov: 40 }}
         gl={{
           alpha: true,

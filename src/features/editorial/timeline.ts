@@ -307,18 +307,36 @@ export function makeKeyframes(
   ];
 }
 export function samplePose(y: number, keys: Keyframe[]): Pose {
+  return samplePoseInto(y, keys, { ...keys[0].pose });
+}
+export function samplePoseInto(
+  y: number,
+  keys: Keyframe[],
+  target: Pose,
+): Pose {
   if (!keys.length) throw Error("No editorial keyframes");
-  if (y <= keys[0].at) return { ...keys[0].pose };
-  const next = keys.findIndex((k) => k.at > y);
-  if (next < 0) return { ...keys.at(-1)!.pose };
-  const from = keys[next - 1],
-    to = keys[next];
-  const fraction = (y - from.at) / (to.at - from.at);
+  if (y <= keys[0].at) {
+    Object.assign(target, keys[0].pose);
+    return target;
+  }
+  let next = 1;
+  while (next < keys.length && keys[next].at <= y) next++;
+  if (next === keys.length) {
+    Object.assign(target, keys[next - 1].pose);
+    return target;
+  }
+  const from = keys[next - 1].pose;
+  const to = keys[next].pose;
+  const fraction =
+    (y - keys[next - 1].at) / (keys[next].at - keys[next - 1].at);
   const t = fraction * fraction * (3 - 2 * fraction);
-  return Object.fromEntries(
-    Object.keys(from.pose).map((key) => {
-      const k = key as keyof Pose;
-      return [k, from.pose[k] + (to.pose[k] - from.pose[k]) * t];
-    }),
-  ) as Pose;
+  target.x = from.x + (to.x - from.x) * t;
+  target.y = from.y + (to.y - from.y) * t;
+  target.z = from.z + (to.z - from.z) * t;
+  target.scale = from.scale + (to.scale - from.scale) * t;
+  target.rx = from.rx + (to.rx - from.rx) * t;
+  target.ry = from.ry + (to.ry - from.ry) * t;
+  target.rz = from.rz + (to.rz - from.rz) * t;
+  target.open = from.open + (to.open - from.open) * t;
+  return target;
 }

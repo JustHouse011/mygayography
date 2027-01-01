@@ -37,6 +37,20 @@ export function textPhase(top: number, bottom: number, height: number) {
   );
   return { entrance, exit, dispersion: 1 - entrance + exit };
 }
+function textPhaseInto(
+  top: number,
+  bottom: number,
+  height: number,
+  result: { entrance: number; exit: number; dispersion: number },
+) {
+  result.entrance = smooth((height * 0.94 - top) / (height * 0.44));
+  result.exit = smooth(
+    (height * 0.2 - top) /
+      (height * 0.22 + Math.min(bottom - top, height * 0.3) * 0.1),
+  );
+  result.dispersion = 1 - result.entrance + result.exit;
+  return result;
+}
 export const staggerProgress = (
   progress: number,
   group: number,
@@ -184,7 +198,6 @@ export function useEditorialTextMotion(reduced: boolean) {
       e.dataset.glitterHeading = "true";
     });
     let active = true,
-      frame = 0,
       measured = false,
       introStart = -1,
       introElapsed = 0,
@@ -322,8 +335,18 @@ export function useEditorialTextMotion(reduced: boolean) {
       element.replaceChildren(semantic, visual);
     };
     const rectCache = new Map<HTMLElement, DOMRect>();
+    const shieldElements = [
+      ...root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act"),
+    ];
+    const readingShields: [number, number, number, number][] = [];
+    const phaseResult = { entrance: 0, exit: 0, dispersion: 0 };
+    const controlTokens = new Map<
+      HTMLElement,
+      { ink: HTMLElement; group: number }[]
+    >();
+    const noTokens: { ink: HTMLElement; group: number }[] = [];
+    current.readingShields = readingShields;
     const update = () => {
-      frame = 0;
       if (!active || !measured) return;
       const now = performance.now(),
         h = innerHeight,
@@ -385,26 +408,33 @@ export function useEditorialTextMotion(reduced: boolean) {
       if (current.cinematic.heroTarget > wasHover) burstStart = now;
       wasHover = current.cinematic.heroTarget;
       const burst = smooth((now - burstStart) / 1100);
-      current.readingShields =
-        innerWidth < 700
-          ? [...root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act")]
-              .map((e) => {
-                const r = rectCache.get(e);
-                return r
-                  ? [r.left, r.top - scroll, r.right, r.bottom - scroll]
-                  : null;
-              })
-              .filter((r): r is number[] => !!r && r[3] > 0 && r[1] < h)
-              .map((r) => r as [number, number, number, number])
-          : [];
+      let shieldCount = 0;
+      if (innerWidth < 700) {
+        for (const element of shieldElements) {
+          const r = rectCache.get(element);
+          if (!r) continue;
+          const top = r.top - scroll;
+          const bottom = top + r.height;
+          if (bottom > 0 && top < h) {
+            const bounds =
+              readingShields[shieldCount] ??
+              (readingShields[shieldCount] = [0, 0, 0, 0]);
+            bounds[0] = r.left;
+            bounds[1] = top;
+            bounds[2] = r.right;
+            bounds[3] = bottom;
+            shieldCount++;
+          }
+        }
+      }
+      readingShields.length = shieldCount;
       const heroDeparture = smooth((scroll / h - 0.3) / 0.54);
       preview.style.setProperty("--hero-departure", String(heroDeparture));
       preview.dataset.heroDeparted = String(heroDeparture > 0.995);
-      const authorRect = {
-        top: cachedAuthorTop - scroll,
-        bottom: cachedAuthorBottom - scroll,
-      };
-      const humanRect = { top: cachedHumanTop - scroll };
+      const authorTop = cachedAuthorTop - scroll;
+      const authorBottom = cachedAuthorBottom - scroll;
+      const humanTop = cachedHumanTop - scroll;
+      const pointer = current.pointer;
       for (const target of current.targets) {
         const element = target.element,
           cached = rectCache.get(element);
@@ -412,7 +442,7 @@ export function useEditorialTextMotion(reduced: boolean) {
         const rTop = cached.top - scroll,
           rBottom = rTop + cached.height,
           rWidth = cached.width;
-        const p = textPhase(rTop, rBottom, h);
+        const p = textPhaseInto(rTop, rBottom, h, phaseResult);
         let enter = p.entrance,
           exit = p.exit;
         if (element.closest("#arrival")) {
@@ -420,10 +450,10 @@ export function useEditorialTextMotion(reduced: boolean) {
           enter = Math.min(smooth((arrival - delay) / 0.38), burst);
           exit = smooth((scroll / h - 0.3) / 0.54);
         } else if (element.classList.contains("ed-human-type")) {
-          exit = Math.max(exit, smooth((-humanRect.top / h - 0.22) / 0.54));
+          exit = Math.max(exit, smooth((-humanTop / h - 0.22) / 0.54));
         } else if (element.matches(".ed-author-name > span:first-child")) {
-          enter = smooth((h * 0.85 - authorRect.top) / (h * 0.7));
-          exit = smooth((-authorRect.top / h - 0.28) / 0.6);
+          enter = smooth((h * 0.85 - authorTop) / (h * 0.7));
+          exit = smooth((-authorTop / h - 0.28) / 0.6);
         }
         if (staticText) {
           enter = 1;
@@ -470,8 +500,7 @@ export function useEditorialTextMotion(reduced: boolean) {
             ),
           );
         }
-        const pointer = current.pointer,
-          localX = pointer.x - cached.left,
+        const localX = pointer.x - cached.left,
           localY = pointer.y - rTop;
         const near =
           !staticText &&
@@ -491,7 +520,7 @@ export function useEditorialTextMotion(reduced: boolean) {
         const rTop = cached.top - scroll,
           rBottom = rTop + cached.height,
           control = element.tagName === "BUTTON" || element.tagName === "A";
-        const p = textPhase(rTop, rBottom, h);
+        const p = textPhaseInto(rTop, rBottom, h, phaseResult);
         const hero = !!element.closest("#arrival");
         let enter = staticText
           ? 1
@@ -508,7 +537,7 @@ export function useEditorialTextMotion(reduced: boolean) {
           enter = Math.max(enter, smooth(1 - remaining / (h * 0.22)));
         }
         if (!staticText && element.classList.contains("ed-human-intro"))
-          exit = smooth((-humanRect.top / h - 0.1) / 0.35);
+          exit = smooth((-humanTop / h - 0.1) / 0.35);
         element.dataset.motionRole = control
           ? "control"
           : element.classList.contains("ed-kicker")
@@ -526,9 +555,7 @@ export function useEditorialTextMotion(reduced: boolean) {
           String(control ? 0.86 + 0.14 * enter * (1 - exit) : 1),
         );
         element.style.setProperty("--ed-rise", "0px");
-        const lines = [
-          ...element.querySelectorAll<HTMLElement>(".ed-line-ink"),
-        ];
+        const lines = element.querySelectorAll<HTMLElement>(".ed-line-ink");
         lines.forEach((line, i) => {
           const top = rTop + (i * cached.height) / lines.length;
           const e = staticText
@@ -551,12 +578,8 @@ export function useEditorialTextMotion(reduced: boolean) {
           );
         });
         for (const t of tokens.get(element) ??
-          [
-            ...element.querySelectorAll<HTMLElement>(".ed-control-word-ink"),
-          ].map((ink, i, all) => ({
-            ink,
-            group: i / Math.max(1, all.length - 1),
-          }))) {
+          controlTokens.get(element) ??
+          noTokens) {
           const e = staggerProgress(enter, t.group, 0.26),
             x = staggerProgress(exit, t.group, 0.22);
           t.ink.style.setProperty("--char-y", `${(1 - e) * 120 - x * 120}%`);
@@ -566,12 +589,10 @@ export function useEditorialTextMotion(reduced: boolean) {
       });
       const portrait = root.querySelector<HTMLElement>(".ed-author-portrait");
       if (portrait) {
-        const e = staticText
-          ? 1
-          : smooth((h * 0.92 - authorRect.top) / (h * 0.8));
+        const e = staticText ? 1 : smooth((h * 0.92 - authorTop) / (h * 0.8));
         const x = staticText
           ? 0
-          : smooth((h * 0.62 - authorRect.bottom) / (h * 0.6));
+          : smooth((h * 0.62 - authorBottom) / (h * 0.6));
         portrait.style.translate = `${staticText ? 0 : (1 - e) * 36 - x * 26}px ${staticText ? 0 : (1 - e) * 110 - x * 90}px`;
         portrait.style.scale = String(
           staticText ? 1 : 0.9 + 0.1 * e - x * 0.06,
@@ -580,10 +601,6 @@ export function useEditorialTextMotion(reduced: boolean) {
         portrait.dataset.textPhase =
           x > 0 ? "dispersion" : e < 1 ? "convergence" : "settled";
       }
-      window.dispatchEvent(new Event("editorial-invalidate"));
-    };
-    const schedule = () => {
-      if (active) update();
     };
     const measure = () => {
       if (!active) return;
@@ -624,6 +641,22 @@ export function useEditorialTextMotion(reduced: boolean) {
         else if (e.tagName === "P" && !e.querySelector("button,a"))
           prepareLines(e);
       });
+      controlTokens.clear();
+      bodies.forEach((element) => {
+        if (tokens.has(element)) return;
+        const inks = element.querySelectorAll<HTMLElement>(
+          ".ed-control-word-ink",
+        );
+        if (!inks.length) return;
+        const all = [...inks];
+        controlTokens.set(
+          element,
+          all.map((ink, i) => ({
+            ink,
+            group: i / Math.max(1, all.length - 1),
+          })),
+        );
+      });
       current.targets = headings.map((element) => {
         const points = reduced
           ? new Float32Array()
@@ -650,10 +683,15 @@ export function useEditorialTextMotion(reduced: boolean) {
       rectCache.clear();
       const cacheRect = (element: HTMLElement) => {
         const r = element.getBoundingClientRect();
-        rectCache.set(element, new DOMRect(r.left, r.top + window.scrollY, r.width, r.height));
+        rectCache.set(
+          element,
+          new DOMRect(r.left, r.top + window.scrollY, r.width, r.height),
+        );
       };
       [...headings, ...bodies].forEach(cacheRect);
-      root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act").forEach(cacheRect);
+      root
+        .querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act")
+        .forEach(cacheRect);
       const author = document.getElementById("author")?.getBoundingClientRect();
       const human = document.getElementById("human")?.getBoundingClientRect();
       if (author) {
@@ -669,40 +707,21 @@ export function useEditorialTextMotion(reduced: boolean) {
         y: e.clientY,
         active: e.pointerType === "mouse" ? 1 : 0,
       };
-      schedule();
     };
     const leave = () => {
       current.pointer.active = 0;
-      schedule();
     };
     void document.fonts.ready.then(measure);
-    const readiness = window.setInterval(() => {
-      if (
-        introStart < 0 &&
-        !reduced &&
-        !visibleFallback() &&
-        performance.now() - mounted < 8000
-      )
-        schedule();
-      else {
-        clearInterval(readiness);
-        schedule();
-      }
-    }, 200);
     window.addEventListener("resize", measure);
     window.addEventListener("pointermove", pointer, { passive: true });
     document.addEventListener("pointerleave", leave);
-    window.addEventListener("editorial-hero-change", schedule);
     gsap.ticker.add(update);
     return () => {
       active = false;
-      cancelAnimationFrame(frame);
-      clearInterval(readiness);
       gsap.ticker.remove(update);
       window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", pointer);
       document.removeEventListener("pointerleave", leave);
-      window.removeEventListener("editorial-hero-change", schedule);
       original.forEach((html, e) => {
         e.innerHTML = html;
         e.style.removeProperty("opacity");
@@ -712,6 +731,7 @@ export function useEditorialTextMotion(reduced: boolean) {
       });
       current.targets = [];
       current.ready = false;
+      readingShields.length = 0;
       delete preview.dataset.arrivalState;
     };
   }, [reduced]);

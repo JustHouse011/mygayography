@@ -5,6 +5,7 @@ import {
   TransformHistory,
   echoOpacity,
   motionEnergy,
+  type Echo,
 } from "../features/editorial/cinematic";
 import { structuralEdges } from "../features/editorial/BookMotionTrails";
 describe("bounded cinematic book echoes", () => {
@@ -55,8 +56,10 @@ describe("bounded cinematic book echoes", () => {
       new Float32Array(6),
       2,
     );
-    expect(h.recent(0.3)[0].position[0]).toBe(-1);
-    expect(h.recent(2)).toHaveLength(0);
+    const recent: Echo[] = [];
+    expect(h.recentInto(0.3, 0.85, recent)).toBe(recent);
+    expect(recent[0].position[0]).toBe(-1);
+    expect(h.recentInto(2, 0.85, recent)).toHaveLength(0);
     h.clear();
     expect(h.size).toBe(0);
   });
@@ -68,13 +71,10 @@ describe("bounded cinematic book echoes", () => {
     expect(Math.max(...edges.filter((_, i) => i % 3 === 2))).toBeCloseTo(0.16);
     geometry.dispose();
   });
-  it("preserves curved spine geometry rather than substituting a box", () => {
+  it("does not trail the curved spine as floating chrome rings", () => {
     const g = new CylinderGeometry(0.2, 0.2, 3, 24, 1, true, Math.PI, Math.PI);
     const edges = structuralEdges(g);
-    expect(
-      new Set([...edges].filter((_, i) => i % 3 === 0).map((v) => v.toFixed(3)))
-        .size,
-    ).toBeGreaterThan(6);
+    expect(edges).toHaveLength(0);
     g.dispose();
   });
   it("begins with a stable original book and no active hover or trails", () => {

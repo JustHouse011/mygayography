@@ -95,17 +95,20 @@ export class TransformHistory {
     slot.count = Math.min(count, this.vertexCapacity);
     for (let i = 0; i < 3; i++) slot.position[i] = position[i];
     for (let i = 0; i < 4; i++) slot.quaternion[i] = quaternion[i];
-    slot.vertices.set(vertices.subarray(0, slot.count * 3));
+    for (let i = 0; i < slot.count * 3; i++) slot.vertices[i] = vertices[i];
     this.cursor = (this.cursor + 1) % this.capacity;
     this.size = Math.min(this.size + 1, this.capacity);
   }
   recent(now: number, lifetime = 0.85) {
-    return this.slots
-      .filter(
-        (slot) =>
-          slot.count && now - slot.time > 0.035 && now - slot.time < lifetime,
-      )
-      .sort((a, b) => b.time - a.time);
+    return this.recentInto(now, lifetime, []);
+  }
+  recentInto(now: number, lifetime: number, result: Echo[]) {
+    result.length = 0;
+    for (const slot of this.slots)
+      if (slot.count && now - slot.time > 0.035 && now - slot.time < lifetime)
+        result.push(slot);
+    result.sort((a, b) => b.time - a.time);
+    return result;
   }
   clear() {
     this.size = 0;

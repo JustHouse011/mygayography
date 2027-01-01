@@ -3,6 +3,7 @@ import {
   chapterIds,
   makeKeyframes,
   samplePose,
+  samplePoseInto,
   type Chapter,
 } from "../features/editorial/timeline";
 import content from "../content/editorial.json";
@@ -60,6 +61,13 @@ describe("reversible editorial choreography", () => {
     expect(samplePose(-10, keys)).toEqual(keys[0].pose);
     expect(samplePose(1e6, keys)).toEqual(keys.at(-1)?.pose);
     expect(JSON.stringify(keys)).toBe(before);
+  });
+  it("samples into a reusable pose object", () => {
+    const keys = makeKeyframes(tops, heights, false);
+    const target = { ...keys[0].pose };
+    const result = samplePoseInto(tops.story + 450, keys, target);
+    expect(result).toBe(target);
+    expect(result.ry).toBeCloseTo(Math.PI);
   });
   it("retains all supplied editorial paragraphs and signature independently from WebGL", () => {
     expect(content.about).toHaveLength(6);

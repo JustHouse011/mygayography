@@ -4,7 +4,6 @@ import {
   BufferAttribute,
   BufferGeometry,
   DynamicDrawUsage,
-  EdgesGeometry,
   Group,
   Mesh,
   Quaternion,
@@ -13,18 +12,18 @@ import {
   Vector2,
   Vector4,
 } from "three";
-import { TransformHistory, echoOpacity, motionEnergy } from "./cinematic";
+import {
+  TransformHistory,
+  echoOpacity,
+  motionEnergy,
+  type Echo,
+} from "./cinematic";
 import { spectrumGLSL } from "../../experience/materials/spectrum";
 import type { TextMotionStore } from "./useEditorialTextMotion";
 type Part = { mesh: Mesh; edges: Float32Array };
 /** Rounded outlines are extracted from actual board vertices, not a replacement book. */
 export function structuralEdges(geometry: BufferGeometry): Float32Array {
-  if (geometry.type === "CylinderGeometry") {
-    const edges = new EdgesGeometry(geometry, 20);
-    const result = new Float32Array(edges.getAttribute("position").array);
-    edges.dispose();
-    return result;
-  }
+  if (geometry.type === "CylinderGeometry") return new Float32Array();
   const position = geometry.getAttribute("position");
   const unique = new Map<string, [number, number]>();
   let front = -Infinity,
@@ -68,7 +67,7 @@ export function structuralEdges(geometry: BufferGeometry): Float32Array {
 const vertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float edge=float(gl_VertexID/2);accent=step(.75,fract(edge*.618));hue=fract(edge*.137);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const fragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;uniform float ribbon;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;if(alpha<.003)discard;vec3 silver=vec3(.86,.88,.91);float c=accent*(.8+.2*ribbon);gl_FragColor=vec4(mix(silver,pride(hue),c),min(1.,alpha*(1.+c*1.6)));}`;
 const pointVertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float id=float(gl_VertexID);accent=step(.75,fract(id*.618));hue=fract(id*.137);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(17./max(2.,-p.z),1.2,3.8);}`;
-const pointFragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;gl_FragColor=vec4(mix(vec3(.91,.93,.97),pride(hue),accent),(core+halo)*alpha);}`;
+const pointFragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;gl_FragColor=vec4(mix(vec3(.91,.93,.97),pride(hue),accent),(core+halo)*alpha*(1.+accent*.55));}`;
 export function BookMotionTrails({
   bookRef,
   store: storeRef,
@@ -152,6 +151,11 @@ export function BookMotionTrails({
       wake,
       material,
       glitter,
+      recent: [] as Echo[],
+      position: [0, 0, 0] as [number, number, number],
+      quaternion: [0, 0, 0, 1] as [number, number, number, number],
+      previousPosition: [0, 0, 0] as [number, number, number],
+      previousQuaternion: [0, 0, 0, 1] as [number, number, number, number],
       scratch: new Float32Array(2200 * 3),
       previousVertices: new Float32Array(2200 * 3),
       point: new Vector3(),
@@ -180,9 +184,11 @@ export function BookMotionTrails({
       resources.geometry.setDrawRange(0, 0);
       resources.wake.setDrawRange(0, 0);
       previous.ready = false;
-      motion.echoes = 0;
-      gl.domElement.setAttribute("data-trail-echoes", "0");
-      gl.domElement.setAttribute("data-trail-particles", "0");
+      resources.recent.length = 0;
+      if (motion.echoes !== 0) {
+        motion.echoes = 0;
+        gl.domElement.setAttribute("data-trail-echoes", "0");
+      }
       return;
     }
     book.updateWorldMatrix(true, true);
@@ -224,10 +230,12 @@ export function BookMotionTrails({
       previous.count &&
       previous.time > previous.captured + 0.001
     ) {
+      previous.position.toArray(resources.previousPosition);
+      previous.quaternion.toArray(resources.previousQuaternion);
       resources.history.push(
         previous.time,
-        previous.position.toArray(),
-        previous.quaternion.toArray(),
+        resources.previousPosition,
+        resources.previousQuaternion,
         previous.scale,
         previous.opening,
         Math.max(0.42, energy),
@@ -249,8 +257,8 @@ export function BookMotionTrails({
     if (capture) {
       resources.history.push(
         now,
-        book.position.toArray(),
-        book.quaternion.toArray(),
+        resources.position,
+        resources.quaternion,
         book.scale.x,
         opening.current,
         Math.max(0.42, energy),
@@ -259,7 +267,8 @@ export function BookMotionTrails({
       );
       previous.captured = now;
     }
-    resources.previousVertices.set(resources.scratch.subarray(0, count * 3));
+    for (let i = 0; i < count * 3; i++)
+      resources.previousVertices[i] = resources.scratch[i];
     previous.count = count;
     previous.scale = book.scale.x;
     previous.opening = opening.current;
@@ -287,7 +296,11 @@ export function BookMotionTrails({
           ? 7
           : 5;
     const lifetime = Math.max(1.2, Math.min(3, delta * 3));
-    const recent = resources.history.recent(now, lifetime);
+    const recent = resources.history.recentInto(
+      now,
+      lifetime,
+      resources.recent,
+    );
     let vertices = 0,
       particles = 0,
       echoes = 0;
@@ -299,6 +312,8 @@ export function BookMotionTrails({
         "position",
       ) as BufferAttribute,
       wakeAlpha = resources.wake.getAttribute("opacity") as BufferAttribute;
+    book.position.toArray(resources.position);
+    book.quaternion.toArray(resources.quaternion);
     const displayCount = Math.min(limit, recent.length);
     for (let n = 0; n < displayCount; n++) {
       const record =
@@ -341,8 +356,11 @@ export function BookMotionTrails({
       const opacityValue =
         echoOpacity(now - b.time, b.strength, lifetime) * 0.3;
       if (opacityValue < 0.003) continue;
-      for (const index of [0, Math.floor(Math.min(a.count, b.count) / 4)])
-        for (const record of [a, b]) {
+      for (let edge = 0; edge < 2; edge++) {
+        const index =
+          edge === 0 ? 0 : Math.floor(Math.min(a.count, b.count) / 4);
+        for (let endpoint = 0; endpoint < 2; endpoint++) {
+          const record = endpoint === 0 ? a : b;
           if (vertices >= 16000) break;
           position.setXYZ(
             vertices,
@@ -353,14 +371,20 @@ export function BookMotionTrails({
           opacity.setX(vertices, opacityValue);
           vertices++;
         }
+      }
     }
-    for (const material of [resources.material, resources.glitter]) {
-      material.uniforms.bookBounds.value.fromArray(
-        storeRef.current.bookBounds ?? [-1, -1, -1, -1],
-      );
-      material.uniforms.screen.value.set(innerWidth, innerHeight);
-      material.uniforms.dpr.value = gl.getPixelRatio();
-    }
+    const bounds = storeRef.current.bookBounds;
+    const x = bounds?.[0] ?? -1,
+      y = bounds?.[1] ?? -1,
+      right = bounds?.[2] ?? -1,
+      bottom = bounds?.[3] ?? -1,
+      pixelRatio = gl.getPixelRatio();
+    resources.material.uniforms.bookBounds.value.set(x, y, right, bottom);
+    resources.glitter.uniforms.bookBounds.value.set(x, y, right, bottom);
+    resources.material.uniforms.screen.value.set(innerWidth, innerHeight);
+    resources.glitter.uniforms.screen.value.set(innerWidth, innerHeight);
+    resources.material.uniforms.dpr.value = pixelRatio;
+    resources.glitter.uniforms.dpr.value = pixelRatio;
     resources.material.uniforms.ribbon.value = Math.min(
       1,
       Math.abs(motion.scrollVelocity) / 1800,
@@ -375,13 +399,10 @@ export function BookMotionTrails({
       wakePosition.needsUpdate = true;
       wakeAlpha.needsUpdate = true;
     }
-    motion.echoes = echoes;
-    gl.domElement.setAttribute("data-trail-particles", String(particles));
-    gl.domElement.dataset.trailEchoes = String(echoes);
-    gl.domElement.dataset.trailVertices = String(vertices);
-    gl.domElement.dataset.trailAngular = angular.toFixed(3);
-    gl.domElement.dataset.trailVelocity = linear.toFixed(3);
-    gl.domElement.dataset.trailHistory = String(resources.history.size);
+    if (motion.echoes !== echoes) {
+      motion.echoes = echoes;
+      gl.domElement.dataset.trailEchoes = String(echoes);
+    }
   });
   return (
     <>

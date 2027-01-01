@@ -8,7 +8,7 @@ test("production editorial, real Inter Black, transparent author, reversible gli
     page.getByRole("heading", { name: "My Gayography", exact: true }),
   ).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  const font = await page.locator("h1").evaluate((e) => ({
+  const font = await page.locator("h1.ed-title").evaluate((e) => ({
     family: getComputedStyle(e).fontFamily,
     weight: getComputedStyle(e).fontWeight,
     loaded: document.fonts.check("900 24px Inter"),
@@ -29,6 +29,9 @@ test("production editorial, real Inter Black, transparent author, reversible gli
   await expect(canvas).toHaveAttribute("data-cover", "ready", {
     timeout: 90000,
   });
+  await expect(page.locator("#mg-cinematic-loader")).toHaveCount(0, {
+    timeout: 15000,
+  });
   const identity = await canvas.getAttribute("data-book-instance");
   for (const id of ["human", "author", "story", "human", "arrival"]) {
     await page.locator(`#${id}`).evaluate((e) =>
@@ -36,6 +39,11 @@ test("production editorial, real Inter Black, transparent author, reversible gli
         top: e.getBoundingClientRect().top + scrollY,
         behavior: "instant",
       }),
+    );
+    await expect(page.locator(".editorial-preview")).toHaveAttribute(
+      "data-active-chapter",
+      id,
+      { timeout: 30000 },
     );
     await expect(canvas).toHaveAttribute("data-editorial-chapter", id, {
       timeout: 30000,
@@ -59,14 +67,12 @@ test("production editorial, real Inter Black, transparent author, reversible gli
     heading.top + heading.height + heading.viewport * 0.1,
   );
   await expect(human).toHaveAttribute("data-text-phase", "dispersion");
-  await page
-    .locator("#human")
-    .evaluate((e) =>
-      window.scrollTo({
-        top: e.getBoundingClientRect().top + scrollY,
-        behavior: "instant",
-      }),
-    );
+  await page.locator("#human").evaluate((e) =>
+    window.scrollTo({
+      top: e.getBoundingClientRect().top + scrollY,
+      behavior: "instant",
+    }),
+  );
   await expect(human).toHaveAttribute("data-text-phase", "settled");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(canvas).toHaveAttribute("data-editorial-chapter", "arrival");
@@ -82,9 +88,12 @@ test("production editorial, real Inter Black, transparent author, reversible gli
       .poll(async () =>
         Number(await canvas.getAttribute("data-glitter-points")),
       )
-      .toBe(0);
+      .toBeGreaterThan(0);
   }
   await page.locator("#author").scrollIntoViewIfNeeded();
+  await expect
+    .poll(async () => Number(await canvas.getAttribute("data-glitter-points")))
+    .toBeGreaterThan(0);
   const portrait = page.locator(".ed-author-portrait");
   await expect(portrait).toHaveAttribute("src", /transparent.webp/);
   const alpha = await portrait.evaluate(async (e) => {

@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { advance } from "@react-three/fiber";
 import {
   chapterIds,
   makeKeyframes,
-  samplePose,
+  samplePoseInto,
   type Chapter,
   type Pose,
   type Keyframe,
@@ -47,37 +48,39 @@ export function useEditorialScroll(reduced: boolean) {
     const update = () => {
       if (!active || !keys.length) return;
       const y = window.scrollY;
-      const current =
-        chapterIds.filter((id) => y >= tops[id] - innerHeight * 0.35).at(-1) ??
-        "arrival";
-      const chapterPage = (chapter: Chapter, start: number, span: number) =>
-        Math.min(1, Math.max(0, (y - tops[chapter] - start) / span));
-      motion.current = {
-        pose: samplePose(y, keys),
-        page:
-          current === "becoming"
-            ? chapterPage(
-                "becoming",
-                heights.becoming * 0.08,
-                heights.becoming * 0.72,
-              )
-            : current === "preface"
-              ? chapterPage(
-                  "preface",
-                  heights.preface * 0.2,
-                  heights.preface * 0.6,
-                )
-              : 0,
-        chapter: current,
-        scroll: y,
-        copyTop: tops.copy,
-        progress: Math.max(
-          0,
-          Math.min(1, (y - tops[current]) / heights[current]),
-        ),
-      };
-      setChapter((old) => (old === current ? old : current));
-      window.dispatchEvent(new Event("editorial-invalidate"));
+      let current: Chapter = "arrival";
+      for (const id of chapterIds)
+        if (y >= tops[id] - innerHeight * 0.35) current = id;
+      const state = motion.current;
+      const chapterChanged = state.chapter !== current;
+      samplePoseInto(y, keys, state.pose);
+      if (current === "becoming")
+        state.page = Math.min(
+          1,
+          Math.max(
+            0,
+            (y - tops.becoming - heights.becoming * 0.08) /
+              (heights.becoming * 0.72),
+          ),
+        );
+      else if (current === "preface")
+        state.page = Math.min(
+          1,
+          Math.max(
+            0,
+            (y - tops.preface - heights.preface * 0.2) /
+              (heights.preface * 0.6),
+          ),
+        );
+      else state.page = 0;
+      state.chapter = current;
+      state.scroll = y;
+      state.copyTop = tops.copy;
+      state.progress = Math.max(
+        0,
+        Math.min(1, (y - tops[current]) / heights[current]),
+      );
+      if (chapterChanged) setChapter(current);
     };
     const measure = () => {
       for (const id of chapterIds) {
@@ -94,8 +97,6 @@ export function useEditorialScroll(reduced: boolean) {
       trigger: ".editorial-document",
       start: "top top",
       end: "bottom bottom",
-      onUpdate: update,
-      onRefresh: measure,
     });
     const lenis = new Lenis({
       smoothWheel: !reduced,
@@ -104,25 +105,24 @@ export function useEditorialScroll(reduced: boolean) {
       wheelMultiplier: 1,
       touchMultiplier: 1,
     });
-    const onLenisScroll = () => {
-      update();
-      window.dispatchEvent(new Event("editorial-invalidate"));
-    };
-    lenis.on("scroll", onLenisScroll);
     const ticker = (time: number) => {
       lenis.raf(time * 1000);
       ScrollTrigger.update();
+      update();
+      advance(time);
     };
     gsap.ticker.lagSmoothing(0);
     gsap.ticker.add(ticker);
     void document.fonts.ready.then(() => {
-      if (active) ScrollTrigger.refresh();
+      if (active) {
+        measure();
+        ScrollTrigger.refresh();
+      }
     });
     window.addEventListener("resize", measure);
     return () => {
       active = false;
       gsap.ticker.remove(ticker);
-      lenis.off("scroll", onLenisScroll);
       lenis.destroy();
       window.removeEventListener("resize", measure);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());

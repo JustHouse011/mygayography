@@ -363,11 +363,13 @@ export default function Editorial() {
             />
           )}
           <p className="ed-author-caption">
-            BEHIND THE WORDS
+            <span className="ed-author-subhead">BEHIND THE WORDS</span>
             <br />
-            <span>
+            <span className="ed-author-subhead ed-author-signature">
               Thami Dish
-              <br />
+            </span>
+            <br />
+            <span className="ed-author-bio">
               <em>Author of My Gayography.</em>
             </span>
           </p>
