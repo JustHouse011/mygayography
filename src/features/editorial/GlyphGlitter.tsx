@@ -13,7 +13,7 @@ import type { TextMotionStore } from "./useEditorialTextMotion";
 import {
   PRIDE_PARTICLE_SIZE_MULTIPLIER,
   PRIDE_PARTICLE_THRESHOLD,
-  spectrumGLSL,
+  flakeGLSL, spectrumGLSL,
 } from "../../experience/materials/spectrum";
 import { ReadingShield } from "./ReadingShield";
 const prideThreshold = PRIDE_PARTICLE_THRESHOLD.toFixed(2);
@@ -21,7 +21,7 @@ const prideSizeMultiplier = PRIDE_PARTICLE_SIZE_MULTIPLIER.toFixed(2);
 const vertex = `
 attribute vec2 home;attribute float phase;attribute float visibility;attribute float seed;attribute float wordGroup;
 uniform vec2 resolution;uniform vec2 pointer;uniform float pointerStrength;uniform float time;uniform float pixelRatio;uniform float velocity;uniform float direction;uniform float hero;
-varying float opacity;varying float sparkle;varying vec2 screenPosition;varying float accent;varying float hue;
+varying float opacity;varying float sparkle;varying vec2 screenPosition;varying float accent;varying float hue;varying float flakeSeed;
 void main(){
  vec2 delta=home-pointer;float local=(1.-smoothstep(0.,155.,length(delta)))*pointerStrength;
  float stagger=wordGroup*.2;
@@ -36,6 +36,7 @@ void main(){
  screenPosition=p;gl_Position=vec4(p.x/resolution.x*2.-1.,1.-p.y/resolution.y*2.,0.,1.);
  gl_PointSize=(1.7+seed*1.8+local*.7)*pixelRatio;
  float pick=step(${prideThreshold},fract(seed*13.7)); gl_PointSize*=mix(1.,${prideSizeMultiplier},pick);
+ gl_PointSize*=(1.4+2.2*pow(fract(seed*5.3),4.)); flakeSeed=seed;
  float emergence=sin(clamp(phase,0.,1.)*3.14159);
  float restingAlpha=resting*.35;
  float quiet=hero*.24*pow(max(0.,sin(time*.7+seed*191.)),12.);
@@ -44,10 +45,9 @@ void main(){
  hue=fract(seed*7.31);
  sparkle=.68+.32*sin(seed*137.+time*1.5+velocity);
 }`;
-const fragment = `precision highp float;${spectrumGLSL}varying float accent;varying float hue;uniform vec4 bookBounds;varying vec2 screenPosition;varying float opacity;varying float sparkle;
+const fragment = `precision highp float;${spectrumGLSL}${flakeGLSL}uniform float time;varying float flakeSeed;varying float accent;varying float hue;uniform vec4 bookBounds;varying vec2 screenPosition;varying float opacity;varying float sparkle;
 void main(){if(screenPosition.x>bookBounds.x&&screenPosition.x<bookBounds.z&&screenPosition.y>bookBounds.y&&screenPosition.y<bookBounds.w)discard;
-vec2 p=abs(gl_PointCoord-.5);float facet=1.-smoothstep(.26,.48,p.x+p.y);float bloom=exp(-dot(p,p)*19.)*.09;
-if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);vec3 color=accent>.001?pride(hue):silver;float alpha=(facet+bloom)*opacity*(1.+accent*3.);alpha=max(alpha,accent*.85);gl_FragColor=vec4(color,min(1.,alpha));}`;
+if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);vec4 f=flake(gl_PointCoord,flakeSeed,time*(.5+flakeSeed),accent>.001?pride(hue):silver);if(f.a<.01)discard;float alpha=max(opacity*(1.+accent*3.),accent*.85);gl_FragColor=vec4(f.rgb,min(1.,alpha)*f.a);}`;
 export function GlyphGlitter({
   store,
   reduced,

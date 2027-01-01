@@ -5,7 +5,7 @@ import { Group } from "three";
 import {
   PRIDE_PARTICLE_SIZE_MULTIPLIER,
   PRIDE_PARTICLE_THRESHOLD,
-  spectrumGLSL,
+  flakeGLSL, spectrumGLSL,
 } from "../materials/spectrum";
 const prideThreshold = PRIDE_PARTICLE_THRESHOLD.toFixed(2);
 const prideSizeMultiplier = PRIDE_PARTICLE_SIZE_MULTIPLIER.toFixed(2);
@@ -73,8 +73,8 @@ export function Glitter({
           depthWrite={false}
           fog={false}
           toneMapped={false}
-          vertexShader={`varying float a;varying float h;void main(){h=fract(position.x*7.31+position.y*3.17);float pick=step(${prideThreshold},fract(h*11.3));vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8)*mix(1.,${prideSizeMultiplier},pick);a=.26;}`}
-          fragmentShader={`${spectrumGLSL}varying float a;varying float h;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;bool c=fract(h*11.3)>=${prideThreshold};gl_FragColor=vec4(c?pride(h):vec3(.9,.91,1.),(c?.6:a)*(1.-d*2.));}`}
+          vertexShader={`varying float a;varying float h;varying float spin;void main(){h=fract(position.x*7.31+position.y*3.17);float pick=step(${prideThreshold},fract(h*11.3));vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8)*mix(1.,${prideSizeMultiplier},pick);a=.4;spin=(mv.x+mv.y)*3.;gl_PointSize*=(1.4+2.2*pow(fract(h*5.3),4.));}`}
+          fragmentShader={`${spectrumGLSL}${flakeGLSL}varying float a;varying float h;varying float spin;void main(){bool c=fract(h*11.3)>=${prideThreshold};vec4 f=flake(gl_PointCoord,h,spin,c?pride(h):vec3(.9,.91,1.));if(f.a<.01)discard;gl_FragColor=vec4(f.rgb,f.a*(c?.75:a));}`}
         />
       </points>
     </group>
