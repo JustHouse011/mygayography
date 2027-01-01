@@ -10,8 +10,14 @@ import {
   DynamicDrawUsage,
 } from "three";
 import type { TextMotionStore } from "./useEditorialTextMotion";
-import { spectrumGLSL } from "../../experience/materials/spectrum";
+import {
+  PRIDE_PARTICLE_SIZE_MULTIPLIER,
+  PRIDE_PARTICLE_THRESHOLD,
+  spectrumGLSL,
+} from "../../experience/materials/spectrum";
 import { ReadingShield } from "./ReadingShield";
+const prideThreshold = PRIDE_PARTICLE_THRESHOLD.toFixed(2);
+const prideSizeMultiplier = PRIDE_PARTICLE_SIZE_MULTIPLIER.toFixed(2);
 const vertex = `
 attribute vec2 home;attribute float phase;attribute float visibility;attribute float seed;attribute float wordGroup;
 uniform vec2 resolution;uniform vec2 pointer;uniform float pointerStrength;uniform float time;uniform float pixelRatio;uniform float velocity;uniform float direction;uniform float hero;
@@ -29,19 +35,19 @@ void main(){
  p+=vec2(velocity*direction*spread*115.,-spread*(30.+velocity*55.));
  screenPosition=p;gl_Position=vec4(p.x/resolution.x*2.-1.,1.-p.y/resolution.y*2.,0.,1.);
  gl_PointSize=(1.7+seed*1.8+local*.7)*pixelRatio;
- float pick=step(.75,fract(seed*13.7)); gl_PointSize*=1.+pick*1.2;
+ float pick=step(${prideThreshold},fract(seed*13.7)); gl_PointSize*=mix(1.,${prideSizeMultiplier},pick);
  float emergence=sin(clamp(phase,0.,1.)*3.14159);
  float restingAlpha=resting*.35;
  float quiet=hero*.24*pow(max(0.,sin(time*.7+seed*191.)),12.);
  opacity=visibility*max(max(emergence,local),max(quiet,restingAlpha*(.68+.32*sin(time*.8+seed*77.))))*(1.-smoothstep(.90,1.,phase));
- accent=step(.75,fract(seed*13.7))*max(smoothstep(.02,.35,max(emergence,local)),smoothstep(.015,.2,resting));
+ accent=step(${prideThreshold},fract(seed*13.7))*max(smoothstep(.02,.35,max(emergence,local)),smoothstep(.015,.2,resting));
  hue=fract(seed*7.31);
  sparkle=.68+.32*sin(seed*137.+time*1.5+velocity);
 }`;
 const fragment = `precision highp float;${spectrumGLSL}varying float accent;varying float hue;uniform vec4 bookBounds;varying vec2 screenPosition;varying float opacity;varying float sparkle;
 void main(){if(screenPosition.x>bookBounds.x&&screenPosition.x<bookBounds.z&&screenPosition.y>bookBounds.y&&screenPosition.y<bookBounds.w)discard;
 vec2 p=abs(gl_PointCoord-.5);float facet=1.-smoothstep(.26,.48,p.x+p.y);float bloom=exp(-dot(p,p)*19.)*.09;
-if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);gl_FragColor=vec4(mix(silver,pride(hue),accent),(facet+bloom)*opacity*(1.+accent*1.2));}`;
+if(opacity<.005)discard;vec3 silver=mix(vec3(.73,.77,.82),vec3(1.,.98,.95),sparkle);vec3 color=accent>.001?pride(hue):silver;float alpha=(facet+bloom)*opacity*(1.+accent*3.);alpha=max(alpha,accent*.85);gl_FragColor=vec4(color,min(1.,alpha));}`;
 export function GlyphGlitter({
   store,
   reduced,
@@ -100,6 +106,8 @@ export function GlyphGlitter({
       depthTest: false,
       depthWrite: false,
       blending: NormalBlending,
+      fog: false,
+      toneMapped: false,
       uniforms: {
         resolution: { value: new Vector2() },
         velocity: { value: 0 },

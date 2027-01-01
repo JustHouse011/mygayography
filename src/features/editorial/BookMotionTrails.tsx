@@ -18,8 +18,14 @@ import {
   motionEnergy,
   type Echo,
 } from "./cinematic";
-import { spectrumGLSL } from "../../experience/materials/spectrum";
+import {
+  PRIDE_PARTICLE_SIZE_MULTIPLIER,
+  PRIDE_PARTICLE_THRESHOLD,
+  spectrumGLSL,
+} from "../../experience/materials/spectrum";
 import type { TextMotionStore } from "./useEditorialTextMotion";
+const prideThreshold = PRIDE_PARTICLE_THRESHOLD.toFixed(2);
+const prideSizeMultiplier = PRIDE_PARTICLE_SIZE_MULTIPLIER.toFixed(2);
 type Part = { mesh: Mesh; edges: Float32Array };
 /** Rounded outlines are extracted from actual board vertices, not a replacement book. */
 export function structuralEdges(geometry: BufferGeometry): Float32Array {
@@ -64,10 +70,10 @@ export function structuralEdges(geometry: BufferGeometry): Float32Array {
   }
   return new Float32Array(lines);
 }
-const vertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float edge=float(gl_VertexID/2);accent=step(.75,fract(edge*.618));hue=fract(edge*.137);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const fragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;uniform float ribbon;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;if(alpha<.003)discard;vec3 silver=vec3(.86,.88,.91);float c=accent*(.8+.2*ribbon);gl_FragColor=vec4(mix(silver,pride(hue),c),min(1.,alpha*(1.+c*1.6)));}`;
-const pointVertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float id=float(gl_VertexID);accent=step(.75,fract(id*.618));hue=fract(id*.137);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(17./max(2.,-p.z),1.2,3.8);}`;
-const pointFragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;gl_FragColor=vec4(mix(vec3(.91,.93,.97),pride(hue),accent),(core+halo)*alpha*(1.+accent*.55));}`;
+const vertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float edge=float(gl_VertexID/2);accent=step(${prideThreshold},fract(edge*.618));hue=fract(edge*.137);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;uniform float ribbon;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;if(alpha<.003)discard;vec3 silver=vec3(.86,.88,.91);float c=accent*(.8+.2*ribbon);vec3 color=accent>.5?pride(hue):silver;gl_FragColor=vec4(color,min(1.,alpha*(1.+c*1.6)));}`;
+const pointVertex = `attribute float opacity;varying float alpha;varying float accent;varying float hue;void main(){alpha=opacity;float id=float(gl_VertexID);accent=step(${prideThreshold},fract(id*.618));hue=fract(id*.137);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(17./max(2.,-p.z),1.2,3.8)*mix(1.,${prideSizeMultiplier},accent);}`;
+const pointFragment = `precision highp float;${spectrumGLSL}uniform vec4 bookBounds;uniform vec2 screen;uniform float dpr;varying float alpha;varying float accent;varying float hue;void main(){vec2 pixel=vec2(gl_FragCoord.x/dpr,screen.y-gl_FragCoord.y/dpr);if(pixel.x>bookBounds.x&&pixel.x<bookBounds.z&&pixel.y>bookBounds.y&&pixel.y<bookBounds.w)discard;vec2 p=abs(gl_PointCoord-.5);float core=1.-smoothstep(.18,.46,p.x+p.y);float halo=exp(-dot(p,p)*16.)*.12;vec3 color=accent>.5?pride(hue):vec3(.91,.93,.97);gl_FragColor=vec4(color,(core+halo)*alpha*(1.+accent*.55));}`;
 export function BookMotionTrails({
   bookRef,
   store: storeRef,
@@ -129,6 +135,8 @@ export function BookMotionTrails({
       transparent: true,
       depthTest: true,
       depthWrite: false,
+      fog: false,
+      toneMapped: false,
     });
     const glitter = new ShaderMaterial({
       uniforms: {
@@ -141,6 +149,8 @@ export function BookMotionTrails({
       transparent: true,
       depthTest: true,
       depthWrite: false,
+      fog: false,
+      toneMapped: false,
     });
     return {
       history,

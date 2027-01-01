@@ -1,4 +1,27 @@
-/** Approved Pride accents: #E65D68 #E9A45B #ECD383 #74C8A5 #78A8E4 #B18AD9 */
-export const spectrumGLSL = `vec3 pride(float h){float i=floor(fract(h)*6.);
-if(i<1.)return vec3(.902,.365,.408);if(i<2.)return vec3(.914,.643,.357);if(i<3.)return vec3(.925,.827,.514);
-if(i<4.)return vec3(.455,.784,.647);if(i<5.)return vec3(.471,.659,.894);return vec3(.694,.541,.851);}`;
+export const PRIDE_COLORS = [
+  "#FF3B3B",
+  "#FF9A1F",
+  "#FFE53B",
+  "#2FD36B",
+  "#3D8BFF",
+  "#B45CFF",
+] as const;
+
+export const PRIDE_PARTICLE_SHARE = 0.4;
+export const PRIDE_PARTICLE_THRESHOLD = 1 - PRIDE_PARTICLE_SHARE;
+export const PRIDE_PARTICLE_SIZE_MULTIPLIER = 1.25;
+
+const prideStops = PRIDE_COLORS.map((hex) => {
+  const channels = [1, 3, 5].map(
+    (start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255,
+  );
+  return `vec3(${channels.map((channel) => channel.toFixed(6)).join(",")})`;
+});
+const prideSegments = prideStops
+  .slice(0, -1)
+  .map((color, index) => `if(i<${index + 1}.)return ${color};`)
+  .join("\n");
+
+export const spectrumGLSL = `vec3 pride(float h){float i=floor(fract(h)*${prideStops.length}.);
+${prideSegments}
+return ${prideStops[prideStops.length - 1]};}`;

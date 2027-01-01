@@ -2,7 +2,13 @@ import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef, useState, memo } from "react";
 import { Group } from "three";
-import { spectrumGLSL } from "../materials/spectrum";
+import {
+  PRIDE_PARTICLE_SIZE_MULTIPLIER,
+  PRIDE_PARTICLE_THRESHOLD,
+  spectrumGLSL,
+} from "../materials/spectrum";
+const prideThreshold = PRIDE_PARTICLE_THRESHOLD.toFixed(2);
+const prideSizeMultiplier = PRIDE_PARTICLE_SIZE_MULTIPLIER.toFixed(2);
 function StudioContent(props: { light: number; inspection: boolean }) {
   void props;
   return (
@@ -65,8 +71,10 @@ export function Glitter({
         <shaderMaterial
           transparent
           depthWrite={false}
-          vertexShader="varying float a;varying float h;void main(){h=fract(position.x*7.31+position.y*3.17);vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8);a=.26;}"
-          fragmentShader={`${spectrumGLSL}varying float a;varying float h;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;bool c=fract(h*11.3)>.75;gl_FragColor=vec4(c?pride(h):vec3(.9,.91,1.),(c?.6:a)*(1.-d*2.));}`}
+          fog={false}
+          toneMapped={false}
+          vertexShader={`varying float a;varying float h;void main(){h=fract(position.x*7.31+position.y*3.17);float pick=step(${prideThreshold},fract(h*11.3));vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(8./-mv.z,.7,1.8)*mix(1.,${prideSizeMultiplier},pick);a=.26;}`}
+          fragmentShader={`${spectrumGLSL}varying float a;varying float h;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;bool c=fract(h*11.3)>=${prideThreshold};gl_FragColor=vec4(c?pride(h):vec3(.9,.91,1.),(c?.6:a)*(1.-d*2.));}`}
         />
       </points>
     </group>
