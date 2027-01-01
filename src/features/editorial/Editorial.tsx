@@ -1,4 +1,12 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   book,
   bookDimensions,
@@ -11,6 +19,7 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useEditorialScroll } from "./useEditorialScroll";
 import { useHeroReveal } from "./useHeroReveal";
 import { useEditorialTextMotion } from "./useEditorialTextMotion";
+import StaticArtworkFallback from "./StaticArtworkFallback";
 import content from "../../content/editorial.json";
 import CinematicLoader from "../loading/CinematicLoader";
 import "./editorial.css";
@@ -32,11 +41,21 @@ function ControlWords({ text }: { text: string }) {
 }
 export default function Editorial() {
   const reduced = useReducedMotion();
-  const textMotion = useEditorialTextMotion(reduced);
-  const { motion, chapter } = useEditorialScroll(reduced);
+  const [loaderDrawingComplete, setLoaderDrawingComplete] = useState(
+    () =>
+      document.documentElement.dataset.cinematicLoaderDrawingComplete ===
+      "true",
+  );
+  const loaderCompletionHandled = useRef(false);
+  const textMotion = useEditorialTextMotion(reduced, loaderDrawingComplete);
+  const { motion, chapter } = useEditorialScroll(
+    reduced,
+    loaderDrawingComplete,
+  );
   const hero = useHeroReveal(textMotion, reduced, chapter);
   const [assets, setAssets] = useState<Assets | null>(null);
   const [failure, setFailure] = useState("");
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
   const [menu, setMenu] = useState(false);
   const [reading, setReading] = useState(false);
   const reader = useRef<HTMLDialogElement>(null);
@@ -49,6 +68,29 @@ export default function Editorial() {
   );
   const back = useImageAsset(assets?.backCover ?? null);
   const spine = useImageAsset(assets?.spine ?? null);
+  const onLoaderDrawingComplete = useCallback(
+    () => {
+      if (loaderCompletionHandled.current) return;
+      loaderCompletionHandled.current = true;
+      setLoaderDrawingComplete(true);
+      const canvas = document.createElement("canvas");
+      const context =
+        canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+      if (!context) {
+        setWebglUnavailable(true);
+        window.dispatchEvent(new Event("mg-webgl-failed"));
+        return;
+      }
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+    },
+    [],
+  );
+  useEffect(() => {
+    if (document.documentElement.dataset.cinematicLoaderForceEntry !== "true")
+      return;
+    const frame = requestAnimationFrame(onLoaderDrawingComplete);
+    return () => cancelAnimationFrame(frame);
+  }, [onLoaderDrawingComplete]);
   const dimensions = useMemo(
     () =>
       cover.image
@@ -100,7 +142,7 @@ export default function Editorial() {
       data-hero-pinned={hero.pinned}
       data-inspecting={inspect && chapter === "copy"}
     >
-      <CinematicLoader />
+      <CinematicLoader onDrawingComplete={onLoaderDrawingComplete} />
       <header className="ed-header">
         <a className="ed-wordmark" href="#arrival">
           THAMI DISH<span>MY GAYOGRAPHY</span>
@@ -137,28 +179,33 @@ export default function Editorial() {
         className={`editorial-world ${chapter === "copy" && inspect ? "is-interactive" : ""}`}
         aria-label="Continuous three-dimensional book journey"
       >
-        <Suspense
-          fallback={
-            <p className="ed-world-loading" role="status">
-              Preparing the book…
-            </p>
-          }
-        >
-          <World
-            textMotion={textMotion}
-            motion={motion}
-            chapter={chapter}
-            reduced={reduced}
-            cover={cover.image}
-            back={back.image}
-            spine={spine.image}
-            dimensions={dimensions}
-            view={view}
-            reset={reset}
-            interactive={inspect}
-            paused={reading}
-          />
-        </Suspense>
+        {loaderDrawingComplete &&
+          (webglUnavailable ? (
+            <StaticArtworkFallback cover={cover.image} />
+          ) : (
+            <Suspense
+              fallback={
+                <p className="ed-world-loading" role="status">
+                  Preparing the book…
+                </p>
+              }
+            >
+              <World
+                textMotion={textMotion}
+                motion={motion}
+                chapter={chapter}
+                reduced={reduced}
+                cover={cover.image}
+                back={back.image}
+                spine={spine.image}
+                dimensions={dimensions}
+                view={view}
+                reset={reset}
+                interactive={inspect}
+                paused={reading}
+              />
+            </Suspense>
+          ))}
       </div>
       <main id="main" className="editorial-document">
         <section

@@ -89,9 +89,6 @@ export function BookMotionTrails({
     scroll: 0,
     captured: -1,
     ready: false,
-    count: 0,
-    scale: 1,
-    opening: 0,
   });
   const parts = useRef<Part[]>([]);
   const resources = useMemo(() => {
@@ -154,10 +151,7 @@ export function BookMotionTrails({
       recent: [] as Echo[],
       position: [0, 0, 0] as [number, number, number],
       quaternion: [0, 0, 0, 1] as [number, number, number, number],
-      previousPosition: [0, 0, 0] as [number, number, number],
-      previousQuaternion: [0, 0, 0, 1] as [number, number, number, number],
       scratch: new Float32Array(2200 * 3),
-      previousVertices: new Float32Array(2200 * 3),
       point: new Vector3(),
     };
   }, []);
@@ -222,39 +216,20 @@ export function BookMotionTrails({
     motion.angularVelocity = angular;
     const energy = motionEnergy(linear, angular, motion.scrollVelocity);
     const capture = energy > 0.025 && now - previous.captured > 0.065;
-    // Cache the last rendered structure, including rest, so low-frame-rate jumps
-    // still leave the actual preceding orientation rather than a settled duplicate.
-    if (
-      capture &&
-      previous.ready &&
-      previous.count &&
-      previous.time > previous.captured + 0.001
-    ) {
-      previous.position.toArray(resources.previousPosition);
-      previous.quaternion.toArray(resources.previousQuaternion);
-      resources.history.push(
-        previous.time,
-        resources.previousPosition,
-        resources.previousQuaternion,
-        previous.scale,
-        previous.opening,
-        Math.max(0.42, energy),
-        resources.previousVertices,
-        previous.count,
-      );
-    }
-    let count = 0;
-    for (const part of parts.current) {
-      if (!part.mesh.visible) continue;
-      for (let i = 0; i < part.edges.length && count < 2200; i += 3) {
-        resources.point
-          .fromArray(part.edges, i)
-          .applyMatrix4(part.mesh.matrixWorld)
-          .toArray(resources.scratch, count * 3);
-        count++;
-      }
-    }
     if (capture) {
+      let count = 0;
+      for (const part of parts.current) {
+        if (!part.mesh.visible) continue;
+        for (let i = 0; i < part.edges.length && count < 2200; i += 3) {
+          resources.point
+            .fromArray(part.edges, i)
+            .applyMatrix4(part.mesh.matrixWorld)
+            .toArray(resources.scratch, count * 3);
+          count++;
+        }
+      }
+      book.position.toArray(resources.position);
+      book.quaternion.toArray(resources.quaternion);
       resources.history.push(
         now,
         resources.position,
@@ -267,11 +242,6 @@ export function BookMotionTrails({
       );
       previous.captured = now;
     }
-    for (let i = 0; i < count * 3; i++)
-      resources.previousVertices[i] = resources.scratch[i];
-    previous.count = count;
-    previous.scale = book.scale.x;
-    previous.opening = opening.current;
     previous.position.copy(book.position);
     previous.quaternion.copy(book.quaternion);
     previous.time = now;
@@ -312,8 +282,6 @@ export function BookMotionTrails({
         "position",
       ) as BufferAttribute,
       wakeAlpha = resources.wake.getAttribute("opacity") as BufferAttribute;
-    book.position.toArray(resources.position);
-    book.quaternion.toArray(resources.quaternion);
     const displayCount = Math.min(limit, recent.length);
     for (let n = 0; n < displayCount; n++) {
       const record =

@@ -21,6 +21,10 @@
         margin: 0;
         background: #050505;
       }
+      html.mg-loader-active,
+      html.mg-loader-active body {
+        overflow: hidden;
+      }
       #mg-cinematic-loader {
         position: fixed;
         inset: 0;
@@ -45,13 +49,13 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: clamp(12px, 3vh, 28px);
-        width: min(540px, 82vw);
-        height: min(720px, 88svh);
+        gap: clamp(8px, 1.5vh, 16px);
+        width: 92vw;
+        max-height: 96svh;
       }
       .mg-loader-drawing {
-        width: 100%;
-        height: min(56svh, 490px);
+        width: min(92vw, 48vh);
+        aspect-ratio: 2 / 3;
         display: grid;
         place-items: center;
       }
@@ -63,13 +67,14 @@
       }
       .mg-loader-drawing path {
         stroke-dasharray: 1 2;
+      }
+      .mg-loader-drawing .mg-draw-batch {
         stroke-dashoffset: 1;
       }
-      #mg-cinematic-loader.is-drawing .mg-loader-drawing path {
-        animation: mg-draw 1.25s cubic-bezier(0.45, 0, 0.25, 1)
-          var(--draw-delay, 0ms) forwards;
+      #mg-cinematic-loader.is-drawing .mg-draw-batch {
+        animation: mg-draw 1.2s cubic-bezier(0.45, 0, 0.25, 1) forwards;
       }
-      #mg-cinematic-loader.is-drawn .mg-loader-drawing path {
+      #mg-cinematic-loader.is-drawn .mg-draw-batch {
         stroke-dashoffset: 0;
         animation: none;
       }
@@ -117,7 +122,7 @@
           transform: none;
           transition: none;
         }
-        .mg-loader-drawing path {
+        .mg-loader-drawing .mg-draw-batch {
           stroke-dashoffset: 0 !important;
           animation: none !important;
         }
@@ -169,6 +174,6 @@
       JavaScript for the cinematic book journey and complete editorial
       experience.</noscript
     >
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/bootstrap.ts"></script>
   </body>
 </html>

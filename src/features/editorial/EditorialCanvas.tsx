@@ -2,7 +2,6 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   OrbitControls,
-  PerformanceMonitor,
   ContactShadows,
 } from "@react-three/drei";
 import {
@@ -24,7 +23,7 @@ import { EditorialProfiler } from "./EditorialProfiler";
 import { BookMotionTrails } from "./BookMotionTrails";
 import { GlyphGlitter } from "./GlyphGlitter";
 import { smooth, type TextMotionStore } from "./useEditorialTextMotion";
-import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
+import StaticArtworkFallback from "./StaticArtworkFallback";
 type Props = {
   textMotion: { current: TextMotionStore };
   motion: { current: EditorialMotion };
@@ -79,6 +78,13 @@ function Rig({ textMotion: textMotionRef, ...p }: Props) {
       JSON.stringify(readRenderer(gl.getContext())),
     );
   }, [gl]);
+  useEffect(() => {
+    const store = textMotionRef.current;
+    store.ready = !p.reduced;
+    return () => {
+      store.ready = false;
+    };
+  }, [p.reduced, textMotionRef]);
   useEffect(() => {
     camera.position.set(0, 0, 8.5);
     camera.lookAt(0, 0, 0);
@@ -422,23 +428,10 @@ function WebGLFallback({ cover }: { cover: HTMLImageElement | null }) {
   useEffect(() => {
     window.dispatchEvent(new Event("mg-webgl-failed"));
   }, []);
-  return (
-    <div className="ed-static-artwork">
-      {cover && (
-        <img
-          src={cover.src}
-          width={1024}
-          height={1536}
-          alt="My Gayography — complete approved book cover"
-        />
-      )}
-      <p>3D is unavailable. The complete story remains readable below.</p>
-    </div>
-  );
+  return <StaticArtworkFallback cover={cover} />;
 }
 function EditorialCanvas(p: Props) {
   const [lost, setLost] = useState(false);
-  const [dpr, setDpr] = useState(innerWidth < 700 ? 1 : 1.5);
   const fallback = <WebGLFallback cover={p.cover} />;
   if (lost)
     return (
@@ -450,7 +443,7 @@ function EditorialCanvas(p: Props) {
   return (
     <Boundary fallback={fallback}>
       <Canvas
-        dpr={dpr}
+        dpr={1}
         frameloop="never"
         camera={{ position: [0, 0, 8.5], fov: 40 }}
         gl={{
@@ -461,17 +454,7 @@ function EditorialCanvas(p: Props) {
         fallback={fallback}
       >
         <ContextLifecycle onLost={() => setLost(true)} />
-        <PerformanceMonitor onDecline={() => setDpr(0.8)} />
         <Rig {...p} />
-        <EffectComposer enableNormalPass={false}>
-          <Bloom
-            intensity={innerWidth < 700 ? 0.28 : 0.38}
-            luminanceThreshold={0.78}
-            luminanceSmoothing={0.18}
-            mipmapBlur
-          />
-          <Vignette eskil={false} offset={0.18} darkness={0.38} />
-        </EffectComposer>
       </Canvas>
     </Boundary>
   );

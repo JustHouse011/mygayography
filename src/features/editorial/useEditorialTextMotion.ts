@@ -114,7 +114,7 @@ export function sampleGlyphs(
 export function glyphGroups(element: HTMLElement, points: Float32Array) {
   const box = element.getBoundingClientRect();
   const characters = element.matches(
-    ".ed-title span,.ed-human-type,.ed-author-name span",
+    ".ed-title span,.ed-human-type",
   );
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const rects: {
@@ -164,7 +164,10 @@ export function glyphGroups(element: HTMLElement, points: Float32Array) {
   element.dataset.glyphGrouping = characters ? "characters" : "words";
   return result;
 }
-export function useEditorialTextMotion(reduced: boolean) {
+export function useEditorialTextMotion(
+  reduced: boolean,
+  enabled: boolean,
+) {
   const store = useRef<TextMotionStore>({
     targets: [],
     pointer: { x: -1000, y: -1000, active: 0 },
@@ -173,6 +176,7 @@ export function useEditorialTextMotion(reduced: boolean) {
     cinematic: createCinematicState(),
   });
   useLayoutEffect(() => {
+    if (!enabled) return;
     const current = store.current;
     const root = document.querySelector<HTMLElement>(".editorial-document");
     if (!root) return;
@@ -335,6 +339,8 @@ export function useEditorialTextMotion(reduced: boolean) {
       element.replaceChildren(semantic, visual);
     };
     const rectCache = new Map<HTMLElement, DOMRect>();
+    const lineCache = new Map<HTMLElement, HTMLElement[]>();
+    const noLines: HTMLElement[] = [];
     const shieldElements = [
       ...root.querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act"),
     ];
@@ -345,28 +351,64 @@ export function useEditorialTextMotion(reduced: boolean) {
       { ink: HTMLElement; group: number }[]
     >();
     const noTokens: { ink: HTMLElement; group: number }[] = [];
+    let documentHeight = 0;
+    let portraitElement: HTMLElement | null = null;
+    let forceUpdate = true;
+    let lastScroll = Number.NaN;
+    let lastPointerX = Number.NaN;
+    let lastPointerY = Number.NaN;
+    let lastPointerActive = Number.NaN;
+    let lastReady: boolean | undefined;
+    let lastStaticText: boolean | undefined;
+    let lastLoaderWaiting: boolean | undefined;
+    let lastHeroTarget = Number.NaN;
     current.readingShields = readingShields;
     const update = () => {
       if (!active || !measured) return;
       const now = performance.now(),
         h = innerHeight,
         scroll = window.scrollY;
-      current.scrollY = scroll;
-      const fallback =
-        !current.ready && (visibleFallback() || now - mounted > 8000);
       const loaderWaiting =
         !!document.getElementById("mg-cinematic-loader") &&
         document.documentElement.dataset.cinematicLoaderLifted !== "true";
+      const fallback =
+        !current.ready && (visibleFallback() || now - mounted > 8000);
       const staticText =
         !loaderWaiting &&
         (reduced || fallback || !!document.querySelector(".ed-asset-error"));
-      if (
+      const pointer = current.pointer;
+      const heroTarget = current.cinematic.heroTarget;
+      const introCanStart =
         current.ready &&
         current.cinematic.preparedFrames >= 2 &&
-        document.querySelector('canvas[data-cover="ready"]') &&
         introStart < 0 &&
-        document.documentElement.dataset.cinematicLoaderLifted === "true"
-      ) {
+        document.documentElement.dataset.cinematicLoaderLifted === "true" &&
+        document.querySelector('canvas[data-cover="ready"]');
+      const changed =
+        forceUpdate ||
+        scroll !== lastScroll ||
+        pointer.x !== lastPointerX ||
+        pointer.y !== lastPointerY ||
+        pointer.active !== lastPointerActive ||
+        current.ready !== lastReady ||
+        staticText !== lastStaticText ||
+        loaderWaiting !== lastLoaderWaiting ||
+        heroTarget !== lastHeroTarget;
+      const introAnimating = introStart >= 0 && introElapsed < 4800;
+      const burstAnimating = now - burstStart < 1100;
+      if (!changed && !introCanStart && !introAnimating && !burstAnimating)
+        return;
+      forceUpdate = false;
+      lastScroll = scroll;
+      lastPointerX = pointer.x;
+      lastPointerY = pointer.y;
+      lastPointerActive = pointer.active;
+      lastReady = current.ready;
+      lastStaticText = staticText;
+      lastLoaderWaiting = loaderWaiting;
+      lastHeroTarget = heroTarget;
+      current.scrollY = scroll;
+      if (introCanStart) {
         introStart = now;
         introTick = now;
       }
@@ -434,7 +476,6 @@ export function useEditorialTextMotion(reduced: boolean) {
       const authorTop = cachedAuthorTop - scroll;
       const authorBottom = cachedAuthorBottom - scroll;
       const humanTop = cachedHumanTop - scroll;
-      const pointer = current.pointer;
       for (const target of current.targets) {
         const element = target.element,
           cached = rectCache.get(element);
@@ -465,9 +506,13 @@ export function useEditorialTextMotion(reduced: boolean) {
         target.width = rWidth;
         target.height = cached.height;
         target.phase = staticText ? 0 : phase;
+        const wasVisible = target.alpha > 0;
         target.alpha = rBottom > -h * 0.3 && rTop < h * 1.25 ? 1 : 0;
-        // Conceal actual letterforms, not just a translucent whole heading.
-        element.style.opacity = target.alpha ? "1" : "0";
+        if (!target.alpha) {
+          if (wasVisible) element.style.opacity = "0";
+          continue;
+        }
+        if (!wasVisible) element.style.opacity = "1";
         element.style.setProperty("--ed-sweep", String(enter));
         element.dataset.motionRole = "display";
         element.dataset.textPhase = staticText
@@ -514,12 +559,16 @@ export function useEditorialTextMotion(reduced: boolean) {
           : "none";
       }
       bodies.forEach((element, index) => {
-        element.style.removeProperty("opacity");
         const cached = rectCache.get(element);
         if (!cached) return;
         const rTop = cached.top - scroll,
           rBottom = rTop + cached.height,
           control = element.tagName === "BUTTON" || element.tagName === "A";
+        if (rBottom <= -h * 0.3 || rTop >= h * 1.25) {
+          if (element.style.opacity !== "0") element.style.opacity = "0";
+          return;
+        }
+        if (element.style.opacity) element.style.removeProperty("opacity");
         const p = textPhaseInto(rTop, rBottom, h, phaseResult);
         const hero = !!element.closest("#arrival");
         let enter = staticText
@@ -533,7 +582,7 @@ export function useEditorialTextMotion(reduced: boolean) {
             ? smooth((scroll / h - 0.38) / 0.46)
             : p.exit;
         if (!staticText && element.closest(".ed-footer")) {
-          const remaining = document.documentElement.scrollHeight - h - scroll;
+          const remaining = documentHeight - h - scroll;
           enter = Math.max(enter, smooth(1 - remaining / (h * 0.22)));
         }
         if (!staticText && element.classList.contains("ed-human-intro"))
@@ -555,7 +604,7 @@ export function useEditorialTextMotion(reduced: boolean) {
           String(control ? 0.86 + 0.14 * enter * (1 - exit) : 1),
         );
         element.style.setProperty("--ed-rise", "0px");
-        const lines = element.querySelectorAll<HTMLElement>(".ed-line-ink");
+        const lines = lineCache.get(element) ?? noLines;
         lines.forEach((line, i) => {
           const top = rTop + (i * cached.height) / lines.length;
           const e = staticText
@@ -587,7 +636,7 @@ export function useEditorialTextMotion(reduced: boolean) {
           t.ink.style.setProperty("--char-alpha", String(e * (1 - x)));
         }
       });
-      const portrait = root.querySelector<HTMLElement>(".ed-author-portrait");
+      const portrait = portraitElement;
       if (portrait) {
         const e = staticText ? 1 : smooth((h * 0.92 - authorTop) / (h * 0.8));
         const x = staticText
@@ -604,6 +653,7 @@ export function useEditorialTextMotion(reduced: boolean) {
     };
     const measure = () => {
       if (!active) return;
+      forceUpdate = true;
       original.forEach((html, e) => {
         e.innerHTML = html;
       });
@@ -628,7 +678,7 @@ export function useEditorialTextMotion(reduced: boolean) {
         prepareTokens(
           element,
           element.matches(
-            ".ed-title > span,.ed-human-type,.ed-author-name > span,.ed-territories > span",
+            ".ed-title > span,.ed-human-type,.ed-territories > span",
           ),
         );
       }
@@ -678,6 +728,13 @@ export function useEditorialTextMotion(reduced: boolean) {
             : 0.88,
         };
       });
+      lineCache.clear();
+      bodies.forEach((element) => {
+        const lines = [
+            ...element.querySelectorAll<HTMLElement>(".ed-line-ink"),
+        ];
+        if (lines.length) lineCache.set(element, lines);
+      });
       current.revision++;
       measured = true;
       rectCache.clear();
@@ -692,6 +749,8 @@ export function useEditorialTextMotion(reduced: boolean) {
       root
         .querySelectorAll<HTMLElement>(".ed-copy,.ed-preface-act")
         .forEach(cacheRect);
+      documentHeight = document.documentElement.scrollHeight;
+      portraitElement = root.querySelector<HTMLElement>(".ed-author-portrait");
       const author = document.getElementById("author")?.getBoundingClientRect();
       const human = document.getElementById("human")?.getBoundingClientRect();
       if (author) {
@@ -734,6 +793,6 @@ export function useEditorialTextMotion(reduced: boolean) {
       readingShields.length = 0;
       delete preview.dataset.arrivalState;
     };
-  }, [reduced]);
+  }, [enabled, reduced]);
   return store;
 }

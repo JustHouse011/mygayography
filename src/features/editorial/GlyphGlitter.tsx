@@ -114,15 +114,13 @@ export function GlyphGlitter({
     });
     return { geometry, material, count };
   }, []);
-  useEffect(() => {
-    const current = store.current;
-    current.ready = !reduced;
-    return () => {
-      current.ready = false;
+  useEffect(
+    () => () => {
       resources.geometry.dispose();
       resources.material.dispose();
-    };
-  }, [resources, store, reduced]);
+    },
+    [resources],
+  );
   useFrame((state, delta) => {
     const { geometry, material, count } = resources;
     const limit = gl.getPixelRatio() < 1 ? Math.floor(count * 0.35) : count;

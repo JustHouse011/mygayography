@@ -6,7 +6,7 @@ test("production editorial, real Inter Black, transparent author, reversible gli
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "My Gayography", exact: true }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 45000 });
   await page.evaluate(() => document.fonts.ready);
   const font = await page.locator("h1.ed-title").evaluate((e) => ({
     family: getComputedStyle(e).fontFamily,
@@ -125,6 +125,9 @@ test("responsive text fits six viewports with static accessible fallback", async
   });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
+  await expect(
+    page.locator(".ed-author-name > span .ed-char-ink"),
+  ).toHaveCount(2);
   for (const [width, height] of [
     [1920, 1080],
     [1440, 1000],

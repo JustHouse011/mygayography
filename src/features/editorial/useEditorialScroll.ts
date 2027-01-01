@@ -30,7 +30,7 @@ const initial: Pose = {
   rz: -0.27,
   open: 0,
 };
-export function useEditorialScroll(reduced: boolean) {
+export function useEditorialScroll(reduced: boolean, enabled: boolean) {
   const motion = useRef<EditorialMotion>({
     pose: initial,
     page: 0,
@@ -41,6 +41,7 @@ export function useEditorialScroll(reduced: boolean) {
   });
   const [chapter, setChapter] = useState<Chapter>("arrival");
   useLayoutEffect(() => {
+    if (!enabled) return;
     let active = true;
     let keys: Keyframe[] = [];
     const tops = {} as Record<Chapter, number>;
@@ -127,6 +128,6 @@ export function useEditorialScroll(reduced: boolean) {
       window.removeEventListener("resize", measure);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, [reduced]);
+  }, [enabled, reduced]);
   return { motion, chapter };
 }

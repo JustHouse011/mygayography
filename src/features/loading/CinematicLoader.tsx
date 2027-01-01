@@ -27,11 +27,14 @@ function preloadImage(url: string) {
   });
 }
 
-export default function CinematicLoader() {
+export default function CinematicLoader({
+  onDrawingComplete,
+}: {
+  onDrawingComplete: () => void;
+}) {
   useEffect(() => {
     const loader = document.getElementById("mg-cinematic-loader");
-    const drawing = loader?.querySelector<HTMLElement>(".mg-loader-drawing");
-    if (!loader || !drawing) return;
+    if (!loader) return;
 
     const repeat = readRepeatVisit();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,18 +49,22 @@ export default function CinematicLoader() {
 
     let active = true;
     let finished = false;
+    let drawingNotified = false;
     let finishTimer = 0;
     let forceTimer = 0;
-    const startedAt = performance.now();
+    const startedAt =
+      Number(document.documentElement.dataset.cinematicLoaderStartedAt) ||
+      performance.now();
     const ready = {
       font: false,
-      drawing: false,
+      drawing: loader.classList.contains("is-drawn"),
       cover: false,
       portrait: false,
       frame: false,
     };
 
     const restoreScroll = () => {
+      document.documentElement.classList.remove("mg-loader-active");
       document.documentElement.style.overflow = htmlOverflow;
       document.body.style.overflow = bodyOverflow;
       window.scrollTo(scrollX, scrollY);
@@ -79,7 +86,14 @@ export default function CinematicLoader() {
         repeat || reduced ? 400 : 800,
       );
     };
-
+    const completeDrawing = () => {
+      ready.drawing = true;
+      if (!drawingNotified) {
+        drawingNotified = true;
+        onDrawingComplete();
+      }
+      maybeLift();
+    };
     const maybeLift = () => {
       if (
         !ready.font ||
@@ -100,19 +114,28 @@ export default function CinematicLoader() {
       if (finished) return;
       window.clearTimeout(forceTimer);
       window.clearTimeout(finishTimer);
+      loader.classList.remove("is-drawing");
       loader.classList.add("is-drawn");
+      completeDrawing();
       lift();
     };
-    forceTimer = window.setTimeout(forceEntry, 8000);
+    forceTimer = window.setTimeout(
+      forceEntry,
+      Math.max(0, 10000 - (performance.now() - startedAt)),
+    );
 
     const onFirstFrame = () => {
       ready.frame = true;
       maybeLift();
     };
     const onFailure = () => forceEntry();
+    const onForceEntry = () => forceEntry();
     window.addEventListener("mg-first-3d-frame", onFirstFrame, { once: true });
     window.addEventListener("mg-webgl-failed", onFailure, { once: true });
     window.addEventListener("mg-asset-failed", onFailure, { once: true });
+    window.addEventListener("mg-loader-force-entry", onForceEntry, {
+      once: true,
+    });
 
     void Promise.all([
       document.fonts.ready,
@@ -124,41 +147,12 @@ export default function CinematicLoader() {
       })
       .catch(onFailure);
 
-    void fetch("/thami-line-drawing.svg")
-      .then((response) => {
-        if (!response.ok) throw new Error("Portrait line drawing unavailable");
-        return response.text();
-      })
-      .then((source) => {
-        const parsed = new DOMParser().parseFromString(source, "image/svg+xml");
-        const svg = parsed.documentElement;
-        const paths = [...svg.querySelectorAll("path")];
-        if (
-          svg.localName !== "svg" ||
-          parsed.querySelector("parsererror") ||
-          paths.length === 0
-        )
-          throw new Error("Portrait line drawing is invalid");
-
-        const inline = document.importNode(svg, true);
-        inline.setAttribute("aria-hidden", "true");
-        inline.removeAttribute("role");
-        inline.removeAttribute("aria-label");
-        inline.querySelectorAll("path").forEach((path, index) => {
-          const delay = path.getAttribute("data-animation-delay");
-          path.style.strokeDasharray = "1 2";
-          path.style.setProperty("--draw-delay", delay ?? `${index * 100}ms`);
-        });
-        drawing.replaceChildren(inline);
-        if (repeat || reduced) loader.classList.add("is-drawn");
-        else loader.classList.add("is-drawing");
-        ready.drawing = true;
-        maybeLift();
-      })
-      .catch((error: unknown) => {
-        console.error("Unable to load the cinematic line drawing.", error);
-        forceEntry();
-      });
+    if (ready.drawing) completeDrawing();
+    if (
+      document.documentElement.dataset.cinematicLoaderError === "asset" ||
+      document.documentElement.dataset.cinematicLoaderForceEntry === "true"
+    )
+      forceEntry();
 
     void fetch("/assets.json")
       .then((response) => {
@@ -201,9 +195,10 @@ export default function CinematicLoader() {
       window.removeEventListener("mg-first-3d-frame", onFirstFrame);
       window.removeEventListener("mg-webgl-failed", onFailure);
       window.removeEventListener("mg-asset-failed", onFailure);
+      window.removeEventListener("mg-loader-force-entry", onForceEntry);
       restoreScroll();
     };
-  }, []);
+  }, [onDrawingComplete]);
 
   return null;
 }
