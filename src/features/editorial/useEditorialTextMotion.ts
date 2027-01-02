@@ -113,9 +113,7 @@ export function sampleGlyphs(
 }
 export function glyphGroups(element: HTMLElement, points: Float32Array) {
   const box = element.getBoundingClientRect();
-  const characters = element.matches(
-    ".ed-title span,.ed-human-type",
-  );
+  const characters = element.matches(".ed-title span,.ed-human-type");
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const rects: {
     left: number;
@@ -164,10 +162,7 @@ export function glyphGroups(element: HTMLElement, points: Float32Array) {
   element.dataset.glyphGrouping = characters ? "characters" : "words";
   return result;
 }
-export function useEditorialTextMotion(
-  reduced: boolean,
-  enabled: boolean,
-) {
+export function useEditorialTextMotion(reduced: boolean, enabled: boolean) {
   const store = useRef<TextMotionStore>({
     targets: [],
     pointer: { x: -1000, y: -1000, active: 0 },
@@ -194,6 +189,9 @@ export function useEditorialTextMotion(
         ".ed-footer > span,.ed-footer > a,.ed-inspection-controls button",
       ),
     ];
+    for (const list of [headings, bodies])
+      for (let i = list.length - 1; i >= 0; i--)
+        if (list[i].closest(".ed-route")) list.splice(i, 1);
     const original = new Map<HTMLElement, string>();
     [...headings, ...bodies].forEach(
       (e) => e.tagName !== "BUTTON" && original.set(e, e.innerHTML),
@@ -259,7 +257,9 @@ export function useEditorialTextMotion(
           const word = document.createElement("i");
           word.className = "ed-motion-word";
           // Script lettering must stay whole: splitting it breaks joins and clips swashes.
-          const split = characters && !element.closest(".ed-author-name,.ed-author-signature");
+          const split =
+            characters &&
+            !element.closest(".ed-author-name,.ed-author-signature");
           const units = split ? [...part] : [part];
           for (const unit of units) {
             const range = document.createRange();
@@ -733,7 +733,7 @@ export function useEditorialTextMotion(
       lineCache.clear();
       bodies.forEach((element) => {
         const lines = [
-            ...element.querySelectorAll<HTMLElement>(".ed-line-ink"),
+          ...element.querySelectorAll<HTMLElement>(".ed-line-ink"),
         ];
         if (lines.length) lineCache.set(element, lines);
       });

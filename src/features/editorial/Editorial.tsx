@@ -20,24 +20,10 @@ import { useEditorialScroll } from "./useEditorialScroll";
 import { useHeroReveal } from "./useHeroReveal";
 import { useEditorialTextMotion } from "./useEditorialTextMotion";
 import content from "../../content/editorial.json";
+import PrefaceRoute from "./PrefaceRoute";
 import CinematicLoader from "../loading/CinematicLoader";
 import "./editorial.css";
 const World = lazy(() => import("./EditorialCanvas"));
-function ControlWords({ text }: { text: string }) {
-  const words = text.split(" ");
-  return (
-    <span className="ed-control-words">
-      {words.map((word, i) => (
-        <i className="ed-char-mask" key={`${i}-${word}`}>
-          <i className="ed-char-ink ed-control-word-ink">
-            {word}
-            {i < words.length - 1 ? " " : ""}
-          </i>
-        </i>
-      ))}
-    </span>
-  );
-}
 export default function Editorial() {
   const reduced = useReducedMotion();
   const [loaderLiftStarted, setLoaderLiftStarted] = useState(false);
@@ -324,18 +310,7 @@ export default function Editorial() {
           className="ed-section ed-preface"
           aria-labelledby="preface-title"
         >
-          <div className="ed-preface-intro">
-            <p className="ed-kicker">04 / THE PREFACE</p>
-            <h2 id="preface-title">
-              There is a geography
-              <br />
-              to <em>every life.</em>
-            </h2>
-            <button className="ed-text-button" onClick={openReader}>
-              <ControlWords text="Read the full Preface" />{" "}
-              <span aria-hidden="true">↗</span>
-            </button>
-          </div>
+          <PrefaceRoute reduced={reduced} onRead={openReader} />
           <div className="ed-preface-act ed-act-one">
             <p>
               A collection of places, people, experiences and moments that shape

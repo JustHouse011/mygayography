@@ -49,6 +49,7 @@ export function useEditorialScroll(reduced: boolean, enabled: boolean) {
     let keys: Keyframe[] = [];
     const tops = {} as Record<Chapter, number>;
     const heights = {} as Record<Chapter, number>;
+    let routeLead = 0;
     const update = () => {
       if (!active || !keys.length) return;
       const y = window.scrollY;
@@ -75,8 +76,11 @@ export function useEditorialScroll(reduced: boolean, enabled: boolean) {
             1,
             Math.max(
               0,
-              (y - tops.preface - heights.preface * 0.26) /
-                (heights.preface * 0.51),
+              (y -
+                tops.preface -
+                routeLead -
+                (heights.preface - routeLead) * 0.26) /
+                ((heights.preface - routeLead) * 0.51),
             ),
           ) *
             (pageTurnCount - becomingTurns);
@@ -97,7 +101,9 @@ export function useEditorialScroll(reduced: boolean, enabled: boolean) {
         tops[id] = section.getBoundingClientRect().top + window.scrollY;
         heights[id] = section.offsetHeight;
       }
-      keys = makeKeyframes(tops, heights, innerWidth < 700);
+      const route = document.querySelector<HTMLElement>(".ed-route");
+      routeLead = route ? Math.max(0, route.offsetHeight - innerHeight) : 0;
+      keys = makeKeyframes(tops, heights, innerWidth < 700, routeLead);
       update();
     };
     measure();

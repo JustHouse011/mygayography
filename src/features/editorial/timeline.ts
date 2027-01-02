@@ -37,6 +37,8 @@ export function makeKeyframes(
   tops: Record<Chapter, number>,
   heights: Record<Chapter, number>,
   mobile: boolean,
+  /** Scroll distance the Preface spends on its chapter route. */
+  routeLead = 0,
 ): Keyframe[] {
   return [
     {
@@ -203,9 +205,9 @@ export function makeKeyframes(
     {
       at: tops.preface,
       pose: pose(
-        mobile ? 0.12 : 0,
+        mobile ? 0.95 : 0.21,
         mobile ? -0.03 : -0.04,
-        mobile ? 0.64 : 0.94,
+        mobile ? 0.5 : 0.9,
         Math.PI * 2,
         Math.PI * 2 + 0.05,
         -0.025,
@@ -214,7 +216,20 @@ export function makeKeyframes(
       ),
     },
     {
-      at: tops.preface + heights.preface * 0.26,
+      at: tops.preface + routeLead,
+      pose: pose(
+        mobile ? 0.95 : 0.21,
+        mobile ? -0.03 : -0.04,
+        mobile ? 0.5 : 0.9,
+        Math.PI * 2,
+        Math.PI * 2 + 0.05,
+        -0.025,
+        0,
+        0.45,
+      ),
+    },
+    {
+      at: tops.preface + routeLead + (heights.preface - routeLead) * 0.26,
       pose: pose(
         mobile ? 0.19 : -0.12,
         mobile ? -0.05 : -0.04,
@@ -227,7 +242,7 @@ export function makeKeyframes(
       ),
     },
     {
-      at: tops.preface + heights.preface * 0.77,
+      at: tops.preface + routeLead + (heights.preface - routeLead) * 0.77,
       pose: pose(
         mobile ? 0.19 : 0.12,
         mobile ? -0.05 : -0.04,

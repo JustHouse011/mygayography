@@ -1875,3 +1875,163 @@
   background: transparent;
   border-bottom-color: #fff;
 }
+
+/* Preface: the chapter route. */
+.editorial-preview {
+  --route-lead: 140svh;
+}
+.editorial-preview .ed-preface {
+  height: calc(260svh + var(--route-lead));
+}
+.editorial-preview .ed-act-one {
+  top: calc(85vh + var(--route-lead));
+}
+.editorial-preview .ed-act-two {
+  top: calc(159vh + var(--route-lead));
+}
+.editorial-preview .ed-route {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100svh + var(--route-lead));
+  z-index: 6;
+}
+.editorial-preview .ed-route-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: max(84px, 11svh) var(--gutter) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.editorial-preview .ed-route-stage h2 {
+  font-size: min(var(--title-size), 8svh);
+  margin-bottom: min(var(--space-m), 3svh);
+}
+.editorial-preview .ed-route-list,
+.editorial-preview .ed-route-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editorial-preview .ed-route-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  width: min(54%, 820px);
+}
+.editorial-preview .ed-route-column {
+  position: relative;
+}
+/* The Pride line travels down the left column, then the right. */
+.editorial-preview .ed-route-column::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(
+    #ff3b3b,
+    #ff9a1f,
+    #ffe53b,
+    #2fd36b,
+    #3d8bff,
+    #b45cff
+  );
+  transform-origin: top;
+  transform: scaleY(clamp(0, calc(var(--route, 0) * 2), 1));
+}
+.editorial-preview .ed-route-column + .ed-route-column::before {
+  transform: scaleY(clamp(0, calc(var(--route, 0) * 2 - 1), 1));
+}
+.editorial-preview .ed-route-column li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: min(42px, 4.8svh);
+  padding-left: 26px;
+  font:
+    400 min(21px, 2.5svh) / 1.2 "Cormorant Garamond",
+    serif;
+  color: #f5f2ed;
+  border-bottom: 1px solid #c0c0c022;
+  transition:
+    opacity 0.45s,
+    transform 0.45s;
+}
+.editorial-preview .ed-route-column li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #050505;
+  border: 1px solid #e5e4e2;
+}
+.editorial-preview .ed-route-column li span:last-child {
+  font:
+    400 11px Manrope,
+    sans-serif;
+  color: #c0c0c0;
+}
+.editorial-preview .ed-route-column li[data-state="ahead"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+/* Dim the words only, so the line never shows through a stop. */
+.editorial-preview .ed-route-column li[data-state="reached"] span {
+  opacity: 0.75;
+}
+.editorial-preview .ed-route-column li[data-state="current"]::before {
+  background: #fff;
+  box-shadow: 0 0 12px 3px #ff9a1faa;
+}
+.editorial-preview .ed-route-stage .ed-text-button {
+  margin-top: min(var(--space-m), 3svh);
+}
+@media (max-width: 699px) {
+  .editorial-preview {
+    --route-lead: 120svh;
+  }
+  .editorial-preview .ed-preface {
+    height: calc(255svh + var(--route-lead));
+  }
+  .editorial-preview .ed-act-one {
+    top: calc(78svh + var(--route-lead));
+  }
+  .editorial-preview .ed-act-two {
+    top: calc(156svh + var(--route-lead));
+  }
+  .editorial-preview .ed-route-stage {
+    padding-top: 76px;
+  }
+  .editorial-preview .ed-route-stage h2 {
+    font-size: min(9vw, 4.6svh);
+  }
+  .editorial-preview .ed-route-list {
+    display: block;
+    width: 100%;
+  }
+  /* One continuous line on phones: red to green, then green to violet. */
+  .editorial-preview .ed-route-column::before {
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(#ff3b3b, #ff9a1f, #ffe53b, #2fd36b);
+  }
+  .editorial-preview .ed-route-column + .ed-route-column::before {
+    background: linear-gradient(#2fd36b, #3d8bff, #b45cff);
+  }
+  .editorial-preview .ed-route-column li {
+    min-height: 3.6svh;
+    font-size: min(18px, 2.2svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-preview .ed-route-column li {
+    transition: none;
+  }
+}
